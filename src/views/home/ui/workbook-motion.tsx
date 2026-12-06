@@ -44,9 +44,11 @@ export function WorkbookMotion() {
         `M0,0 C${bezier("--ease-smooth-out")} 1,1`,
       );
 
+      root.dataset.motion = "done";
+
       const context = gsap.context(() => {
         const name = SplitText.create("[data-motion='name']", {
-          type: "chars",
+          type: "words,chars",
         });
         const settle = seconds("--duration-very-slow");
 
@@ -96,6 +98,7 @@ export function WorkbookMotion() {
                 start: "top 85%",
                 end: "top 45%",
                 scrub: true,
+                once: true,
               },
             },
           );
@@ -110,7 +113,9 @@ export function WorkbookMotion() {
           scrollTrigger: { trigger: "#why", start: "top 70%" },
         });
 
-        const ask = SplitText.create("[data-motion='ask']", { type: "chars" });
+        const ask = SplitText.create("[data-motion='ask']", {
+          type: "words,chars",
+        });
 
         gsap
           .timeline({
@@ -134,7 +139,6 @@ export function WorkbookMotion() {
           );
       });
 
-      root.dataset.motion = "done";
       revert = () => {
         context.revert();
       };
