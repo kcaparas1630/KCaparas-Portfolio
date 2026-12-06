@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "db:local": "bun scripts/database-local.ts",
     "s3:local": "bun scripts/s3-local.ts",
+    "resume:render": "bun --env-file=.env scripts/render-resume.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
