@@ -47,6 +47,7 @@
   --distance-base: 8px;
   --distance-medium: 12px;
   --distance-large: 30px;
+  --scale-large: 0.96;
   --blur-medium: 3px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

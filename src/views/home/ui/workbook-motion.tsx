@@ -101,19 +101,6 @@ export function WorkbookMotion() {
             `-=${String(fast)}`,
           );
 
-        for (const page of gsap.utils.toArray<HTMLElement>(
-          "[data-motion='page']:not(#who)",
-        )) {
-          gsap.from(page, {
-            y: rise * 5,
-            rotate: -0.6,
-            transformOrigin: "0 0",
-            duration: settle,
-            ease: "smoothOut",
-            scrollTrigger: { trigger: page, start: "top 92%" },
-          });
-        }
-
         for (const stage of gsap.utils.toArray<HTMLElement>(
           "[data-motion='stage']",
         )) {
@@ -177,10 +164,12 @@ export function WorkbookMotion() {
         gsap.from("#why [data-motion='body']", {
           y: pixels("--distance-large"),
           opacity: 0,
+          filter: `blur(${token("--blur-medium")})`,
+          clearProps: "filter",
           duration: settle,
           ease: "smoothOut",
-          stagger: stagger * 2,
-          scrollTrigger: { trigger: "#why", start: "top 70%" },
+          stagger,
+          scrollTrigger: { trigger: "#why", start: "top 75%" },
         });
 
         gsap.to("#why [data-motion='write']", {
@@ -206,7 +195,12 @@ export function WorkbookMotion() {
           })
           .from(
             "[data-motion='pop']",
-            { scale: 0.9, opacity: 0, duration: fast, ease: "bounce" },
+            {
+              scale: Number(token("--scale-large")),
+              opacity: 0,
+              duration: fast,
+              ease: "bounce",
+            },
             `-=${String(stagger * 2)}`,
           );
       });
