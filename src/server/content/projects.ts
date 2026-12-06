@@ -6,7 +6,7 @@ import type { Project } from "@/entities/project/model/schema";
 import { database } from "@/server/database";
 import { content, type Content } from "@/server/database/schema";
 import { isProduction } from "@/server/environment";
-import { getObjectText } from "@/server/object-storage";
+import { findObjectText } from "@/server/object-storage";
 import { renderMdx } from "./mdx";
 
 function toProject(row: Content): Project {
@@ -67,5 +67,7 @@ export async function getProjectById(id: string): Promise<Project | null> {
 }
 
 export async function renderProject(project: Project): Promise<ReactNode> {
-  return renderMdx(await getObjectText(project.s3Key));
+  const body = await findObjectText(project.s3Key);
+
+  return body === undefined ? null : renderMdx(body);
 }
