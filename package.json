@@ -22,9 +22,10 @@
     "boundaries": "depcruise --config dependency-cruiser.config.mjs src",
     "prose": "bun scripts/check-prose.ts",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "check": "bun run format:check && bun run lint && bun run typecheck && bun run fsd && bun run boundaries && bun run prose && bun run test",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run fsd && bun run boundaries && bun run prose && bun run folder-names && bun run test",
     "check:clean": "bun scripts/check-clean.ts",
-    "prepare": "husky"
+    "prepare": "husky",
+    "folder-names": "bun scripts/check-folder-names.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.98.0",
@@ -81,7 +82,8 @@
     "testEnvironment": "node",
     "roots": [
       "<rootDir>/src",
-      "<rootDir>/eslint-rules"
+      "<rootDir>/eslint-rules",
+      "<rootDir>/scripts"
     ],
     "transform": {
       "^.+\\.(t|j)sx?$": [

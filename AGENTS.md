@@ -30,6 +30,7 @@ Read these before writing code. They are the only prose in this repo; everything
 - `bun run fsd`: Steiger, for the Feature-Sliced Design layers.
 - `bun run boundaries`: dependency-cruiser.
 - `bun run prose`: Markdown only in the allowed places.
+- `bun run folder-names`: no layer or slice named lib, utils, helpers or common.
 - `bun run test`, or `bun run test <path>` for one file or folder.
 - `bun run dev`: needs a `.env` filled in from `.env.example`.
 - `bun run db:local` and `bun run s3:local`: Postgres and MinIO for development.
