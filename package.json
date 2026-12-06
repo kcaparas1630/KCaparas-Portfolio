@@ -18,7 +18,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "fix": "prettier --write . && eslint --fix .",
-    "lint": "eslint --max-warnings=0 .",
+    "lint": "next typegen && eslint --max-warnings=0 .",
     "boundaries": "depcruise --config dependency-cruiser.config.mjs src",
     "prose": "bun scripts/check-prose.ts",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
