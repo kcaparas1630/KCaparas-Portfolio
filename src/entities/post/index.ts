@@ -6,4 +6,4 @@ export {
   postTransitionName,
   postHref,
 } from "./lib/format";
-export { PostRow } from "./ui/PostRow";
+export { PostRow } from "./ui/post-row";

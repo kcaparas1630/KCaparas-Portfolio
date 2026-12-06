@@ -10,4 +10,4 @@ export {
   projectHref,
   isJob,
 } from "./lib/format";
-export { ProjectRow } from "./ui/ProjectRow";
+export { ProjectRow } from "./ui/project-row";

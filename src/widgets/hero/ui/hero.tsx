@@ -1,5 +1,5 @@
 import type { GlobeWord } from "../lib/globe-geometry";
-import { GlobeCanvas } from "./GlobeCanvas";
+import { GlobeCanvas } from "./globe-canvas";
 import styles from "./hero.module.css";
 import glitch from "./glitch.module.css";
 

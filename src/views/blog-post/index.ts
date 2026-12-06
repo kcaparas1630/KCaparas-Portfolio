@@ -1,1 +1,1 @@
-export { BlogPostView } from "./ui/BlogPostView";
+export { BlogPostView } from "./ui/blog-post-view";

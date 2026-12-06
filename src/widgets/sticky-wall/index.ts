@@ -1,1 +1,1 @@
-export { Wall } from "./ui/Wall";
+export { Wall } from "./ui/wall";

@@ -11,7 +11,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useApprovedNotes, type PublicNote } from "@/entities/note";
-import { BoardNote } from "./BoardNote";
+import { BoardNote } from "./board-note";
 import "./board.css";
 import {
   layoutBoard,
