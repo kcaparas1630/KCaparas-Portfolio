@@ -217,3 +217,16 @@
     right: 16px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not(.no-js):not([data-motion="done"])) [data-motion] {
+    opacity: 0;
+    animation: reveal-without-script 0s 2s forwards;
+  }
+}
+
+@keyframes reveal-without-script {
+  to {
+    opacity: 1;
+  }
+}

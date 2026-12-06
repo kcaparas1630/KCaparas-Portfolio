@@ -9,6 +9,7 @@ import { getCurrentResume } from "@/server/resume";
 import { EMAIL_HREF } from "@/shared/lib/contact";
 import { RESUME_HREF, RESUME_PDF_HREF } from "@/shared/lib/resume";
 import styles from "./home.module.css";
+import { WorkbookMotion } from "./workbook-motion";
 
 const HEADLINE =
   "Frontend-leaning full-stack engineer looking for my next role as an AI engineer or full-stack engineer.";
@@ -36,6 +37,7 @@ export async function HomeView() {
 
   return (
     <div className={styles.workbook}>
+      <WorkbookMotion />
       <section className={styles.page} id="who" aria-labelledby="who-title">
         <Tab>p.1 · who</Tab>
         <div className={styles.hero}>
@@ -43,19 +45,21 @@ export async function HomeView() {
             <p className={styles.kicker}>
               Kent&apos;s workbook · design → build
             </p>
-            <h1 className={styles.name} id="who-title">
+            <h1 className={styles.name} id="who-title" data-motion="name">
               Kent
               <br />
               Caparas
             </h1>
-            <p className={styles.lede}>{HEADLINE}</p>
-            <div className={styles.actions}>
+            <p className={styles.lede} data-motion="lede">
+              {HEADLINE}
+            </p>
+            <div className={styles.actions} data-motion="rise">
               <a className={styles.cta} href={EMAIL_HREF}>
                 If you&apos;re hiring, let&apos;s talk →
               </a>
             </div>
           </div>
-          <dl className={styles.spec}>
+          <dl className={styles.spec} data-motion="rise">
             {SPEC.map(({ label, value }) => (
               <div key={label}>
                 <dt>{label}</dt>
