@@ -36,6 +36,7 @@
     "@trpc/tanstack-react-query": "^11.25.0",
     "@upstash/ratelimit": "^2.0.8",
     "@upstash/redis": "^1.38.0",
+    "bottega-ui": "^0.1.2",
     "drizzle-orm": "^0.45.4",
     "nanoid": "^5.1.11",
     "next": "^16.4.5",
