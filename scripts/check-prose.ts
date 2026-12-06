@@ -1,6 +1,12 @@
 import { listRepositoryFiles } from "./list-repository-files";
 
-const allowedFiles = ["GLOSSARY.md", "README.md", "AGENTS.md", "CLAUDE.md"];
+const allowedFiles = [
+  "GLOSSARY.md",
+  "README.md",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "PRODUCT.md",
+];
 const allowedFolders = ["docs/adr/", "docs/principles/", "docs/agents/"];
 
 function isAllowedProse(filePath: string) {
@@ -19,7 +25,7 @@ const forbiddenProse = repositoryFiles.filter(
 
 if (forbiddenProse.length > 0) {
   console.error(
-    "Markdown is allowed only in GLOSSARY.md, README.md, AGENTS.md, CLAUDE.md, docs/adr/, docs/principles/ and docs/agents/ (ADR 0001). Found:",
+    "Markdown is allowed only in GLOSSARY.md, README.md, AGENTS.md, CLAUDE.md, PRODUCT.md, docs/adr/, docs/principles/ and docs/agents/ (ADR 0001, ADR 0003). Found:",
   );
   for (const filePath of forbiddenProse) {
     console.error(`  ${filePath}`);

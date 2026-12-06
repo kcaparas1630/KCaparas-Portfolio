@@ -13,6 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Read these before writing code. They are the only prose in this repo; everything else is in the code, the tests and the tool configs.
 
 - [GLOSSARY.md](GLOSSARY.md): what every domain word means. Use these words exactly.
+- [PRODUCT.md](PRODUCT.md): who the site is for, what it must say and what it must never claim. Read before changing anything a visitor sees.
 - [docs/adr/](docs/adr/): decisions already made and what was rejected. Do not work against one; propose a new one.
 - [docs/principles/](docs/principles/): rules a reviewer checks. Read the file for the area you are touching:
   - [domain-language.md](docs/principles/domain-language.md): naming anything.
