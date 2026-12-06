@@ -6,21 +6,12 @@ import {
   timestamp,
   uniqueIndex,
   uuid,
-  varchar,
 } from "drizzle-orm/pg-core";
-import { NOTE_BODY_MAX, NOTE_NAME_MAX } from "@/entities/note/model/schema";
-import { TOPICS } from "@/entities/note/model/types";
 import type { PostTag } from "@/entities/post/model/schema";
 import type { ProjectStatus } from "@/entities/project/model/schema";
 
 export const contentCategory = pgEnum("content_category", ["blog", "project"]);
 export const contentStatus = pgEnum("content_status", ["draft", "published"]);
-export const topicCategory = pgEnum("topic_category", TOPICS);
-export const noteStatus = pgEnum("note_status", [
-  "pending",
-  "accepted",
-  "rejected",
-]);
 
 export interface BlogMeta {
   tag: PostTag;
@@ -59,18 +50,5 @@ export const content = pgTable(
   ],
 ).enableRLS();
 
-export const notes = pgTable("notes", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  submitter: varchar("submitter", { length: NOTE_NAME_MAX }).notNull(),
-  topic: topicCategory("topic").notNull(),
-  content: varchar("content", { length: NOTE_BODY_MAX }).notNull(),
-  status: noteStatus("status").notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
-}).enableRLS();
-
 export type Content = typeof content.$inferSelect;
 export type NewContent = typeof content.$inferInsert;
-export type NoteRow = typeof notes.$inferSelect;
-export type NewNoteRow = typeof notes.$inferInsert;

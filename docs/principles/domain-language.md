@@ -21,6 +21,6 @@ Only rules that need a reviewer's judgment are written here. Abbreviations, file
 
 ## A name tells the truth
 
-**We want**: a name that says what the thing is or does, so that no comment is needed. Functions are a verb with a glossary noun, such as `moderateSubmission` or `listPosts`.
+**We want**: a name that says what the thing is or does, so that no comment is needed. Functions are a verb with a glossary noun, such as `renderProject` or `listPosts`.
 **We don't want**: names that say nothing (`handle`, `process`, `data`, `util`, `manager`), or that promise more or less than the code does.
 **Checked by**: the review agent.

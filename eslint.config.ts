@@ -100,12 +100,6 @@ export default defineConfig(
     },
   },
   {
-    files: ["src/widgets/board/ui/board-note.tsx"],
-    rules: {
-      "@next/next/no-img-element": "off",
-    },
-  },
-  {
     files: ["src/**"],
     rules: {
       "portfolio/no-avoided-glossary-words": [
