@@ -102,19 +102,21 @@ export async function HomeView() {
 
       <section className={styles.page} id="why" aria-labelledby="why-title">
         <Tab>p.3 · why</Tab>
-        <h2 className={styles.heading} id="why-title">
+        <h2 className={styles.heading} id="why-title" data-motion="ink">
           Why
         </h2>
         <div className={styles.two}>
           <div>
-            <h3 className={styles.subheading}>
+            <h3 className={styles.subheading} data-motion="ink">
               Sites that look right and load fast
             </h3>
-            <p>Kent&apos;s words go here.</p>
+            <p data-motion="body">Kent&apos;s words go here.</p>
           </div>
           <div>
-            <h3 className={styles.subheading}>Handing manual work to AI</h3>
-            <p>Kent&apos;s words go here.</p>
+            <h3 className={styles.subheading} data-motion="ink">
+              Handing manual work to AI
+            </h3>
+            <p data-motion="body">Kent&apos;s words go here.</p>
           </div>
         </div>
       </section>
@@ -129,12 +131,12 @@ export async function HomeView() {
 
       <section className={styles.back} id="hire" aria-labelledby="hire-title">
         <p className={styles.kicker}>Back cover</p>
-        <h2 className={styles.ask} id="hire-title">
+        <h2 className={styles.ask} id="hire-title" data-motion="ask">
           If you&apos;re hiring,
           <br />
           let&apos;s talk.
         </h2>
-        <a className={styles.cta} href={EMAIL_HREF}>
+        <a className={styles.cta} href={EMAIL_HREF} data-motion="pop">
           Email Kent →
         </a>
       </section>

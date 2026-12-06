@@ -28,14 +28,16 @@ export function WorkbookMotion() {
     let revert: (() => void) | undefined;
 
     void (async () => {
-      const [{ gsap }, { SplitText }, { CustomEase }] = await Promise.all([
-        import("gsap"),
-        import("gsap/SplitText"),
-        import("gsap/CustomEase"),
-      ]);
+      const [{ gsap }, { SplitText }, { CustomEase }, { ScrollTrigger }] =
+        await Promise.all([
+          import("gsap"),
+          import("gsap/SplitText"),
+          import("gsap/CustomEase"),
+          import("gsap/ScrollTrigger"),
+        ]);
       if (effect.cancelled) return;
 
-      gsap.registerPlugin(SplitText, CustomEase);
+      gsap.registerPlugin(SplitText, CustomEase, ScrollTrigger);
       CustomEase.create(
         "smoothOut",
         `M0,0 C${bezier("--ease-smooth-out")} 1,1`,
@@ -72,6 +74,59 @@ export function WorkbookMotion() {
               stagger: seconds("--duration-stagger"),
             },
             "-=0.3",
+          );
+
+        const rise = pixels("--distance-medium");
+
+        for (const heading of gsap.utils.toArray<HTMLElement>(
+          "[data-motion='ink']",
+        )) {
+          gsap.fromTo(
+            heading,
+            { color: "transparent" },
+            {
+              color: "var(--color-sign-ink)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: heading,
+                start: "top 85%",
+                end: "top 45%",
+                scrub: true,
+              },
+            },
+          );
+        }
+
+        gsap.from("[data-motion='body']", {
+          y: rise,
+          opacity: 0,
+          duration: settle,
+          ease: "smoothOut",
+          stagger: seconds("--duration-stagger"),
+          scrollTrigger: { trigger: "#why", start: "top 70%" },
+        });
+
+        const ask = SplitText.create("[data-motion='ask']", { type: "chars" });
+
+        gsap
+          .timeline({
+            defaults: { ease: "smoothOut", duration: settle },
+            scrollTrigger: { trigger: "#hire", start: "top 75%" },
+          })
+          .from(ask.chars, {
+            yPercent: 110,
+            opacity: 0,
+            stagger: { amount: STAGGER_CAP_SECONDS },
+          })
+          .from(
+            "[data-motion='pop']",
+            {
+              scale: 0.9,
+              opacity: 0,
+              duration: seconds("--duration-fast"),
+              ease: "back.out(2)",
+            },
+            "-=0.1",
           );
       });
 
