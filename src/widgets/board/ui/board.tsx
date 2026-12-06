@@ -29,7 +29,7 @@ import {
 } from "../lib/spring";
 import type { BoardItem } from "../model/board-item";
 import { fallProgress, wordPoints } from "@/shared/lib/scene";
-import { clamp, hashStr, mulberry32 } from "@/shared/lib/scatter";
+import { clamp, hashString, mulberry32 } from "@/shared/lib/scatter";
 
 interface Properties {
   items: BoardItem[];
@@ -68,7 +68,7 @@ const VISITOR_LIMIT = 6;
 const Z = { base: 3, flying: 40, dragging: 45 };
 
 function makeBody(id: string, stack: number): Body {
-  const rng = mulberry32(hashStr(`${id}:fall`));
+  const rng = mulberry32(hashString(`${id}:fall`));
 
   return {
     x: spring(0),
@@ -192,7 +192,7 @@ export function Board({ items }: Properties) {
   const live = width > 0;
 
   useEffect(() => {
-    document.fonts?.ready.then(() => {
+    void document.fonts.ready.then(() => {
       setFontsReady(true);
     });
   }, []);
@@ -237,8 +237,9 @@ export function Board({ items }: Properties) {
 
     noteWidth.current = layout.noteWidth;
     all.forEach((item, index) => {
-      const body = bodies.current.get(item.id)!;
-      const place = manual.current.get(item.id) ?? layout.places.get(item.id)!;
+      const body = bodies.current.get(item.id);
+      const place = manual.current.get(item.id) ?? layout.places.get(item.id);
+      if (!body || !place) return;
       const isNew = !targets.current.has(item.id);
 
       targets.current.set(item.id, place);
@@ -290,7 +291,7 @@ export function Board({ items }: Properties) {
           x: rect.left + place.x + noteWidth.current / 2,
           y: rect.top + place.y + body.height / 2,
         };
-        const noteState = noteFrame(
+        const frame = noteFrame(
           place,
           body.fall.value,
           body.swing,
@@ -298,7 +299,7 @@ export function Board({ items }: Properties) {
           wordPoints.get(id),
         );
 
-        paint(element, body, noteState, zFor(body, noteState, dragging));
+        paint(element, body, frame, zFor(body, frame, dragging));
       }
 
       first = false;
@@ -378,7 +379,9 @@ export function Board({ items }: Properties) {
 
   useEffect(() => {
     const onFocus = (event: Event) => {
-      const id = (event as CustomEvent<string>).detail;
+      if (!(event instanceof CustomEvent)) return;
+      const id: unknown = event.detail;
+      if (typeof id !== "string") return;
       const board = boardReference.current;
       const target = targets.current.get(id);
       const body = bodies.current.get(id);
@@ -393,7 +396,7 @@ export function Board({ items }: Properties) {
 
       scrollTo({ top, behavior: reduced.current ? "auto" : "smooth" });
       element.classList.remove("is-called");
-      element.offsetWidth;
+      element.getBoundingClientRect();
       element.classList.add("is-called");
     };
 
@@ -404,7 +407,7 @@ export function Board({ items }: Properties) {
     };
   }, []);
 
-  function handlePointerDown(
+  function onNotePointerDown(
     event: ReactPointerEvent<HTMLElement>,
     id: string,
   ) {
@@ -423,13 +426,13 @@ export function Board({ items }: Properties) {
     };
   }
 
-  function handleClick(event: ReactMouseEvent<HTMLElement>) {
+  function onNoteClick(event: ReactMouseEvent<HTMLElement>) {
     if (!suppressClick.current) return;
     suppressClick.current = false;
     event.preventDefault();
   }
 
-  function handleToggle() {
+  function onModeToggle() {
     manual.current.clear();
     setMode((current) => (current === "scatter" ? "tidy" : "scatter"));
   }
@@ -456,7 +459,7 @@ export function Board({ items }: Properties) {
             notes from me, and from people who stopped by.
           </p>
         </div>
-        <button type="button" className="board-toggle" onClick={handleToggle}>
+        <button type="button" className="board-toggle" onClick={onModeToggle}>
           {toggleLabel(mode)}
         </button>
       </div>
@@ -469,9 +472,9 @@ export function Board({ items }: Properties) {
               setNoteElement(item.id, element);
             }}
             onPointerDown={(event) => {
-              handlePointerDown(event, item.id);
+              onNotePointerDown(event, item.id);
             }}
-            onClick={handleClick}
+            onClick={onNoteClick}
           />
         ))}
       </div>

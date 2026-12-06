@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   projectTransitionName,
   statusLabel,
@@ -46,7 +47,7 @@ export async function ProjectView({ project }: { project: Project }) {
       <div className={styles.prose}>{content}</div>
 
       <p className={styles.back}>
-        <a href="/projects">← All work</a>
+        <Link href="/projects">← All work</Link>
       </p>
     </article>
   );

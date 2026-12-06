@@ -76,7 +76,15 @@ export default defineConfig(
         { blankLine: "always", prev: ["const", "let"], next: "expression" },
         { blankLine: "always", prev: "expression", next: ["const", "let"] },
       ],
-      "unicorn/name-replacements": "error",
+      "unicorn/name-replacements": [
+        "error",
+        {
+          allowList: {
+            dynamicParams: true,
+            generateStaticParams: true,
+          },
+        },
+      ],
       "unicorn/filename-case": ["error", { case: "kebabCase" }],
     },
   },
@@ -89,6 +97,12 @@ export default defineConfig(
     ],
     rules: {
       "portfolio/no-direct-environment": "off",
+    },
+  },
+  {
+    files: ["src/widgets/board/ui/board-note.tsx"],
+    rules: {
+      "@next/next/no-img-element": "off",
     },
   },
   {

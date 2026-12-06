@@ -25,7 +25,9 @@ const s3 = new S3Client({
 try {
   await s3.send(new CreateBucketCommand({ Bucket: BUCKET }));
 } catch (error) {
-  if (error.name !== "BucketAlreadyOwnedByYou") throw error;
+  const alreadyCreated =
+    error instanceof Error && error.name === "BucketAlreadyOwnedByYou";
+  if (!alreadyCreated) throw error;
 }
 
 console.log(

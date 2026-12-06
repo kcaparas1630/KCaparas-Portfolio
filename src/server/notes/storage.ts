@@ -1,6 +1,6 @@
 import "server-only";
 import { redis } from "@/server/redis";
-import { toPublicNote } from "@/entities/note/model/types";
+import { TOPICS, toPublicNote } from "@/entities/note/model/types";
 import type {
   Note,
   NoteStatus,
@@ -16,6 +16,21 @@ const KEY = {
   audit: "wall:audit",
   dailyModerations: (day: string) => `wall:moderations:${day}`,
 };
+
+const NOTE_STATUSES: readonly NoteStatus[] = [
+  "approved",
+  "pending",
+  "rejected",
+  "deleted",
+];
+
+function readTopic(value: string): Topic {
+  return TOPICS.find((topic) => topic === value) ?? "hello";
+}
+
+function readNoteStatus(value: string): NoteStatus {
+  return NOTE_STATUSES.find((status) => status === value) ?? "pending";
+}
 
 function setKeyForStatus(status: NoteStatus): string | null {
   switch (status) {
@@ -38,10 +53,10 @@ function rowToNote(row: Record<string, unknown> | null): Note | null {
   return {
     id: string_(row.id),
     name: string_(row.name),
-    topic: string_(row.topic) as Topic,
+    topic: readTopic(string_(row.topic)),
     body: string_(row.body),
     createdAt: string_(row.createdAt),
-    status: string_(row.status) as NoteStatus,
+    status: readNoteStatus(string_(row.status)),
     verdict: string_(row.verdict),
     confidence: Number(row.confidence ?? 0),
     reason: string_(row.reason),
@@ -82,15 +97,15 @@ export async function getNote(id: string): Promise<Note | null> {
 }
 
 async function getNotesFromSet(setKey: string, limit: number): Promise<Note[]> {
-  const ids = (await redis.zrange(setKey, 0, limit - 1, {
+  const ids = await redis.zrange<string[]>(setKey, 0, limit - 1, {
     rev: true,
-  })) as string[];
+  });
   if (!ids.length) return [];
   const pipeline = redis.pipeline();
 
   ids.forEach((id) => pipeline.hgetall(KEY.note(id)));
 
-  const rows = (await pipeline.exec()) as (Record<string, unknown> | null)[];
+  const rows = await pipeline.exec<(Record<string, unknown> | null)[]>();
 
   return rows.map(rowToNote).filter((n): n is Note => n !== null);
 }

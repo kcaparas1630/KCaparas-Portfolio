@@ -2,7 +2,11 @@ import { spawnSync } from "node:child_process";
 
 const LOCAL_URL = "postgres://postgres:postgres@127.0.0.1:5433/portfolio";
 
-function run(command, arguments_, environment = {}) {
+function run(
+  command: string,
+  arguments_: string[],
+  environment: Record<string, string> = {},
+) {
   const result = spawnSync(command, arguments_, {
     stdio: "inherit",
     env: { ...process.env, ...environment },

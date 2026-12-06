@@ -8,7 +8,7 @@ import {
   makeAdminCookieValue,
   tokenMatches,
 } from "@/server/admin/admin-cookie";
-import { isProd } from "@/server/environment";
+import { isProduction } from "@/server/environment";
 import { audit } from "@/server/notes/audit";
 import { checkLoginRateLimit } from "@/server/rate-limit/rate-limit";
 import {
@@ -44,7 +44,7 @@ export const adminRouter = router({
       ctx.cookies.set(ADMIN_COOKIE, makeAdminCookieValue(), {
         httpOnly: true,
         sameSite: "strict",
-        secure: isProd,
+        secure: isProduction,
         path: "/",
         maxAge: ADMIN_COOKIE_MAX_AGE,
       });
@@ -52,7 +52,7 @@ export const adminRouter = router({
       return { ok: true } as const;
     }),
 
-  logout: adminProcedure.mutation(async ({ ctx }) => {
+  logout: adminProcedure.mutation(({ ctx }) => {
     ctx.cookies.delete({ name: ADMIN_COOKIE, path: "/" });
 
     return { ok: true } as const;

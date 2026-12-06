@@ -380,7 +380,7 @@ export function GlobeCanvas({ looseWords }: Properties) {
       attributes: true,
       attributeFilter: ["data-theme"],
     });
-    document.fonts?.ready.then(readTheme);
+    void document.fonts.ready.then(readTheme);
     slot.addEventListener("pointerdown", onPointerDown, { signal });
     slot.addEventListener("pointermove", onPointerMove, { signal });
     slot.addEventListener("pointerup", onPointerUp, { signal });

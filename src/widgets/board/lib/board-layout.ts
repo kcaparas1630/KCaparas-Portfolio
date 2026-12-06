@@ -1,4 +1,4 @@
-import { clamp, hashStr, mulberry32 } from "@/shared/lib/scatter";
+import { clamp, hashString, mulberry32 } from "@/shared/lib/scatter";
 
 export type BoardMode = "scatter" | "tidy";
 
@@ -39,7 +39,7 @@ export function noteWidthFor(boardWidth: number): number {
 }
 
 function scatterOrder(notes: LayoutNote[]): LayoutNote[] {
-  return [...notes].sort((a, b) => hashStr(a.id) - hashStr(b.id));
+  return [...notes].sort((a, b) => hashString(a.id) - hashString(b.id));
 }
 
 export function layoutBoard(
@@ -64,7 +64,7 @@ export function layoutBoard(
 
   for (const note of ordered) {
     const col = colHeights.indexOf(Math.min(...colHeights));
-    const rng = mulberry32(hashStr(note.id));
+    const rng = mulberry32(hashString(note.id));
     let x = offset + col * (noteWidth + gapX);
     let y = colHeights[col] ?? 0;
     let r = 0;

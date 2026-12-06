@@ -3,18 +3,16 @@ import { eq } from "drizzle-orm";
 import type { ReactNode } from "react";
 import { isJob } from "@/entities/project/lib/format";
 import type { Project } from "@/entities/project/model/schema";
-import { db } from "@/server/database";
-import {
-  content,
-  type Content,
-  type ProjectMeta,
-} from "@/server/database/schema";
-import { isProd } from "@/server/environment";
+import { database } from "@/server/database";
+import { content, type Content } from "@/server/database/schema";
+import { isProduction } from "@/server/environment";
 import { getObjectText } from "@/server/object-storage";
 import { renderMdx } from "./mdx";
 
 function toProject(row: Content): Project {
-  const meta = row.meta as ProjectMeta;
+  const meta = row.meta;
+  if (!("status" in meta))
+    throw new Error(`Project ${row.slug} has no project status.`);
 
   return {
     id: row.slug,
@@ -33,13 +31,13 @@ function toProject(row: Content): Project {
 }
 
 const isVisible = (project: Project): boolean =>
-  isProd ? !project.data.draft : true;
+  isProduction ? !project.data.draft : true;
 
 const shippedAt = (project: Project): number =>
   project.data.date?.getTime() ?? 0;
 
 export async function getProjects(): Promise<Project[]> {
-  const rows = await db
+  const rows = await database
     .select()
     .from(content)
     .where(eq(content.category, "project"));

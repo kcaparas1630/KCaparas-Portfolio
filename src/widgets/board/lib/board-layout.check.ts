@@ -28,7 +28,9 @@ for (const width of [280, 320, 350, 760, 1072]) {
 
   const byColumn = new Map<number, { y: number; h: number }[]>();
   for (const note of notes) {
-    const place = tidy.places.get(note.id)!;
+    const place = tidy.places.get(note.id);
+
+    assert.ok(place);
 
     assert.equal(place.r, 0);
 

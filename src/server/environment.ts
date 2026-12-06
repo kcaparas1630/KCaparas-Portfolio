@@ -53,8 +53,8 @@ if (!parsed.success) {
   throw new Error(`Invalid environment variables:\n${problems.join("\n")}`);
 }
 
-export const env = parsed.data;
+export const environment = parsed.data;
 
-export const isProd = process.env.NODE_ENV === "production";
+export const isProduction = process.env.NODE_ENV === "production";
 
 export const SITE_URL = "https://kcaparas.dev";

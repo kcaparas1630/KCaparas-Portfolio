@@ -4,15 +4,18 @@ import {
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
-import { env } from "@/server/environment";
+import { environment } from "@/server/environment";
 
 const s3 = new S3Client({
-  region: env.AWS_REGION,
+  region: environment.AWS_REGION,
   credentials: {
-    accessKeyId: env.AWS_ACCESS_KEY_ID,
-    secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
+    accessKeyId: environment.AWS_ACCESS_KEY_ID,
+    secretAccessKey: environment.AWS_SECRET_ACCESS_KEY,
   },
-  ...(env.S3_ENDPOINT && { endpoint: env.S3_ENDPOINT, forcePathStyle: true }),
+  ...(environment.S3_ENDPOINT && {
+    endpoint: environment.S3_ENDPOINT,
+    forcePathStyle: true,
+  }),
 });
 
 export async function putObject(
@@ -22,7 +25,7 @@ export async function putObject(
 ) {
   await s3.send(
     new PutObjectCommand({
-      Bucket: env.AWS_S3_BUCKET,
+      Bucket: environment.AWS_S3_BUCKET,
       Key: key,
       Body: body,
       ContentType: contentType,
@@ -32,7 +35,7 @@ export async function putObject(
 
 export async function getObjectText(key: string): Promise<string> {
   const object = await s3.send(
-    new GetObjectCommand({ Bucket: env.AWS_S3_BUCKET, Key: key }),
+    new GetObjectCommand({ Bucket: environment.AWS_S3_BUCKET, Key: key }),
   );
   if (!object.Body) throw new Error(`S3 object has no body: ${key}`);
 

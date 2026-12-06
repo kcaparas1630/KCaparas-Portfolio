@@ -2,14 +2,15 @@ import "server-only";
 import { eq } from "drizzle-orm";
 import type { ReactNode } from "react";
 import type { Post } from "@/entities/post/model/schema";
-import { db } from "@/server/database";
-import { content, type BlogMeta, type Content } from "@/server/database/schema";
-import { isProd } from "@/server/environment";
+import { database } from "@/server/database";
+import { content, type Content } from "@/server/database/schema";
+import { isProduction } from "@/server/environment";
 import { getObjectText } from "@/server/object-storage";
 import { renderMdx } from "./mdx";
 
 function toPost(row: Content): Post {
-  const meta = row.meta as BlogMeta;
+  const meta = row.meta;
+  if (!("tag" in meta)) throw new Error(`Post ${row.slug} has no post tag.`);
 
   return {
     id: row.slug,
@@ -25,10 +26,11 @@ function toPost(row: Content): Post {
   };
 }
 
-const isVisible = (post: Post): boolean => (isProd ? !post.data.draft : true);
+const isVisible = (post: Post): boolean =>
+  isProduction ? !post.data.draft : true;
 
 export async function getPublishedPosts(): Promise<Post[]> {
-  const rows = await db
+  const rows = await database
     .select()
     .from(content)
     .where(eq(content.category, "blog"));

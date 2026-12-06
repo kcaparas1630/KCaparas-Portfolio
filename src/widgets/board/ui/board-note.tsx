@@ -1,13 +1,13 @@
 "use client";
 
-import type { MouseEvent, PointerEvent, ReactNode, Ref } from "react";
+import type { MouseEvent, PointerEvent, ReactNode } from "react";
 import { relativeTime } from "@/shared/lib/relative-time";
 import { NotePin } from "@/entities/note";
 import type { BoardItem, BoardKind } from "../model/board-item";
 
 interface Properties {
   item: BoardItem;
-  noteRef: Ref<HTMLElement>;
+  noteRef: (element: HTMLElement | null) => void;
   onPointerDown: (event: PointerEvent<HTMLElement>) => void;
   onClick: (event: MouseEvent<HTMLElement>) => void;
 }
@@ -138,7 +138,7 @@ export function BoardNote({
 
   if (!item.href) {
     return (
-      <div {...shared} ref={noteRef as Ref<HTMLDivElement>}>
+      <div {...shared} ref={noteRef}>
         {item.pinned && <NotePin />}
         <Body item={item} />
       </div>
@@ -149,7 +149,7 @@ export function BoardNote({
     <a
       {...shared}
       {...linkAttributes(item.href)}
-      ref={noteRef as Ref<HTMLAnchorElement>}
+      ref={noteRef}
       href={item.href}
       draggable={false}
     >

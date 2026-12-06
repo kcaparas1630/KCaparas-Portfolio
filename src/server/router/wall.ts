@@ -4,7 +4,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 import { SubmissionSchema } from "@/entities/note/model/schema";
 import type { ModerationResult, Note } from "@/entities/note/model/types";
-import { env } from "@/server/environment";
+import { environment } from "@/server/environment";
 import { moderate, statusForVerdict } from "@/server/moderation/moderate";
 import { audit } from "@/server/notes/audit";
 import { checkRateLimit } from "@/server/rate-limit/rate-limit";
@@ -67,7 +67,7 @@ export const wallRouter = router({
       let result: ModerationResult;
       let moderated: boolean;
       const used = await getDailyModerations();
-      if (used >= env.WALL_DAILY_MAX_MODERATIONS) {
+      if (used >= environment.WALL_DAILY_MAX_MODERATIONS) {
         result = {
           verdict: "flag",
           confidence: 0,
@@ -83,7 +83,7 @@ export const wallRouter = router({
         moderated = outcome.ok;
       }
 
-      const status = statusForVerdict(result, env.WALL_PUBLIC_RESULTS);
+      const status = statusForVerdict(result, environment.WALL_PUBLIC_RESULTS);
       const note: Note = {
         id: nanoid(12),
         name: submission.name,
@@ -109,7 +109,7 @@ export const wallRouter = router({
           moderated,
         },
       });
-      void notifySlack(note, result).catch(() => {});
+      void notifySlack().catch(() => {});
 
       const clientStatus = status === "approved" ? "approved" : "pending";
 

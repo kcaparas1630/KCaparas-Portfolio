@@ -1,5 +1,5 @@
 import "server-only";
-import { env } from "@/server/environment";
+import { environment } from "@/server/environment";
 
 const HTML_TAG = /<[^>]+>/;
 
@@ -8,7 +8,7 @@ export function containsHtml(input: string): boolean {
 }
 
 export function looksLikeInjection(input: string): boolean {
-  return env.WALL_INJECTION_PATTERNS.some((re) => re.test(input));
+  return environment.WALL_INJECTION_PATTERNS.some((re) => re.test(input));
 }
 
 export function normalizeWhitespace(input: string): string {

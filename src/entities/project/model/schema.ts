@@ -14,8 +14,8 @@ export const ProjectFrontmatterSchema = z.object({
   status: ProjectStatusSchema,
   description: z.string(),
   tags: z.array(z.string()),
-  repo: z.string().url().optional(),
-  demo: z.string().url().optional(),
+  repo: z.url().optional(),
+  demo: z.url().optional(),
   date: z.coerce.date().optional(),
   draft: z.boolean().default(false),
 });

@@ -1,7 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { env } from "@/server/environment";
+import { environment } from "@/server/environment";
 import type {
   ModerationResult,
   NoteStatus,
@@ -11,7 +11,7 @@ import { MODERATION_PROMPT } from "./prompt";
 import { ModerationResultSchema } from "./schema";
 
 const anthropic = new Anthropic({
-  apiKey: env.ANTHROPIC_API_KEY,
+  apiKey: environment.ANTHROPIC_API_KEY,
   maxRetries: 0,
 });
 
@@ -47,7 +47,7 @@ export async function moderate(sub: Submission): Promise<ModerationOutcome> {
   try {
     const message = await anthropic.messages.parse(
       {
-        model: env.WALL_MODERATION_MODEL,
+        model: environment.WALL_MODERATION_MODEL,
         max_tokens: 200,
         system: MODERATION_PROMPT,
         messages: [{ role: "user", content: buildUserMessage(sub) }],

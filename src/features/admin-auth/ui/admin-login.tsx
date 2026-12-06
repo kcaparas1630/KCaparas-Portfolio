@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { useAdminLogin } from "@/entities/admin-session";
 import { ADMIN_WALL_PATH } from "@/shared/lib/admin-routes";
 
@@ -17,7 +17,7 @@ export function AdminLogin() {
     },
   });
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function submitLogin(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!token || login.isPending) return;
     setError("");
@@ -25,7 +25,7 @@ export function AdminLogin() {
   }
 
   return (
-    <form className="wall-form admin-login" onSubmit={handleSubmit} noValidate>
+    <form className="wall-form admin-login" onSubmit={submitLogin} noValidate>
       <label className="wall-form__field">
         <span className="wall-form__label">admin token</span>
         <input
@@ -33,8 +33,8 @@ export function AdminLogin() {
           value={token}
           autoComplete="off"
           placeholder="paste WALL_ADMIN_TOKEN"
-          onChange={(e) => {
-            setToken(e.currentTarget.value);
+          onChange={(event) => {
+            setToken(event.currentTarget.value);
           }}
         />
       </label>

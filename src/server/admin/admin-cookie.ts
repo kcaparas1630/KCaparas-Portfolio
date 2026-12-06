@@ -1,6 +1,6 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { env } from "@/server/environment";
+import { environment } from "@/server/environment";
 
 export const ADMIN_COOKIE = "wall_admin";
 export const ADMIN_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -20,7 +20,7 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 export function makeAdminCookieValue(): string {
-  return sign(env.WALL_ADMIN_TOKEN);
+  return sign(environment.WALL_ADMIN_TOKEN);
 }
 
 export function verifyAdminCookieValue(
@@ -28,11 +28,11 @@ export function verifyAdminCookieValue(
 ): boolean {
   if (!value) return false;
 
-  return safeEqual(value, sign(env.WALL_ADMIN_TOKEN));
+  return safeEqual(value, sign(environment.WALL_ADMIN_TOKEN));
 }
 
 export function tokenMatches(provided: string | undefined | null): boolean {
   if (!provided) return false;
 
-  return safeEqual(provided, env.WALL_ADMIN_TOKEN);
+  return safeEqual(provided, environment.WALL_ADMIN_TOKEN);
 }

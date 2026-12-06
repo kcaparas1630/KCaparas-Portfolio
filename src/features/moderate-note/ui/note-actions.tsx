@@ -11,8 +11,8 @@ interface Properties {
 export function NoteActions({ noteId, queue, onError }: Properties) {
   const { setStatus, remove } = useModerationActions();
   const busy =
-    (setStatus.isPending && setStatus.variables?.id === noteId) ||
-    (remove.isPending && remove.variables?.id === noteId);
+    (setStatus.isPending && setStatus.variables.id === noteId) ||
+    (remove.isPending && remove.variables.id === noteId);
   const fail = (error: { message: string }) =>
     onError?.(error.message || "Action failed.");
 

@@ -47,7 +47,7 @@ function reveal(button: HTMLButtonElement, update: () => void) {
       ),
     () => {},
   );
-  transition.finished.finally(() => {
+  void transition.finished.finally(() => {
     root.classList.remove("theme-switching");
   });
 }
@@ -60,7 +60,7 @@ export function ThemeToggle() {
     setPressed(isDusk());
   }, []);
 
-  function handleClick() {
+  function toggleTheme() {
     const button = buttonReference.current;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const update = () => {
@@ -68,7 +68,7 @@ export function ThemeToggle() {
       setPressed(isDusk());
     };
 
-    if (!button || !document.startViewTransition || reduced) update();
+    if (!button || !("startViewTransition" in document) || reduced) update();
     else reveal(button, update);
   }
 
@@ -80,7 +80,7 @@ export function ThemeToggle() {
       data-theme-toggle
       aria-label="Dusk theme"
       aria-pressed={pressed}
-      onClick={handleClick}
+      onClick={toggleTheme}
     >
       <svg
         className={`${String(styles.icon)} ${String(styles.sun)}`}

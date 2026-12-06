@@ -18,7 +18,7 @@ import {
 } from "@/entities/note";
 import { NoteForm, type SubmittedNote } from "@/features/submit-note";
 import "@/shared/styles/wall.css";
-import { clamp, hashStr, mulberry32 } from "@/shared/lib/scatter";
+import { clamp, hashString, mulberry32 } from "@/shared/lib/scatter";
 
 const NOTE_W = 230;
 const NOTE_H = 150;
@@ -124,7 +124,7 @@ export function Wall({ initialNotes }: WallProperties) {
     const next: Record<string, NotePosition> = {};
 
     notes.forEach((note, index) => {
-      const rng = mulberry32(hashStr(note.id));
+      const rng = mulberry32(hashString(note.id));
       const base = {
         x: PAD + rng() * (maxX - PAD),
         y: PAD + rng() * (maxY - PAD),
@@ -196,7 +196,7 @@ export function Wall({ initialNotes }: WallProperties) {
     };
   }, []);
 
-  function handleNotePointerDown(
+  function onNotePointerDown(
     event: ReactPointerEvent<HTMLDivElement>,
     id: string,
   ) {
@@ -223,7 +223,7 @@ export function Wall({ initialNotes }: WallProperties) {
     });
   }
 
-  function handleBlankPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+  function onBlankPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (isMobile()) return;
     event.preventDefault();
     dragReference.current = {
@@ -238,7 +238,7 @@ export function Wall({ initialNotes }: WallProperties) {
     setDraggingId("__new__");
   }
 
-  function handleBlankClick() {
+  function onBlankClick() {
     if (suppressClickReference.current) {
       suppressClickReference.current = false;
 
@@ -249,7 +249,7 @@ export function Wall({ initialNotes }: WallProperties) {
     openDialog();
   }
 
-  function handleBlankKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
+  function onBlankKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       dropPosReference.current = null;
@@ -257,11 +257,11 @@ export function Wall({ initialNotes }: WallProperties) {
     }
   }
 
-  function handleDialogClick(event: ReactMouseEvent<HTMLDialogElement>) {
+  function onDialogClick(event: ReactMouseEvent<HTMLDialogElement>) {
     if (event.target === dialogReference.current) closeDialog();
   }
 
-  function handleSubmitted(submitted: SubmittedNote) {
+  function onSubmitted(submitted: SubmittedNote) {
     if (submitted.status === "approved") {
       if (dropPosReference.current)
         manualReference.current[submitted.noteId] = dropPosReference.current;
@@ -301,9 +301,9 @@ export function Wall({ initialNotes }: WallProperties) {
           role="button"
           tabIndex={0}
           aria-label="leave a note"
-          onPointerDown={handleBlankPointerDown}
-          onClick={handleBlankClick}
-          onKeyDown={handleBlankKeyDown}
+          onPointerDown={onBlankPointerDown}
+          onClick={onBlankClick}
+          onKeyDown={onBlankKeyDown}
         >
           <span className="wall-note--new__label">+ leave a note</span>
           <span className="wall-note--new__hint">
@@ -323,7 +323,7 @@ export function Wall({ initialNotes }: WallProperties) {
                 note={note}
                 position={position}
                 dragging={draggingId === note.id}
-                onPointerDown={handleNotePointerDown}
+                onPointerDown={onNotePointerDown}
               />
             )
           );
@@ -333,7 +333,7 @@ export function Wall({ initialNotes }: WallProperties) {
       <dialog
         ref={dialogReference}
         className="wall-dialog"
-        onClick={handleDialogClick}
+        onClick={onDialogClick}
       >
         <div className="wall-dialog__panel">
           <div className="wall-dialog__head">
@@ -347,7 +347,7 @@ export function Wall({ initialNotes }: WallProperties) {
               ×
             </button>
           </div>
-          <NoteForm onSubmitted={handleSubmitted} />
+          <NoteForm onSubmitted={onSubmitted} />
         </div>
       </dialog>
     </div>

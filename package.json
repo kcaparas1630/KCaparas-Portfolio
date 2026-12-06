@@ -8,8 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "db:local": "node scripts/db-local.mjs",
-    "s3:local": "node scripts/s3-local.mjs",
+    "db:local": "bun scripts/database-local.ts",
+    "s3:local": "bun scripts/s3-local.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
@@ -50,6 +50,7 @@
   "devDependencies": {
     "@feature-sliced/steiger-plugin": "^0.8.2",
     "@next/eslint-plugin-next": "16.4.6",
+    "@steiger/toolkit": "0.2.4",
     "@swc/core": "1.16.22",
     "@swc/jest": "0.2.39",
     "@tailwindcss/postcss": "^4.3.5",

@@ -19,7 +19,10 @@ export function buildWordPoints(
   plain: string[],
 ): WordPoint[] {
   const total = loose.length + plain.length;
-  const slots: GlobeWord[] = new Array(total);
+  const slots = Array.from<unknown, GlobeWord | undefined>(
+    { length: total },
+    () => undefined,
+  );
 
   loose.forEach((word, k) => {
     slots[Math.floor(((k + 0.5) * total) / loose.length)] = word;
@@ -31,9 +34,11 @@ export function buildWordPoints(
     slots[index] = { word: plain[next++] ?? "" };
   }
 
+  const filled = slots.map((slot) => slot ?? { word: "" });
+
   const phi = Math.PI * (Math.sqrt(5) - 1);
 
-  return slots.map((slot, index) => {
+  return filled.map((slot, index) => {
     const y = 1 - (index / (total - 1)) * 2;
     const r = Math.sqrt(1 - y * y);
 

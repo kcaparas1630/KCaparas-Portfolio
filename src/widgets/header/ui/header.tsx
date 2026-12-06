@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/features/theme-toggle";
 import styles from "./header.module.css";
@@ -23,13 +24,13 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.bar}>
-        <a
+        <Link
           className={styles.brand}
           href="/"
           aria-current={pathname === "/" ? "page" : undefined}
         >
           kent caparas<span className={styles.dot}>.</span>
-        </a>
+        </Link>
         <nav className={styles.nav} aria-label="Main">
           {LINKS.map((link) => (
             <a

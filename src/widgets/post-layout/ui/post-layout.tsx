@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   formatStamp,
@@ -34,7 +35,7 @@ export function PostLayout({ post, children }: Properties) {
       <div className={styles.prose}>{children}</div>
 
       <p className={styles.back}>
-        <a href="/blog">← All writing</a>
+        <Link href="/blog">← All writing</Link>
       </p>
     </article>
   );

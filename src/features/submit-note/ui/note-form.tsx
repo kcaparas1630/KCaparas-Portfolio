@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import {
   NOTE_BODY_MAX,
   NOTE_NAME_MAX,
@@ -67,7 +67,7 @@ export function NoteForm({ onSubmitted }: NoteFormProperties) {
   const over = body.length > NOTE_BODY_MAX;
   const canSubmit = body.trim().length > 0 && !over && !submit.isPending;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function submitNote(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!canSubmit) return;
     setStatus(null);
@@ -75,7 +75,7 @@ export function NoteForm({ onSubmitted }: NoteFormProperties) {
   }
 
   return (
-    <form className="wall-form" onSubmit={handleSubmit} noValidate>
+    <form className="wall-form" onSubmit={submitNote} noValidate>
       <div className="wall-form__row">
         <label className="wall-form__field">
           <span className="wall-form__label">name (optional)</span>
@@ -85,8 +85,8 @@ export function NoteForm({ onSubmitted }: NoteFormProperties) {
             maxLength={NOTE_NAME_MAX}
             placeholder="anon"
             autoComplete="off"
-            onChange={(e) => {
-              setName(e.currentTarget.value);
+            onChange={(event) => {
+              setName(event.currentTarget.value);
             }}
           />
         </label>
@@ -94,13 +94,15 @@ export function NoteForm({ onSubmitted }: NoteFormProperties) {
           <span className="wall-form__label">topic</span>
           <select
             value={topic}
-            onChange={(e) => {
-              setTopic(e.currentTarget.value as Topic);
+            onChange={(event) => {
+              const chosen = event.currentTarget.value;
+              const match = TOPICS.find((candidate) => candidate === chosen);
+              if (match) setTopic(match);
             }}
           >
-            {TOPICS.map((t) => (
-              <option key={t} value={t}>
-                {t}
+            {TOPICS.map((choice) => (
+              <option key={choice} value={choice}>
+                {choice}
               </option>
             ))}
           </select>
@@ -112,8 +114,8 @@ export function NoteForm({ onSubmitted }: NoteFormProperties) {
         <textarea
           value={body}
           placeholder="tell me something. ask anything. propose a collab."
-          onChange={(e) => {
-            setBody(e.currentTarget.value);
+          onChange={(event) => {
+            setBody(event.currentTarget.value);
           }}
         />
       </div>
