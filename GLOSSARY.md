@@ -26,6 +26,18 @@ _Avoid_: Summary, blurb, tagline
 A project shown on the home page, at its featured position: bottega-ui first, then bottega-ui-site, Diplex and FireflyBC.
 _Avoid_: Highlighted project, pinned project
 
+**Project facts**:
+What GitHub says about a featured project's repository: when it was last updated and its latest release. Read every hour; when GitHub fails, the previous facts stay.
+_Avoid_: Repo stats
+
+**Résumé**:
+Kent's résumé as published: a PDF and one image per page, rendered by Diplex from the source document. Only the current one is served.
+_Avoid_: CV
+
+**Workbook**:
+The home page, laid out as a notebook of pages: who, work, why, AI and the back cover.
+_Avoid_: Landing page, hero page
+
 **Project status**:
 Where a project stands: live, broken, work in progress, archived or day job.
 _Avoid_: Project state

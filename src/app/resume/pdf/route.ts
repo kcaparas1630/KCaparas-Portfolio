@@ -9,7 +9,7 @@ export async function GET() {
   return new Response(pdf, {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": 'inline; filename="kent-caparas-resume.pdf"',
+      "Content-Disposition": 'attachment; filename="kent-caparas-resume.pdf"',
     },
   });
 }

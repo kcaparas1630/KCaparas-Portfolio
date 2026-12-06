@@ -38,6 +38,7 @@ export function WorkbookMotion() {
       if (effect.cancelled) return;
 
       gsap.registerPlugin(SplitText, CustomEase, ScrollTrigger);
+      CustomEase.create("bounce", `M0,0 C${bezier("--ease-bounce")} 1,1`);
       CustomEase.create(
         "smoothOut",
         `M0,0 C${bezier("--ease-smooth-out")} 1,1`,
@@ -54,7 +55,10 @@ export function WorkbookMotion() {
           .from(name.chars, {
             yPercent: 110,
             opacity: 0,
-            stagger: { amount: STAGGER_CAP_SECONDS },
+            duration: seconds("--duration-fast"),
+            stagger: {
+              amount: settle - seconds("--duration-fast"),
+            },
           })
           .from(
             "[data-motion='lede']",
@@ -124,7 +128,7 @@ export function WorkbookMotion() {
               scale: 0.9,
               opacity: 0,
               duration: seconds("--duration-fast"),
-              ease: "back.out(2)",
+              ease: "bounce",
             },
             "-=0.1",
           );
