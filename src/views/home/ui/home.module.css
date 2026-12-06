@@ -105,6 +105,30 @@
   color: var(--color-sign-ink);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.ghost {
+  display: inline-block;
+  padding: 13px 20px;
+  border: 3px solid var(--color-sign-ink);
+  background: var(--color-panel-white);
+  color: var(--color-sign-ink);
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.ghost:hover {
+  background: var(--color-line-yellow);
+}
+
 .spec dl {
   margin: 8px 0 0;
 }
@@ -195,14 +219,13 @@
 }
 
 .noteAction {
-  top: 300px;
-  left: 640px;
+  top: 330px;
+  left: 600px;
 }
 
 .arrow {
-  top: 250px;
-  left: 700px;
-  transform: scale(-1, -1);
+  top: 340px;
+  left: 430px;
 }
 
 .projectNote {

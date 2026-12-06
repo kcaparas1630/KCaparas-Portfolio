@@ -64,12 +64,20 @@ export async function HomeView() {
               <p className={styles.lede} data-motion="lede">
                 {HEADLINE}
               </p>
+              <div className={styles.actions} data-motion="rise">
+                <a className={styles.cta} href={EMAIL_HREF}>
+                  If you&apos;re hiring, let&apos;s talk →
+                </a>
+                <a className={styles.ghost} href="#ai">
+                  Re-ink this page with AI
+                </a>
+              </div>
               <MarginNote className={styles.noteName} tilt={-4}>
                 150 / 900 / caps
                 <br />← one name, set huge
               </MarginNote>
               <MarginNote className={styles.noteAction} tilt={3}>
-                the one action ↗
+                the one action ↙
                 <br />
                 always yellow on ink
               </MarginNote>
