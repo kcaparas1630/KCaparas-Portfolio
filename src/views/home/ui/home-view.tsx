@@ -1,3 +1,5 @@
+import { featuredProjects, ProjectEntry } from "@/entities/project";
+import { getProjects } from "@/server/content/projects";
 import { EMAIL_HREF } from "@/shared/lib/contact";
 import styles from "./home.module.css";
 
@@ -18,7 +20,9 @@ function Tab({ children }: { children: string }) {
   );
 }
 
-export function HomeView() {
+export async function HomeView() {
+  const projects = featuredProjects(await getProjects());
+
   return (
     <div className={styles.workbook}>
       <section className={styles.page} id="who" aria-labelledby="who-title">
@@ -65,6 +69,9 @@ export function HomeView() {
         <h2 className={styles.heading} id="work-title">
           The work
         </h2>
+        {projects.map((project, index) => (
+          <ProjectEntry key={project.id} project={project} number={index + 1} />
+        ))}
       </section>
 
       <section className={styles.page} id="why" aria-labelledby="why-title">

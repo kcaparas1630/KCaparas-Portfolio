@@ -10,4 +10,6 @@ export {
   projectHref,
   isJob,
 } from "./lib/format";
+export { featuredProjects } from "./lib/featured";
 export { ProjectRow } from "./ui/project-row";
+export { ProjectEntry } from "./ui/project-entry";
