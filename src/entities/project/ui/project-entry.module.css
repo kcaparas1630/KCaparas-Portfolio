@@ -107,3 +107,22 @@
     grid-template-areas: "number" "text" "shot";
   }
 }
+
+.facts {
+  display: flex;
+  gap: 26px;
+  margin: 6px 0 0;
+}
+
+.facts dt {
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}

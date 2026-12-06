@@ -14,6 +14,8 @@ const schema = z.object({
 
   UPSTASH_REDIS_REST_URL: z.url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+
+  GITHUB_TOKEN: z.string().optional(),
 });
 
 const provided = Object.fromEntries(

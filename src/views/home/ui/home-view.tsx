@@ -1,5 +1,10 @@
-import { featuredProjects, ProjectEntry } from "@/entities/project";
+import {
+  featuredProjects,
+  ProjectEntry,
+  ProjectFacts,
+} from "@/entities/project";
 import { getProjects } from "@/server/content/projects";
+import { getProjectFacts } from "@/server/github";
 import { EMAIL_HREF } from "@/shared/lib/contact";
 import styles from "./home.module.css";
 
@@ -22,6 +27,9 @@ function Tab({ children }: { children: string }) {
 
 export async function HomeView() {
   const projects = featuredProjects(await getProjects());
+  const facts = await Promise.all(
+    projects.map((project) => getProjectFacts(project.data.repo)),
+  );
 
   return (
     <div className={styles.workbook}>
@@ -70,7 +78,12 @@ export async function HomeView() {
           The work
         </h2>
         {projects.map((project, index) => (
-          <ProjectEntry key={project.id} project={project} number={index + 1} />
+          <ProjectEntry
+            key={project.id}
+            project={project}
+            number={index + 1}
+            facts={facts[index] && <ProjectFacts {...facts[index]} />}
+          />
         ))}
       </section>
 
