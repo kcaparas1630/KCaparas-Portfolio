@@ -1,33 +1,5 @@
 .entry {
-  display: grid;
-  grid-template-columns: 72px 1fr minmax(0, 400px);
-  grid-template-areas: "number text picture";
-  gap: 28px;
-  padding: 34px 0 30px;
-  border-bottom: 2px dashed var(--pencil, currentColor);
-}
-
-.entry[data-flip] {
-  grid-template-columns: 72px minmax(0, 400px) 1fr;
-  grid-template-areas: "number picture text";
-}
-
-.number {
-  grid-area: number;
-  color: var(--color-signal-red);
-  font-family: var(--display, inherit);
-  font-size: 64px;
-  font-weight: 900;
-  line-height: 0.8;
-}
-
-.text {
-  grid-area: text;
-}
-
-.picture {
-  grid-area: picture;
-  align-self: center;
+  max-width: 62ch;
 }
 
 .type {
@@ -41,9 +13,9 @@
 .name {
   margin: 0;
   font-family: var(--display, inherit);
-  font-size: clamp(52px, 6.5vw, 96px);
+  font-size: clamp(44px, 5.5vw, 76px);
   font-weight: 900;
-  line-height: 0.82;
+  line-height: 0.85;
   text-transform: uppercase;
 }
 
@@ -53,15 +25,24 @@
     var(--color-line-yellow) 62% 86%,
     transparent 86%
   );
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
 }
 
 .line {
-  max-width: 46ch;
-  margin: 14px 0;
+  margin: 14px 0 10px;
   font-size: 20px;
   line-height: 1.45;
+}
+
+.role {
+  margin: 0 0 14px;
+  list-style: disc;
+  padding-left: 1.2em;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.role li::marker {
+  color: var(--color-signal-red);
 }
 
 .link {
@@ -74,14 +55,6 @@
   font-weight: 800;
   text-decoration: none;
   text-transform: uppercase;
-}
-
-@media (max-width: 800px) {
-  .entry,
-  .entry[data-flip] {
-    grid-template-columns: 1fr;
-    grid-template-areas: "number" "text" "picture";
-  }
 }
 
 .facts {

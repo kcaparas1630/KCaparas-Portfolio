@@ -224,16 +224,6 @@
   left: 430px;
 }
 
-.projectNote {
-  bottom: -46px;
-  left: -10px;
-}
-
-[data-flip] .projectNote {
-  right: 0;
-  left: auto;
-}
-
 .noteWhy {
   right: 60px;
   bottom: 24px;

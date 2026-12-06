@@ -101,62 +101,56 @@ export function WorkbookMotion() {
             `-=${String(fast)}`,
           );
 
-        for (const stage of gsap.utils.toArray<HTMLElement>(
-          "[data-motion='stage']",
-        )) {
-          const tapes = stage.querySelectorAll("[data-motion='tape']");
-          const highlight = stage.querySelector("[data-motion='highlight']");
-          const notes = stage.querySelectorAll("[data-motion='write']");
-
-          gsap.from(stage.querySelectorAll("svg path"), {
-            drawSVG: 0,
-            duration: settle * 2,
-            ease: "smoothOut",
-            stagger: stagger * 1.5,
-            scrollTrigger: { trigger: stage, start: "top 85%" },
-          });
-
-          gsap
-            .timeline({
-              scrollTrigger: {
-                trigger: stage,
-                start: "top 65%",
-                end: "top 20%",
-                scrub: 0.6,
-              },
-            })
-            .fromTo(
-              stage,
-              { "--progress": 0 },
-              { "--progress": 1, ease: "none", duration: 1 },
-            )
-            .from(
-              tapes,
-              { y: -rise, opacity: 0, duration: 0.15, ease: "bounce", stagger },
-              "-=0.5",
-            )
-            .from(
-              highlight,
-              { backgroundSize: "0% 100%", duration: 0.2, ease: "smoothOut" },
-              "-=0.45",
-            )
-            .to(notes, {
-              clipPath: WRITTEN_NOTE,
-              duration: 0.25,
+        const timeline = document.querySelector<HTMLElement>(
+          "[data-motion='timeline']",
+        );
+        if (timeline) {
+          gsap.fromTo(
+            timeline,
+            { "--drawn": 0 },
+            {
+              "--drawn": 1,
               ease: "none",
-            });
+              scrollTrigger: {
+                trigger: timeline,
+                start: "top 60%",
+                end: "bottom 60%",
+                scrub: true,
+              },
+            },
+          );
         }
 
-        for (const frame of gsap.utils.toArray<HTMLElement>(
-          "[data-motion='drift']",
+        for (const stop of gsap.utils.toArray<HTMLElement>(
+          "[data-motion='stop']",
         )) {
+          const marker = stop.querySelector<HTMLElement>(
+            "[data-motion='marker']",
+          );
+          if (marker) marker.dataset.waiting = "";
+
+          ScrollTrigger.create({
+            trigger: stop,
+            start: "top 60%",
+            onToggle: (self) => {
+              if (marker)
+                marker.toggleAttribute("data-waiting", !self.isActive);
+            },
+            end: "max",
+          });
+
           gsap.fromTo(
-            frame,
-            { y: rise * 2 },
+            stop,
+            { y: pixels("--distance-large") * 2 },
             {
-              y: -rise * 2,
+              y: 0,
               ease: "none",
-              scrollTrigger: { trigger: frame, scrub: true },
+              scrollTrigger: {
+                trigger: stop,
+                start: "top bottom",
+                end: "top 60%",
+                scrub: true,
+              },
             },
           );
         }

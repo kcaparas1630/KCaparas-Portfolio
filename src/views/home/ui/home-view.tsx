@@ -1,17 +1,11 @@
-import Image from "next/image";
-import {
-  featuredProjects,
-  ProjectEntry,
-  ProjectFacts,
-} from "@/entities/project";
+import { featuredProjects } from "@/entities/project";
 import { getProjects } from "@/server/content/projects";
 import { getCurrentResume } from "@/server/resume";
 import { EMAIL_HREF } from "@/shared/lib/contact";
 import { RESUME_HREF, RESUME_PDF_HREF } from "@/shared/lib/resume";
 import styles from "./home.module.css";
-import { InkStage } from "./ink-stage";
 import { MarginArrow, MarginNote } from "./margin-note";
-import { TapedFrame } from "./taped-frame";
+import { ProjectTimeline } from "./project-timeline";
 import { WorkbookMotion } from "./workbook-motion";
 
 const HEADLINE =
@@ -23,11 +17,6 @@ const SPEC = [
   { label: "Leans", value: "Frontend" },
   { label: "Loves", value: "Breaking and building things" },
 ];
-
-const PROJECT_NOTES: Partial<Record<number, string>> = {
-  1: "one line carries every sequence ↑",
-  2: "same tokens as the library?",
-};
 
 function Tab({ children }: { children: string }) {
   return (
@@ -105,61 +94,11 @@ export async function HomeView() {
           data-motion="page"
         >
           <Tab>p.2 · work</Tab>
-          <p className={styles.kicker}>
-            Drawn first, then built · in priority order
-          </p>
+          <p className={styles.kicker}>In priority order</p>
           <h2 className={styles.heading} id="work-title">
             The work
           </h2>
-          {projects.map((project, index) => {
-            const position = index + 1;
-            const flip = position % 2 === 0;
-            const note = PROJECT_NOTES[position];
-            const { image, name, lastUpdated, latestRelease } = project.data;
-
-            return (
-              <InkStage key={project.id} flip={flip}>
-                <ProjectEntry
-                  project={project}
-                  number={position}
-                  facts={
-                    lastUpdated && (
-                      <ProjectFacts
-                        lastUpdated={lastUpdated}
-                        latestRelease={latestRelease}
-                      />
-                    )
-                  }
-                  picture={
-                    <TapedFrame
-                      position={position}
-                      flip={flip}
-                      note={
-                        note && (
-                          <MarginNote
-                            className={styles.projectNote}
-                            tilt={flip ? 2 : -3}
-                          >
-                            {note}
-                          </MarginNote>
-                        )
-                      }
-                    >
-                      {image && (
-                        <Image
-                          src={image}
-                          alt={`${name}, as built`}
-                          width={1200}
-                          height={750}
-                          sizes="(max-width: 800px) 100vw, 400px"
-                        />
-                      )}
-                    </TapedFrame>
-                  }
-                />
-              </InkStage>
-            );
-          })}
+          <ProjectTimeline projects={projects} />
           {resume && (
             <p className={styles.resume}>
               Résumé, rendered by Diplex · <a href={RESUME_HREF}>View ↗</a> ·{" "}

@@ -26,6 +26,10 @@ _Avoid_: Summary, blurb, tagline
 What a project is, in two or three words, shown above its name on the home page: component library, docs site, rendering engine, 3D map.
 _Avoid_: Project kind, project category
 
+**Project role**:
+What Kent did on a project, as a few short bullet points under its card line on the home page. Kent writes them.
+_Avoid_: Responsibilities, contributions
+
 **Featured project**:
 A project shown on the home page, at its featured position: bottega-ui first, then bottega-ui-site, Diplex and FireflyBC.
 _Avoid_: Highlighted project, pinned project

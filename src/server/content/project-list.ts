@@ -10,6 +10,10 @@ export const PROJECTS: Project[] = [
       description: "Placeholder description.",
       projectType: "component library",
       cardLine: "Placeholder card line.",
+      role: [
+        "Placeholder: what Kent did on it.",
+        "Placeholder: another thing Kent did.",
+      ],
       featured: 1,
       lastUpdated: new Date("2026-12-06"),
       tags: [],
@@ -25,6 +29,10 @@ export const PROJECTS: Project[] = [
       description: "Placeholder description.",
       projectType: "docs site",
       cardLine: "Placeholder card line.",
+      role: [
+        "Placeholder: what Kent did on it.",
+        "Placeholder: another thing Kent did.",
+      ],
       featured: 2,
       lastUpdated: new Date("2026-12-05"),
       tags: [],
@@ -40,6 +48,10 @@ export const PROJECTS: Project[] = [
       description: "Placeholder description.",
       projectType: "rendering engine",
       cardLine: "Placeholder card line.",
+      role: [
+        "Placeholder: what Kent did on it.",
+        "Placeholder: another thing Kent did.",
+      ],
       featured: 3,
       lastUpdated: new Date("2026-11-12"),
       tags: [],
@@ -55,6 +67,10 @@ export const PROJECTS: Project[] = [
       description: "Placeholder description.",
       projectType: "3D map",
       cardLine: "Placeholder card line.",
+      role: [
+        "Placeholder: what Kent did on it.",
+        "Placeholder: another thing Kent did.",
+      ],
       featured: 4,
       lastUpdated: new Date("2026-11-12"),
       tags: [],
