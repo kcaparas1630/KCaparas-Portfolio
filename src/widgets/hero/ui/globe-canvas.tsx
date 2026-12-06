@@ -52,12 +52,25 @@ export function GlobeCanvas({ looseWords }: Properties) {
   const canvasReference = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const button = buttonReference.current;
-    const canvas = canvasReference.current;
-    const context = canvas?.getContext("2d");
-    const slot = document.querySelector<HTMLElement>("[data-globe-slot]");
-    const hero = document.querySelector<HTMLElement>("[data-hero]");
-    if (!button || !canvas || !context || !slot || !hero) return;
+    const foundButton = buttonReference.current;
+    const foundCanvas = canvasReference.current;
+    const foundContext = foundCanvas?.getContext("2d");
+    const foundSlot = document.querySelector<HTMLElement>("[data-globe-slot]");
+    const foundHero = document.querySelector<HTMLElement>("[data-hero]");
+    if (
+      !foundButton ||
+      !foundCanvas ||
+      !foundContext ||
+      !foundSlot ||
+      !foundHero
+    )
+      return;
+
+    const button: HTMLButtonElement = foundButton;
+    const canvas: HTMLCanvasElement = foundCanvas;
+    const context: CanvasRenderingContext2D = foundContext;
+    const slot: HTMLElement = foundSlot;
+    const hero: HTMLElement = foundHero;
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -99,17 +112,17 @@ export function GlobeCanvas({ looseWords }: Properties) {
     }
 
     function resize() {
-      size = slot!.clientWidth;
-      canvas!.width = Math.round(size * dpr);
-      canvas!.height = Math.round(size * dpr);
-      button!.style.width = `${size}px`;
-      button!.style.height = `${size}px`;
-      context!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      size = slot.clientWidth;
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+      button.style.width = `${String(size)}px`;
+      button.style.height = `${String(size)}px`;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
       kick();
     }
 
     function updatePlacement() {
-      const progress = reduced ? 0 : globeProgress(scrollY, hero!.offsetHeight);
+      const progress = reduced ? 0 : globeProgress(scrollY, hero.offsetHeight);
       const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
       const mini = miniSpot(
         innerWidth,
@@ -117,19 +130,19 @@ export function GlobeCanvas({ looseWords }: Properties) {
         toggle ? toggle.getBoundingClientRect() : null,
       );
 
-      place = globePlacement(slot!.getBoundingClientRect(), progress, mini);
+      place = globePlacement(slot.getBoundingClientRect(), progress, mini);
 
       const key = `${place.left.toFixed(1)} ${place.top.toFixed(1)} ${place.scale.toFixed(4)}`;
       if (key !== placeKey) {
         placeKey = key;
-        button!.style.transform = `translate(${place.left}px, ${place.top}px) scale(${place.scale})`;
+        button.style.transform = `translate(${String(place.left)}px, ${String(place.top)}px) scale(${String(place.scale)})`;
       }
 
       const parked = progress > 0.98;
 
-      button!.classList.toggle("is-mini", parked);
-      button!.tabIndex = parked ? 0 : -1;
-      button!.setAttribute("aria-hidden", String(!parked));
+      button.classList.toggle("is-mini", parked);
+      button.tabIndex = parked ? 0 : -1;
+      button.setAttribute("aria-hidden", String(!parked));
     }
 
     function drawRing(
@@ -139,7 +152,7 @@ export function GlobeCanvas({ looseWords }: Properties) {
       sinT: number,
       cosT: number,
     ) {
-      context!.beginPath();
+      context.beginPath();
 
       let started = false;
       for (const point of ring) {
@@ -149,12 +162,12 @@ export function GlobeCanvas({ looseWords }: Properties) {
           continue;
         }
 
-        if (started) context!.lineTo(c + r.x * R, c + r.y * R);
-        else context!.moveTo(c + r.x * R, c + r.y * R);
+        if (started) context.lineTo(c + r.x * R, c + r.y * R);
+        else context.moveTo(c + r.x * R, c + r.y * R);
         started = true;
       }
 
-      context!.stroke();
+      context.stroke();
     }
 
     function drawWord(
@@ -172,14 +185,14 @@ export function GlobeCanvas({ looseWords }: Properties) {
       font = Math.max(11, Math.round(font / 5.5) * 5.5);
       x = Math.round(x);
       y = Math.round(y);
-      context!.font = `${loose ? 500 : 400} ${font.toFixed(1)}px ${monoFont}`;
-      context!.fillStyle = loose ? accent : ink;
-      context!.globalAlpha = loose ? 0.5 + depth * 0.5 : 0.15 + depth * 0.45;
-      context!.fillText(point.word, x, y);
+      context.font = `${String(loose ? 500 : 400)} ${font.toFixed(1)}px ${monoFont}`;
+      context.fillStyle = loose ? accent : ink;
+      context.globalAlpha = loose ? 0.5 + depth * 0.5 : 0.15 + depth * 0.45;
+      context.fillText(point.word, x, y);
       if (isHovered) {
-        const width = context!.measureText(point.word).width;
+        const width = context.measureText(point.word).width;
 
-        context!.fillRect(x - width / 2, y + font * 0.62, width, 1.5);
+        context.fillRect(x - width / 2, y + font * 0.62, width, 1.5);
       }
 
       drawn.push({ id: point.id, word: point.word, x, y, font });
@@ -188,21 +201,21 @@ export function GlobeCanvas({ looseWords }: Properties) {
     function drawDot(point: WordPoint, x: number, y: number, depth: number) {
       const loose = Boolean(point.id);
 
-      context!.fillStyle = loose ? accent : ink;
-      context!.globalAlpha = loose ? 0.95 : 0.2 + depth * 0.4;
-      context!.beginPath();
-      context!.arc(
+      context.fillStyle = loose ? accent : ink;
+      context.globalAlpha = loose ? 0.95 : 0.2 + depth * 0.4;
+      context.beginPath();
+      context.arc(
         x,
         y,
         ((loose ? 1.9 : 1.1) * (0.6 + depth * 0.4)) / place.scale,
         0,
         Math.PI * 2,
       );
-      context!.fill();
+      context.fill();
     }
 
     function draw() {
-      context!.clearRect(0, 0, size, size);
+      context.clearRect(0, 0, size, size);
 
       const c = size / 2;
       const R = size * 0.42;
@@ -210,15 +223,15 @@ export function GlobeCanvas({ looseWords }: Properties) {
       const cosT = Math.cos(tilt);
       const k = clamp(size / 620, 0.8, 1.25);
 
-      context!.strokeStyle = accent;
-      context!.lineWidth = 1 / Math.max(place.scale, 0.2);
-      context!.globalAlpha = 0.22 + (1 - place.scale) * 0.25;
+      context.strokeStyle = accent;
+      context.lineWidth = 1 / Math.max(place.scale, 0.2);
+      context.globalAlpha = 0.22 + (1 - place.scale) * 0.25;
       for (const ring of rings) drawRing(ring, c, R, sinT, cosT);
 
       const asDots = place.scale < DOTS_BELOW;
 
-      context!.textAlign = "center";
-      context!.textBaseline = "middle";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
       drawn = [];
       for (const point of points) {
         const r = rotatePoint(point, yaw, sinT, cosT);
@@ -239,7 +252,7 @@ export function GlobeCanvas({ looseWords }: Properties) {
         else drawWord(point, x, y, depth, k);
       }
 
-      context!.globalAlpha = 1;
+      context.globalAlpha = 1;
     }
 
     function frame(now: number) {
@@ -281,7 +294,7 @@ export function GlobeCanvas({ looseWords }: Properties) {
     function setHovered(id: string | undefined) {
       if (id === hovered) return;
       hovered = id;
-      slot!.classList.toggle("is-over-word", Boolean(id));
+      slot.classList.toggle("is-over-word", Boolean(id));
       kick();
     }
 
@@ -295,7 +308,7 @@ export function GlobeCanvas({ looseWords }: Properties) {
         lastT: event.timeStamp,
         moved: false,
       };
-      slot!.setPointerCapture(event.pointerId);
+      slot.setPointerCapture(event.pointerId);
       kick();
     }
 
@@ -312,7 +325,7 @@ export function GlobeCanvas({ looseWords }: Properties) {
       );
       if (!drag.moved && travelled < DRAG_THRESHOLD) return;
       drag.moved = true;
-      slot!.classList.add("is-grabbing", "was-dragged");
+      slot.classList.add("is-grabbing", "was-dragged");
 
       const dx = event.clientX - drag.lastX;
       const dy = event.clientY - drag.lastY;
@@ -335,7 +348,7 @@ export function GlobeCanvas({ looseWords }: Properties) {
       yawVel = clamp(held ? 0 : yawVel, -MAX_FLING, MAX_FLING);
       if (reduced) yawVel = 0;
       drag = null;
-      slot!.classList.remove("is-grabbing");
+      slot.classList.remove("is-grabbing");
       if (wasClick) {
         const id = looseWordAt(event.clientX, event.clientY);
         if (id) dispatchEvent(new CustomEvent("board:focus", { detail: id }));
@@ -346,7 +359,7 @@ export function GlobeCanvas({ looseWords }: Properties) {
 
     function onPointerCancel() {
       drag = null;
-      slot!.classList.remove("is-grabbing");
+      slot.classList.remove("is-grabbing");
     }
 
     function onButtonClick() {

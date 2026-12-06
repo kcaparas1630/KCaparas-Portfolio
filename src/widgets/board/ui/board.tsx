@@ -443,8 +443,8 @@ export function Board({ items }: Properties) {
   let boardStyle: (CSSProperties & Record<string, string>) | undefined;
   if (live) {
     boardClass = "board is-live";
-    boardStyle = { "--note-w": `${noteWidthFor(width)}px` };
-    if (height) boardStyle.height = `${height}px`;
+    boardStyle = { "--note-w": `${String(noteWidthFor(width))}px` };
+    if (height) boardStyle.height = `${String(height)}px`;
   }
 
   return (

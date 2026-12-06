@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { layoutBoard } from "./board-layout";
 
 const notes = Array.from({ length: 11 }, (_, index) => ({
-  id: `n${index}`,
+  id: `n${String(index)}`,
   height: 90 + ((index * 37) % 80),
 }));
 
@@ -17,11 +17,11 @@ for (const width of [280, 320, 350, 760, 1072]) {
     for (const place of layout.places.values()) {
       assert.ok(
         place.x >= 0 && place.x + layout.noteWidth <= width,
-        `x in bounds at ${width}`,
+        `x in bounds at ${String(width)}`,
       );
       assert.ok(
         place.y >= 0 && place.y < layout.height,
-        `y in bounds at ${width}`,
+        `y in bounds at ${String(width)}`,
       );
     }
   }
@@ -46,7 +46,7 @@ for (const width of [280, 320, 350, 760, 1072]) {
 
       assert.ok(
         current && previous && current.y >= previous.y + previous.h,
-        `tidy overlap at ${width}`,
+        `tidy overlap at ${String(width)}`,
       );
     }
   }

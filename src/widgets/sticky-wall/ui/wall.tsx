@@ -280,8 +280,8 @@ export function Wall({ initialNotes }: WallProperties) {
   }
 
   const blankStyle = {
-    left: `${blankPos.x}px`,
-    top: `${blankPos.y}px`,
+    left: `${String(blankPos.x)}px`,
+    top: `${String(blankPos.y)}px`,
     transform: "rotate(-2deg)",
     zIndex: 10001,
   };
@@ -291,7 +291,9 @@ export function Wall({ initialNotes }: WallProperties) {
       <div
         className="wall-canvas"
         ref={canvasReference}
-        style={canvasHeight ? { height: `${canvasHeight}px` } : undefined}
+        style={
+          canvasHeight ? { height: `${String(canvasHeight)}px` } : undefined
+        }
       >
         <div
           className={`wall-note wall-note--new${draggingId === "__new__" ? " is-dragging" : ""}`}

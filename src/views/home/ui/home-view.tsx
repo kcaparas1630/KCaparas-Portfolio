@@ -18,7 +18,7 @@ const PHOTO_ALT = "Kent Caparas in a cream blazer, seated at a table";
 function readingLabel(minutes: number | undefined): string | undefined {
   if (!minutes) return undefined;
 
-  return `${minutes} min read`;
+  return `${String(minutes)} min read`;
 }
 
 function photoNote(): BoardItem {

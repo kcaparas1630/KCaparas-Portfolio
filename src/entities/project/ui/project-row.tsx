@@ -9,7 +9,9 @@ interface Properties {
 export function ProjectRow({ project }: Properties) {
   const { name, status, description, tags } = project.data;
   const statusClass =
-    status === "live" ? `${styles.status} ${styles.live}` : styles.status;
+    status === "live"
+      ? `${String(styles.status)} ${String(styles.live)}`
+      : styles.status;
 
   return (
     <a href={projectHref(project)} className={styles.row} data-reveal>

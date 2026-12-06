@@ -35,8 +35,8 @@ function reveal(button: HTMLButtonElement, update: () => void) {
       root.animate(
         {
           clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${r}px at ${x}px ${y}px)`,
+            `circle(0px at ${String(x)}px ${String(y)}px)`,
+            `circle(${String(r)}px at ${String(x)}px ${String(y)}px)`,
           ],
         },
         {
@@ -83,7 +83,7 @@ export function ThemeToggle() {
       onClick={handleClick}
     >
       <svg
-        className={`${styles.icon} ${styles.sun}`}
+        className={`${String(styles.icon)} ${String(styles.sun)}`}
         viewBox="0 0 24 24"
         aria-hidden="true"
       >
@@ -91,7 +91,7 @@ export function ThemeToggle() {
         <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
       </svg>
       <svg
-        className={`${styles.icon} ${styles.moon}`}
+        className={`${String(styles.icon)} ${String(styles.moon)}`}
         viewBox="0 0 24 24"
         aria-hidden="true"
       >

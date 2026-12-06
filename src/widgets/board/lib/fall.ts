@@ -19,7 +19,7 @@ const DROP_SCALE = 0.9;
 const BOUNCE = 220;
 
 function landedTransform(place: Placement): string {
-  return `translate(${place.x}px, ${place.y}px) rotate(${place.r}deg)`;
+  return `translate(${String(place.x)}px, ${String(place.y)}px) rotate(${String(place.r)}deg)`;
 }
 
 export function noteFrame(
@@ -50,7 +50,7 @@ export function noteFrame(
   const rotate = place.r + swing * (1 - tc);
 
   return {
-    transform: `translate(${place.x + x - end.x}px, ${place.y + y - end.y}px) rotate(${rotate}deg) scale(${scale})`,
+    transform: `translate(${String(place.x + x - end.x)}px, ${String(place.y + y - end.y)}px) rotate(${String(rotate)}deg) scale(${String(scale)})`,
     opacity: clamp(t * 5, 0, 1),
     flying: true,
   };

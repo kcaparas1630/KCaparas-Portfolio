@@ -10,7 +10,7 @@ function handler(request: Request) {
     createContext,
     onError({ path, error }) {
       if (error.code === "INTERNAL_SERVER_ERROR")
-        console.error(`[trpc] ${path}:`, error);
+        console.error(`[trpc] ${String(path)}:`, error);
     },
   });
 }

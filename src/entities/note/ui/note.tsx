@@ -23,9 +23,9 @@ export function Note({
   onPointerDown,
 }: NoteProperties) {
   const style = {
-    left: `${position.x}px`,
-    top: `${position.y}px`,
-    transform: `rotate(${position.rotate}deg)`,
+    left: `${String(position.x)}px`,
+    top: `${String(position.y)}px`,
+    transform: `rotate(${String(position.rotate)}deg)`,
     zIndex: position.zIndex,
   };
   const className = dragging ? "wall-note is-dragging" : "wall-note";

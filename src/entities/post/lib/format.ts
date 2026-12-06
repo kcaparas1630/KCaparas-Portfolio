@@ -5,7 +5,7 @@ export function formatStamp(date: Date): string {
   const m = String(date.getUTCMonth() + 1).padStart(2, "0");
   const d = String(date.getUTCDate()).padStart(2, "0");
 
-  return `${y}.${m}.${d}`;
+  return `${String(y)}.${m}.${d}`;
 }
 
 export function postTransitionName(post: Pick<Post, "id">): string {
