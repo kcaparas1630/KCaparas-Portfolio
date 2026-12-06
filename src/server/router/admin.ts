@@ -23,8 +23,6 @@ import { adminProcedure, publicProcedure, router } from "@/server/trpc/trpc";
 const LIMIT = 200;
 
 export const adminRouter = router({
-  // The one public procedure here: it is what creates the session adminProcedure
-  // checks for. The token is the gate, the rate limit stops brute forcing it.
   login: publicProcedure
     .input(z.object({ token: z.string().min(1) }))
     .mutation(async ({ ctx, input }) => {

@@ -1,5 +1,3 @@
-// Seeded randomness so the same id always lands in the same scatter.
-
 export function hashStr(input: string): number {
   let h = 2166136261;
   for (let index = 0; index < input.length; index++) {

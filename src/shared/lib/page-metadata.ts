@@ -10,8 +10,6 @@ interface PageMeta {
   description?: string;
 }
 
-// Next replaces openGraph, twitter and alternates wholesale rather than merging
-// them with the layout's, so every page declares the full set here.
 export function pageMetadata({
   path,
   title = DEFAULT_TITLE,

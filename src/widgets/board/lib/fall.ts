@@ -13,22 +13,15 @@ export interface NoteFrame {
   flying: boolean;
 }
 
-/** a note starts this size relative to a full size globe word */
 const START_SCALE = 0.2;
-/** notes without a globe word drop in from this far above */
 const DROP_HEIGHT = 160;
 const DROP_SCALE = 0.9;
-/** px of bounce per unit the spring overshoots */
 const BOUNCE = 220;
 
 function landedTransform(place: Placement): string {
   return `translate(${place.x}px, ${place.y}px) rotate(${place.r}deg)`;
 }
 
-/**
- * Where a note is drawn for fall progress t. `end` is the landed center in
- * viewport px, `start` is its globe word. Past 1 the spring reads as a bounce.
- */
 export function noteFrame(
   place: Placement,
   t: number,
@@ -51,7 +44,6 @@ export function noteFrame(
   }
 
   const tc = clamp(t, 0, 1);
-  // sideways first, then gravity
   const x = fromX + (end.x - fromX) * (1 - (1 - tc) ** 3);
   const y = fromY + (end.y - fromY) * tc * tc + Math.max(0, t - 1) * BOUNCE;
   const scale = fromScale + (1 - fromScale) * tc;

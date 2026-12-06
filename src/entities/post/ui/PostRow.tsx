@@ -9,7 +9,6 @@ import styles from "./post-row.module.css";
 
 interface Properties {
   post: Post;
-  /** title and meta only, for the home page */
   compact?: boolean;
 }
 

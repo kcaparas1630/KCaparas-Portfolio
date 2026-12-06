@@ -15,8 +15,6 @@ const LINKS: NavLink[] = [
   { label: "wall", href: "/wall" },
 ];
 
-// Plain anchors on purpose: full navigations keep the cross-document view
-// transitions and speculation-rules prerendering the motion design relies on.
 export function Header() {
   const pathname = usePathname();
   const isCurrent = (href: string) =>

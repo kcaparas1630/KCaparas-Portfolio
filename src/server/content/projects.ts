@@ -38,7 +38,6 @@ const isVisible = (project: Project): boolean =>
 const shippedAt = (project: Project): number =>
   project.data.date?.getTime() ?? 0;
 
-/** All visible projects, the day job first, then newest. Drafts are hidden in production builds. */
 export async function getProjects(): Promise<Project[]> {
   const rows = await db
     .select()
@@ -55,12 +54,10 @@ export async function getProjects(): Promise<Project[]> {
     });
 }
 
-/** The day job, always pinned on the home wall. */
 export async function getJobs(): Promise<Project[]> {
   return (await getProjects()).filter(isJob);
 }
 
-/** Newest side projects for the home wall, the day job excluded. */
 export async function getRecentProjects(limit: number): Promise<Project[]> {
   return (await getProjects()).filter((p) => !isJob(p)).slice(0, limit);
 }

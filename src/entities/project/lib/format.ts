@@ -8,12 +8,10 @@ const STATUS_LABELS: Record<ProjectStatus, string> = {
   job: "day job",
 };
 
-/** Display label for a project status. */
 export function statusLabel(status: ProjectStatus): string {
   return STATUS_LABELS[status];
 }
 
-/** Shared name so the row title morphs into the page heading. */
 export function projectTransitionName(project: Pick<Project, "id">): string {
   return `project-${project.id.replace(/[^a-z0-9-]/gi, "-")}`;
 }

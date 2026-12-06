@@ -1,4 +1,3 @@
-// run: bun src/widgets/board/lib/board-layout.check.ts
 import assert from "node:assert/strict";
 import { layoutBoard } from "./board-layout";
 
@@ -27,7 +26,6 @@ for (const width of [280, 320, 350, 760, 1072]) {
     }
   }
 
-  // tidy never overlaps within a column
   const byColumn = new Map<number, { y: number; h: number }[]>();
   for (const note of notes) {
     const place = tidy.places.get(note.id)!;
@@ -53,11 +51,9 @@ for (const width of [280, 320, 350, 760, 1072]) {
     }
   }
 
-  // same input, same mess
   assert.deepEqual(layoutBoard(notes, width, "scatter"), scatter);
 }
 
-// phones get two columns
 assert.equal(
   new Set([...layoutBoard(notes, 342, "tidy").places.values()].map((p) => p.x))
     .size,

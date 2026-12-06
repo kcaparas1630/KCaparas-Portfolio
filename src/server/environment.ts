@@ -1,9 +1,6 @@
 import "server-only";
 import { z } from "zod";
 
-// Newline-separated regex sources, kept out of source control (set in .env /
-// Vercel) so the public repo never reveals what the coarse filter matches.
-// Each non-empty line is compiled case-insensitive. Unset = no coarse filter.
 function compilePatterns(raw: string): RegExp[] {
   return raw
     .split(/\r?\n|;;;/)
@@ -27,11 +24,8 @@ const schema = z.object({
   AWS_S3_BUCKET: z.string(),
   AWS_ACCESS_KEY_ID: z.string(),
   AWS_SECRET_ACCESS_KEY: z.string(),
-  // Local MinIO only. Leave unset in production to use AWS S3.
   S3_ENDPOINT: z.url().optional(),
 
-  // Optional only until notes move to Postgres, then these go away. Without
-  // them the wall and admin login fail per request, the rest of the site works.
   UPSTASH_REDIS_REST_URL: z.url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
 
@@ -45,14 +39,12 @@ const schema = z.object({
   WALL_INJECTION_PATTERNS: z.string().default("").transform(compilePatterns),
 });
 
-// `KEY=` in a .env file means unset, not an empty value.
 const provided = Object.fromEntries(
   Object.entries(process.env).filter(([, value]) => value !== ""),
 );
 const parsed = schema.safeParse(provided);
 
 if (!parsed.success) {
-  // Names and reasons only, values must never reach a log.
   const problems = parsed.error.issues.map((issue) => {
     const name = issue.path.join(".");
 

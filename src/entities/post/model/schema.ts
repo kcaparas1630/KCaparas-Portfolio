@@ -20,9 +20,7 @@ export const PostFrontmatterSchema = z.object({
 export type PostFrontmatter = z.output<typeof PostFrontmatterSchema>;
 
 export interface Post {
-  /** the slug */
   id: string;
   data: PostFrontmatter;
-  /** where the MDX body lives in object storage */
   s3Key: string;
 }

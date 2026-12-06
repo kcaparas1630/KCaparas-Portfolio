@@ -16,7 +16,6 @@ interface BodyProperties {
   item: BoardItem;
 }
 
-// reuses the wall's paper colors
 const TOPIC: Record<BoardKind, string> = {
   photo: "photo",
   about: "hello",
@@ -53,7 +52,6 @@ function PhotoBody({ item }: BodyProperties) {
   );
 }
 
-// addresses wrap at the @ on narrow notes instead of mid word
 function breakAtSign(text = ""): ReactNode {
   const at = text.indexOf("@");
   if (at < 0) return text;
@@ -110,7 +108,6 @@ const BODIES: Record<BoardKind, (properties: BodyProperties) => ReactNode> = {
   invite: InviteBody,
 };
 
-// outside links open in a new tab
 function linkAttributes(href: string): { target?: string; rel?: string } {
   if (href.startsWith("http")) return { target: "_blank", rel: "noopener" };
 

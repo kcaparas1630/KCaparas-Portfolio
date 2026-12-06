@@ -6,7 +6,6 @@ export interface Spring {
 export interface SpringConfig {
   stiffness: number;
   damping: number;
-  /** distance and speed below which the spring counts as at rest */
   rest: number;
 }
 
@@ -14,7 +13,6 @@ export function spring(value: number): Spring {
   return { value, velocity: 0 };
 }
 
-/** One semi-implicit Euler step. Returns true when the spring is at rest. */
 export function stepSpring(
   s: Spring,
   target: number,

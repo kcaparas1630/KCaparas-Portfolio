@@ -12,11 +12,9 @@ import "./styles/motion.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...pageMetadata({ path: "/" }),
-  // no page of its own to point at, the 404 inherits this
   alternates: undefined,
 };
 
-// resolve theme and prove JS before first paint
 const THEME_SCRIPT = `(() => {
   const root = document.documentElement;
   root.classList.remove('no-js');
@@ -25,7 +23,6 @@ const THEME_SCRIPT = `(() => {
   } catch (_) {}
 })();`;
 
-// prerender same-site pages on hover so view transitions feel instant
 const SPECULATION_RULES = JSON.stringify({
   prerender: [
     {
@@ -39,7 +36,6 @@ const SPECULATION_RULES = JSON.stringify({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // the theme script edits this element's attributes before hydration
     <html lang="en" className="no-js" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
@@ -47,7 +43,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="speculationrules"
           dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }}
         />
-        {/* the name and body text paint in their real faces, no swap flash */}
         <link
           rel="preload"
           href="/fonts/basteleur/Basteleur-Bold.woff2"

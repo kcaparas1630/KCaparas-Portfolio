@@ -41,12 +41,9 @@ interface Body {
   r: Spring;
   fall: Spring;
   landed: boolean;
-  /** extra spin in degrees while falling */
   swing: number;
   height: number;
-  /** stacking order, bumped when dragged */
   stack: number;
-  /** springs hold still until then, so tidy up cascades */
   holdUntil: number;
   painted: { transform: string; opacity: number; z: number; flying: boolean };
 }
@@ -62,7 +59,6 @@ interface DragSession {
 
 const FALL: SpringConfig = { stiffness: 42, damping: 7.8, rest: 0.002 };
 const MOVE: SpringConfig = { stiffness: 190, damping: 24, rest: 0.05 };
-/** a note lets go once its spot passes this share of the viewport, and flies home past the second */
 const LAND_AT = 0.85;
 const LIFT_AT = 0.95;
 const CASCADE_MS = 22;
@@ -113,19 +109,16 @@ function zFor(body: Body, frame: NoteFrame, dragging: boolean): number {
   return Z.base + body.stack;
 }
 
-/** Writes only what changed since the last frame. */
 function paint(element: HTMLElement, body: Body, frame: NoteFrame, z: number) {
   const painted = body.painted;
   if (frame.transform !== painted.transform)
     element.style.transform = frame.transform;
   if (frame.opacity !== painted.opacity) {
     element.style.opacity = String(frame.opacity);
-    // hidden notes stay focusable, so tabbing to one scrolls it in and it lands
     element.style.pointerEvents = frame.opacity === 0 ? "none" : "";
   }
 
   if (z !== painted.z) element.style.zIndex = String(z);
-  // a promoted layer only while flying, so landed text re-rasterizes crisp
   if (frame.flying !== painted.flying)
     element.style.willChange = frame.flying ? "transform" : "";
   body.painted = {
@@ -136,7 +129,6 @@ function paint(element: HTMLElement, body: Body, frame: NoteFrame, z: number) {
   };
 }
 
-/** Advances one note. Returns true while it still needs frames. */
 function stepBody(
   body: Body,
   target: Placement,
@@ -225,7 +217,6 @@ export function Board({ items }: Properties) {
     };
   }, []);
 
-  // measure every note at its live width, then place it
   useLayoutEffect(() => {
     if (!live) return;
     const now = performance.now();
@@ -329,7 +320,6 @@ export function Board({ items }: Properties) {
     };
   }, [live]);
 
-  // one set of window listeners, the live drag sits in a ref
   useEffect(() => {
     const move = (event: PointerEvent) => {
       const session = dragReference.current;
@@ -386,7 +376,6 @@ export function Board({ items }: Properties) {
     };
   }, []);
 
-  // a click on a red globe word scrolls to its note and pulses it
   useEffect(() => {
     const onFocus = (event: Event) => {
       const id = (event as CustomEvent<string>).detail;
@@ -434,7 +423,6 @@ export function Board({ items }: Properties) {
     };
   }
 
-  // a drag ends in a click, which must not follow the link
   function handleClick(event: ReactMouseEvent<HTMLElement>) {
     if (!suppressClick.current) return;
     suppressClick.current = false;

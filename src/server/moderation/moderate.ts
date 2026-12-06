@@ -10,8 +10,6 @@ import type {
 import { MODERATION_PROMPT } from "./prompt";
 import { ModerationResultSchema } from "./schema";
 
-// maxRetries 0 keeps us inside the latency budget; a transient blip falls back
-// to pending rather than stalling.
 const anthropic = new Anthropic({
   apiKey: env.ANTHROPIC_API_KEY,
   maxRetries: 0,
@@ -21,8 +19,6 @@ const TIMEOUT_MS = 8000;
 
 export const APPROVE_THRESHOLD = 0.8;
 
-// Any failure path lands here, which maps to "pending" — a moderation failure
-// must never become an approval.
 const FALLBACK: ModerationResult = {
   verdict: "flag",
   confidence: 0,
@@ -44,7 +40,7 @@ function buildUserMessage(sub: Submission): string {
 
 export interface ModerationOutcome {
   result: ModerationResult;
-  ok: boolean; // false if we fell back (API/parse/schema failure)
+  ok: boolean;
 }
 
 export async function moderate(sub: Submission): Promise<ModerationOutcome> {
@@ -73,8 +69,6 @@ export async function moderate(sub: Submission): Promise<ModerationOutcome> {
   }
 }
 
-// Confidence only decides which bucket the note lands in; every note is still
-// persisted and audited regardless of verdict.
 export function statusForVerdict(
   result: ModerationResult,
   publicResults: boolean,

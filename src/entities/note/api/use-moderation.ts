@@ -10,7 +10,6 @@ export function useModerationQueue(queue: ModerationQueue) {
   return useQuery(trpc.admin.list.queryOptions({ queue }, { retry: false }));
 }
 
-/** approve / reject / delete, then refetch whichever queue is on screen. */
 export function useModerationActions() {
   const trpc = useTRPC();
   const queryClient = useQueryClient();

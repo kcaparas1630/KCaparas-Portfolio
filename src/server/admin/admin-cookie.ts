@@ -3,10 +3,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { env } from "@/server/environment";
 
 export const ADMIN_COOKIE = "wall_admin";
-export const ADMIN_COOKIE_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
+export const ADMIN_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 
-// Stateless signed cookie: HMAC of a fixed payload keyed by WALL_ADMIN_TOKEN.
-// Rotating the token invalidates every existing session for free.
 const PAYLOAD = "admin";
 
 function sign(secret: string): string {

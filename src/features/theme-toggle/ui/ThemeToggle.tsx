@@ -3,9 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./theme-toggle.module.css";
 
-/* Dusk toggle. The icon is driven by [data-theme] in CSS, so it is right
- * before any JS runs. The switch spreads as a circle from the button. */
-
 const isDusk = () =>
   document.documentElement.getAttribute("data-theme") === "dusk";
 
@@ -59,7 +56,6 @@ export function ThemeToggle() {
   const buttonReference = useRef<HTMLButtonElement>(null);
   const [pressed, setPressed] = useState(false);
 
-  // the theme is resolved by the inline head script before hydration
   useEffect(() => {
     setPressed(isDusk());
   }, []);
@@ -67,7 +63,6 @@ export function ThemeToggle() {
   function handleClick() {
     const button = buttonReference.current;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // startViewTransition runs its callback later, so the state is read in there
     const update = () => {
       apply();
       setPressed(isDusk());

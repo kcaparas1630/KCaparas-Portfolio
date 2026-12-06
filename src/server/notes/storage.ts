@@ -8,9 +8,6 @@ import type {
   Topic,
 } from "@/entities/note/model/types";
 
-// Storage boundary for notes. Redis today; the Drizzle/Supabase table replaces
-// the internals of this module without touching callers.
-
 const KEY = {
   note: (id: string) => `wall:note:${id}`,
   approved: "wall:approved",
@@ -29,12 +26,10 @@ function setKeyForStatus(status: NoteStatus): string | null {
     case "rejected":
       return KEY.rejected;
     default:
-      return null; // deleted lives in no set
+      return null;
   }
 }
 
-// Upstash auto-JSON-parses hash values on read, so a body of "42" could come
-// back as a number. Coerce every field explicitly to keep types honest.
 function rowToNote(row: Record<string, unknown> | null): Note | null {
   if (!row || Object.keys(row).length === 0) return null;
   const string_ = (v: unknown): string =>
@@ -100,7 +95,6 @@ async function getNotesFromSet(setKey: string, limit: number): Promise<Note[]> {
   return rows.map(rowToNote).filter((n): n is Note => n !== null);
 }
 
-// Public wall — only ever reads the approved set, never sees other states.
 export async function getApprovedNotes({
   limit = 100,
 }: { limit?: number } = {}): Promise<PublicNote[]> {
@@ -109,7 +103,6 @@ export async function getApprovedNotes({
   return notes.filter((n) => n.status === "approved").map(toPublicNote);
 }
 
-// Admin surfaces — full records, moderation internals included.
 export async function getPendingNotes({
   limit = 100,
 }: { limit?: number } = {}): Promise<Note[]> {
@@ -140,7 +133,6 @@ export async function updateNoteStatus(
 
   const newSet = setKeyForStatus(newStatus);
   if (newSet) {
-    // Rejections are scored by decision time; others keep submission order.
     const score =
       newStatus === "rejected"
         ? Date.now()
@@ -174,7 +166,6 @@ export async function appendAudit(
   await redis.rpush(KEY.audit, JSON.stringify(entry));
 }
 
-// Daily moderation counter for the cost cap. TTL just past 24h so it self-clears.
 export async function getDailyModerations(): Promise<number> {
   const day = new Date().toISOString().slice(0, 10);
 

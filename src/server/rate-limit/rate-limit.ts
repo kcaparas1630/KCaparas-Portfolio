@@ -5,7 +5,6 @@ import { redis } from "@/server/redis";
 
 const LOGIN_ATTEMPTS_PER_HOUR = 10;
 
-// Hash the IP before it's ever used as a key so we never store raw addresses.
 async function hashIp(ip: string): Promise<string> {
   const data = new TextEncoder().encode(`${ip}:${env.WALL_ADMIN_TOKEN}`);
   const digest = await crypto.subtle.digest("SHA-256", data);
@@ -19,10 +18,9 @@ async function hashIp(ip: string): Promise<string> {
 export interface RateLimitResult {
   success: boolean;
   remaining: number;
-  reset: number; // epoch ms when the window resets
+  reset: number;
 }
 
-// Sliding window, N requests/hour per hashed IP.
 function limiter(prefix: string, perHour: number) {
   return new Ratelimit({
     redis,
@@ -33,7 +31,6 @@ function limiter(prefix: string, perHour: number) {
 }
 
 const noteLimiter = limiter("wall:rate", env.WALL_RATE_LIMIT_PER_HOUR);
-// A separate bucket, so posting notes can't lock the admin out of logging in.
 const loginLimiter = limiter("admin:login-rate", LOGIN_ATTEMPTS_PER_HOUR);
 
 export async function checkRateLimit(ip: string): Promise<RateLimitResult> {

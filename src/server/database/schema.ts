@@ -1,4 +1,3 @@
-// No `server-only` here: drizzle-kit loads this file outside Next.
 import {
   jsonb,
   pgEnum,
@@ -35,8 +34,6 @@ export interface ProjectMeta {
   demo?: string;
 }
 
-// RLS with no policies: the server connects as the table owner and is
-// unaffected, while Supabase's public Data API can't read or write these.
 export const content = pgTable(
   "content",
   {
@@ -47,7 +44,6 @@ export const content = pgTable(
     excerpt: text("excerpt").notNull(),
     status: contentStatus("status").notNull().default("draft"),
     publishedAt: timestamp("published_at", { withTimezone: true }),
-    // content/<category>/<id>/<revision>.mdx
     s3Key: text("s3_key").notNull(),
     meta: jsonb("meta").$type<BlogMeta | ProjectMeta>().notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })

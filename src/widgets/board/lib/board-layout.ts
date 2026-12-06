@@ -5,7 +5,6 @@ export type BoardMode = "scatter" | "tidy";
 export interface Placement {
   x: number;
   y: number;
-  /** rotation in degrees */
   r: number;
 }
 
@@ -21,7 +20,7 @@ export interface BoardLayout {
 }
 
 const MAX_NOTE_WIDTH = 236;
-const MIN_TWO_UP_WIDTH = 148; // phones get two narrow columns instead of one long one
+const MIN_TWO_UP_WIDTH = 148;
 const GAP_X = 24;
 const NARROW_GAP_X = 14;
 const GAP_Y = { scatter: 30, tidy: 20 };
@@ -39,12 +38,10 @@ export function noteWidthFor(boardWidth: number): number {
   return Math.max(160, Math.min(MAX_NOTE_WIDTH, boardWidth - 8));
 }
 
-// scatter keeps a stable shuffle so the mess is the same on every visit
 function scatterOrder(notes: LayoutNote[]): LayoutNote[] {
   return [...notes].sort((a, b) => hashStr(a.id) - hashStr(b.id));
 }
 
-/** Masonry columns. Scatter adds a seeded jitter and tilt, tidy keeps the given order. */
 export function layoutBoard(
   notes: LayoutNote[],
   boardWidth: number,
@@ -73,7 +70,6 @@ export function layoutBoard(
     let r = 0;
 
     if (mode === "scatter") {
-      // a single column has room to wander sideways, wide boards only a little
       const wander = cols === 1 ? freeX : Math.min(28, gapX * 2);
 
       x = clamp(

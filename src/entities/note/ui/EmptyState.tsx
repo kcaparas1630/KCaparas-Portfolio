@@ -1,5 +1,3 @@
-// Shown when no notes are approved yet. One honest placeholder — no seeded
-// fake notes (empty is honest; fake is worse than empty).
 export function EmptyState() {
   return (
     <div className="wall-empty">

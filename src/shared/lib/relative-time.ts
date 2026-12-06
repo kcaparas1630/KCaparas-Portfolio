@@ -1,4 +1,3 @@
-/** Short age label for a note, like "3h ago". */
 export function relativeTime(iso: string): string {
   const then = new Date(iso).getTime();
   if (Number.isNaN(then)) return "";

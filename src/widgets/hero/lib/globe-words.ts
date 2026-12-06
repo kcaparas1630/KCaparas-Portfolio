@@ -1,8 +1,4 @@
-// Single-word labels distributed across the globe. Plain array so it can be
-// edited without touching the canvas code. Three buckets: tech verbs, RPG
-// nouns, and mood / identity words.
 export const GLOBE_WORDS: string[] = [
-  // tech verbs
   "build",
   "break",
   "debug",
@@ -24,7 +20,6 @@ export const GLOBE_WORDS: string[] = [
   "trace",
   "inspect",
   "hack",
-  // RPG nouns
   "crit",
   "spawn",
   "respawn",
@@ -45,7 +40,6 @@ export const GLOBE_WORDS: string[] = [
   "rune",
   "guild",
   "lore",
-  // mood / identity
   "curious",
   "restless",
   "stubborn",

@@ -6,7 +6,6 @@ export interface Vec {
 
 export interface WordPoint extends Vec {
   word: string;
-  /** board item id, set on words that fall off the globe */
   id?: string;
 }
 
@@ -15,7 +14,6 @@ export interface GlobeWord {
   id?: string;
 }
 
-/** Fibonacci sphere. Loose words are spaced evenly so they never bunch up. */
 export function buildWordPoints(
   loose: GlobeWord[],
   plain: string[],
@@ -48,7 +46,6 @@ export function buildWordPoints(
   });
 }
 
-/** Latitude and longitude rings for the wireframe. */
 export function buildRings(): Vec[][] {
   const rings: Vec[][] = [];
   for (let lat = -60; lat <= 60; lat += 30) {
@@ -83,7 +80,6 @@ export function buildRings(): Vec[][] {
   return rings;
 }
 
-/** Spin around y, then tilt around x. */
 export function rotatePoint(
   p: Vec,
   yaw: number,

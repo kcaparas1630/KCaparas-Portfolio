@@ -22,7 +22,6 @@ export function isSubmitTimeout(error: Error): boolean {
   return name === "TimeoutError" || name === "AbortError";
 }
 
-/** Sends a note to the server, which runs moderation before it is stored. */
 export function useSubmitNote({ onSuccess, onError }: Options) {
   const client = useTRPCClient();
 

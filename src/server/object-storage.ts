@@ -6,8 +6,6 @@ import {
 } from "@aws-sdk/client-s3";
 import { env } from "@/server/environment";
 
-// AWS S3 in production. Locally, S3_ENDPOINT points at MinIO, which addresses
-// buckets by path rather than by subdomain.
 const s3 = new S3Client({
   region: env.AWS_REGION,
   credentials: {

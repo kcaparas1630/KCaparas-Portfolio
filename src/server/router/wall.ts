@@ -19,7 +19,6 @@ import { normalizeWhitespace, screen } from "@/server/notes/validate";
 import { publicProcedure, router } from "@/server/trpc/trpc";
 
 export const wallRouter = router({
-  // Public read side: approved notes only.
   list: publicProcedure
     .input(
       z
@@ -30,7 +29,6 @@ export const wallRouter = router({
       try {
         return await getApprovedNotes({ limit: input.limit });
       } catch (error) {
-        // storage being down is not a crash, the wall just renders empty
         console.error("[wall] failed to load approved notes:", error);
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
@@ -42,7 +40,6 @@ export const wallRouter = router({
   submit: publicProcedure
     .input(SubmissionSchema)
     .mutation(async ({ ctx, input }) => {
-      // 1. Reject HTML and obvious injection before spending anything.
       const screened = screen({ name: input.name, body: input.body });
       if (!screened.ok) {
         throw new TRPCError(
@@ -52,7 +49,6 @@ export const wallRouter = router({
         );
       }
 
-      // 2. Rate-limit by IP (before moderation — don't pay for spam).
       const rate = await checkRateLimit(ctx.ip);
       if (!rate.success) {
         throw new TRPCError({
@@ -62,15 +58,12 @@ export const wallRouter = router({
         });
       }
 
-      // 3. Sanitize (normalize whitespace; HTML already rejected above).
       const submission = {
         name: normalizeWhitespace(input.name),
         topic: input.topic,
         body: normalizeWhitespace(input.body),
       };
 
-      // 4. Moderate — unless the daily cost cap is hit, in which case skip the call
-      //    and route to pending (a failed/absent moderation never auto-approves).
       let result: ModerationResult;
       let moderated: boolean;
       const used = await getDailyModerations();
@@ -90,7 +83,6 @@ export const wallRouter = router({
         moderated = outcome.ok;
       }
 
-      // 5. Decide bucket and persist.
       const status = statusForVerdict(result, env.WALL_PUBLIC_RESULTS);
       const note: Note = {
         id: nanoid(12),
@@ -106,7 +98,6 @@ export const wallRouter = router({
 
       await createNote(note);
 
-      // 6. Audit, then the Slack hook (fire-and-forget no-op for now).
       await audit({
         actor: "system",
         action: "submit",
@@ -120,8 +111,6 @@ export const wallRouter = router({
       });
       void notifySlack(note, result).catch(() => {});
 
-      // 7. Never reveal an auto-rejection to the submitter — report it as pending so
-      //    bad actors can't iterate against the moderator.
       const clientStatus = status === "approved" ? "approved" : "pending";
 
       return { status: clientStatus, noteId: note.id } as const;

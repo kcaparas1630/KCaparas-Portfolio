@@ -16,16 +16,14 @@ export const ProjectFrontmatterSchema = z.object({
   tags: z.array(z.string()),
   repo: z.string().url().optional(),
   demo: z.string().url().optional(),
-  date: z.coerce.date().optional(), // when it shipped, the day job has none
+  date: z.coerce.date().optional(),
   draft: z.boolean().default(false),
 });
 
 export type ProjectFrontmatter = z.output<typeof ProjectFrontmatterSchema>;
 
 export interface Project {
-  /** the slug */
   id: string;
   data: ProjectFrontmatter;
-  /** where the MDX body lives in object storage */
   s3Key: string;
 }

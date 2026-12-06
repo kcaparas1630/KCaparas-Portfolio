@@ -27,7 +27,6 @@ function toPost(row: Content): Post {
 
 const isVisible = (post: Post): boolean => (isProd ? !post.data.draft : true);
 
-/** All visible posts, newest first. Drafts are hidden in production builds. */
 export async function getPublishedPosts(): Promise<Post[]> {
   const rows = await db
     .select()
@@ -40,7 +39,6 @@ export async function getPublishedPosts(): Promise<Post[]> {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-/** The N most recent posts for the home page log. */
 export async function getRecentPosts(limit = 4): Promise<Post[]> {
   return (await getPublishedPosts()).slice(0, limit);
 }

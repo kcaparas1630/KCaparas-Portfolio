@@ -3,7 +3,6 @@ import type { BoardItem } from "./board-item";
 const EMAIL = "kentcaparas12@gmail.com";
 const GITHUB = "https://github.com/kent-caparas";
 
-/** Lines from the hello world post, trimmed. */
 export const ABOUT_NOTES: BoardItem[] = [
   {
     id: "about-use-cases",

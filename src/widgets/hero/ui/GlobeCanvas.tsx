@@ -40,11 +40,11 @@ interface DragState {
   moved: boolean;
 }
 
-const DRIFT = 0.11; // rad per second, about one turn a minute
-const DRAG_SPEED = 0.0065; // rad per px
-const MAX_FLING = 14; // rad per second
+const DRIFT = 0.11;
+const DRAG_SPEED = 0.0065;
+const MAX_FLING = 14;
 const REST_TILT = -0.35;
-const DOTS_BELOW = 0.42; // under this scale, words draw as dots
+const DOTS_BELOW = 0.42;
 const DRAG_THRESHOLD = 4;
 
 export function GlobeCanvas({ looseWords }: Properties) {
@@ -169,7 +169,6 @@ export function GlobeCanvas({ looseWords }: Properties) {
       let font = (9 + depth * 6) * k;
       if (loose) font *= 1.12;
       if (isHovered) font *= 1.22;
-      // Departure Mono is a pixel font, it stays crisp on half steps of 11px
       font = Math.max(11, Math.round(font / 5.5) * 5.5);
       x = Math.round(x);
       y = Math.round(y);
@@ -186,7 +185,6 @@ export function GlobeCanvas({ looseWords }: Properties) {
       drawn.push({ id: point.id, word: point.word, x, y, font });
     }
 
-    // dots keep the globe readable once it is corner sized
     function drawDot(point: WordPoint, x: number, y: number, depth: number) {
       const loose = Boolean(point.id);
 
@@ -332,7 +330,6 @@ export function GlobeCanvas({ looseWords }: Properties) {
     function onPointerUp(event: PointerEvent) {
       if (!drag) return;
       const wasClick = !drag.moved;
-      // holding still before letting go means no fling
       const held = event.timeStamp - drag.lastT > 90;
 
       yawVel = clamp(held ? 0 : yawVel, -MAX_FLING, MAX_FLING);
@@ -388,7 +385,6 @@ export function GlobeCanvas({ looseWords }: Properties) {
     addEventListener("scroll", kick, { passive: true, signal });
 
     return () => {
-      // StrictMode runs this effect twice, nothing from the first pass may survive
       disposed = true;
       cancelAnimationFrame(raf);
       listeners.abort();

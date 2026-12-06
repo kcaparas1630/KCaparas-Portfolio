@@ -112,13 +112,11 @@ export function Wall({ initialNotes }: WallProperties) {
   const canvasHeight = useMemo(() => {
     if (width <= 0) return 0;
     const perRow = Math.max(1, Math.floor(width / (NOTE_W + 24)));
-    const rows = Math.max(1, Math.ceil((notes.length + 1) / perRow)); // +1 for the blank note
+    const rows = Math.max(1, Math.ceil((notes.length + 1) / perRow));
 
     return Math.max(rows * (NOTE_H + 48) + 80, 360);
   }, [width, notes.length]);
 
-  // Deterministic per-note layout: same id → same scatter. Manual positions
-  // (drags + drops) override the deterministic base and survive recompute.
   useEffect(() => {
     if (width <= 0) return;
     const maxX = Math.max(PAD, width - NOTE_W - PAD);
@@ -138,14 +136,12 @@ export function Wall({ initialNotes }: WallProperties) {
         x: manual ? manual.x : base.x,
         y: manual ? manual.y : base.y,
         rotate,
-        zIndex: notes.length - index, // newer notes sit on top
+        zIndex: notes.length - index,
       };
     });
     setPositions(next);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [width, canvasHeight, idsKey]);
 
-  // Single set of window listeners; the live drag lives in a ref.
   useEffect(() => {
     const move = (event: PointerEvent) => {
       const session = dragReference.current;
@@ -181,7 +177,7 @@ export function Wall({ initialNotes }: WallProperties) {
       if (session.kind === "new") {
         if (session.moved) {
           dropPosReference.current = clampToCanvas(blankPosReference.current);
-          suppressClickReference.current = true; // a click fires after the drag; ignore it
+          suppressClickReference.current = true;
           openDialog();
         }
 
@@ -198,14 +194,13 @@ export function Wall({ initialNotes }: WallProperties) {
       window.removeEventListener("pointerup", end);
       window.removeEventListener("pointercancel", end);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function handleNotePointerDown(
     event: ReactPointerEvent<HTMLDivElement>,
     id: string,
   ) {
-    if (isMobile()) return; // stacked layout, no drag
+    if (isMobile()) return;
     const pos = positions[id];
     if (!pos) return;
     event.preventDefault();
@@ -229,7 +224,7 @@ export function Wall({ initialNotes }: WallProperties) {
   }
 
   function handleBlankPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
-    if (isMobile()) return; // tap is handled by the click fallback
+    if (isMobile()) return;
     event.preventDefault();
     dragReference.current = {
       kind: "new",
@@ -263,7 +258,7 @@ export function Wall({ initialNotes }: WallProperties) {
   }
 
   function handleDialogClick(event: ReactMouseEvent<HTMLDialogElement>) {
-    if (event.target === dialogReference.current) closeDialog(); // backdrop click
+    if (event.target === dialogReference.current) closeDialog();
   }
 
   function handleSubmitted(submitted: SubmittedNote) {

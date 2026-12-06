@@ -49,7 +49,6 @@ const projectNote = (project: Project): BoardItem => ({
 });
 
 export async function HomeView() {
-  // about, day job and links always stay, only writing and projects rotate
   const [jobs, projects, posts] = await Promise.all([
     getJobs(),
     getRecentProjects(3),

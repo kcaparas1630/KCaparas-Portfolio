@@ -1,4 +1,3 @@
-// a pushpin head seen from above, the needle is through the paper
 export function NotePin() {
   return (
     <svg

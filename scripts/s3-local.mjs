@@ -1,7 +1,3 @@
-// Starts MinIO and creates the bucket: `bun run s3:local`.
-//
-// Everything here is hardcoded to the local container, so this script can't
-// touch AWS whatever .env contains.
 import { spawnSync } from "node:child_process";
 import { CreateBucketCommand, S3Client } from "@aws-sdk/client-s3";
 

@@ -3,7 +3,6 @@ import { clamp } from "@/shared/lib/scatter";
 export interface GlobePlacement {
   left: number;
   top: number;
-  /** current size divided by the hero size */
   scale: number;
 }
 
@@ -17,7 +16,6 @@ const MINI_SIZE = { phone: 40, wide: 92 };
 const MINI_MARGIN = 20;
 const MINI_GAP = 12;
 const PHONE_WIDTH = 640;
-/** share of the hero height it takes to reach the corner */
 const TRAVEL = 0.7;
 
 function easeInOut(t: number): number {
@@ -28,12 +26,10 @@ function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
-/** 0 while the globe sits in the hero, 1 once it has shrunk into the corner. */
 export function globeProgress(scrollY: number, heroHeight: number): number {
   return easeInOut(clamp(scrollY / (heroHeight * TRAVEL), 0, 1));
 }
 
-/** Phones tuck the globe into the header next to the theme toggle, wider screens park it under the header. */
 export function miniSpot(
   viewportWidth: number,
   headerBottom: number,
@@ -58,7 +54,6 @@ export function miniSpot(
   };
 }
 
-/** Where the globe sits between its hero slot and its corner spot. */
 export function globePlacement(
   slot: DOMRect,
   progress: number,
