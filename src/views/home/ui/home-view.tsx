@@ -5,7 +5,9 @@ import {
 } from "@/entities/project";
 import { getProjects } from "@/server/content/projects";
 import { getProjectFacts } from "@/server/github";
+import { getCurrentResume } from "@/server/resume";
 import { EMAIL_HREF } from "@/shared/lib/contact";
+import { RESUME_HREF, RESUME_PDF_HREF } from "@/shared/lib/resume";
 import styles from "./home.module.css";
 
 const HEADLINE =
@@ -27,9 +29,10 @@ function Tab({ children }: { children: string }) {
 
 export async function HomeView() {
   const projects = featuredProjects(await getProjects());
-  const facts = await Promise.all(
-    projects.map((project) => getProjectFacts(project.data.repo)),
-  );
+  const [facts, resume] = await Promise.all([
+    Promise.all(projects.map((project) => getProjectFacts(project.data.repo))),
+    getCurrentResume(),
+  ]);
 
   return (
     <div className={styles.workbook}>
@@ -85,6 +88,12 @@ export async function HomeView() {
             facts={facts[index] && <ProjectFacts {...facts[index]} />}
           />
         ))}
+        {resume && (
+          <p className={styles.resume}>
+            Résumé, rendered by Diplex · <a href={RESUME_HREF}>View ↗</a> ·{" "}
+            <a href={RESUME_PDF_HREF}>PDF ↓</a>
+          </p>
+        )}
       </section>
 
       <section className={styles.page} id="why" aria-labelledby="why-title">

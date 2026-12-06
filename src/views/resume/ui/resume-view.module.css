@@ -1,0 +1,19 @@
+.resume {
+  display: grid;
+  gap: 24px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.download {
+  justify-self: end;
+  color: inherit;
+  font-weight: 600;
+}
+
+.page {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 16%);
+}
