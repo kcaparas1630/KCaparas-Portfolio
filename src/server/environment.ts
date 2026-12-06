@@ -4,7 +4,7 @@ import { z } from "zod";
 const schema = z.object({
   ANTHROPIC_API_KEY: z.string(),
   DATABASE_URL: z.url(),
-  RATE_LIMIT_SALT: z.string(),
+  RATE_LIMIT_SALT: z.string().optional(),
 
   AWS_REGION: z.string(),
   AWS_S3_BUCKET: z.string(),

@@ -9,7 +9,7 @@ Only rules that need a reviewer's judgment are written here.
 
 ## Rules are built test-first
 
-**We want**: each rule (rate limiting, theme validation, the contrast check, project facts) to arrive with a test, written before the code, one test and one piece of code at a time.
+**We want**: each rule (rate limiting, which content is visible, slug lookup) to arrive with a test, written before the code, one test and one piece of code at a time.
 **We don't want**: a rule added or changed with no test, or a batch of tests written before any code.
 **Checked by**: the review agent, which refuses a pull request that changes a rule without a test for it.
 
@@ -21,7 +21,7 @@ Only rules that need a reviewer's judgment are written here.
 
 ## A title states behaviour
 
-**We want**: a test title that is a sentence in glossary words, such as "rejects a theme whose text fails contrast".
+**We want**: a test title that is a sentence in glossary words, such as "hides a draft project from the projects list".
 **We don't want**: a title that names a function or says "works correctly".
 **Checked by**: the review agent.
 
@@ -33,7 +33,7 @@ Only rules that need a reviewer's judgment are written here.
 
 ## Fakes are only for what we do not own
 
-**We want**: a fake only for an outside service: Claude, Redis, S3, GitHub, Diplex.
+**We want**: a fake only for an outside service: Claude, Redis, S3.
 **We don't want**: a fake of our own code.
 **Checked by**: the review agent.
 

@@ -4,7 +4,9 @@ import { environment } from "@/server/environment";
 import { redis } from "@/server/redis";
 
 async function hashIp(ip: string): Promise<string> {
-  const data = new TextEncoder().encode(`${ip}:${environment.RATE_LIMIT_SALT}`);
+  const data = new TextEncoder().encode(
+    `${ip}:${environment.RATE_LIMIT_SALT ?? ""}`,
+  );
   const digest = await crypto.subtle.digest("SHA-256", data);
 
   return Array.from(new Uint8Array(digest))

@@ -52,10 +52,6 @@ export async function getProjects(): Promise<Project[]> {
     });
 }
 
-export async function getJobs(): Promise<Project[]> {
-  return (await getProjects()).filter(isJob);
-}
-
 export async function getRecentProjects(limit: number): Promise<Project[]> {
   return (await getProjects()).filter((p) => !isJob(p)).slice(0, limit);
 }
