@@ -31,27 +31,9 @@
   --color-line: #34454c; /* Slate Color */
   --color-glow: 244, 128, 103;
   color-scheme: dark;
-
-  /* at night every note is a menu window, 9.3:1 and 5.5:1 */
-  --note-hello: #12354e;
-  --note-idea: #12354e;
-  --note-feedback: #12354e;
-  --note-collab: #12354e;
-  --note-ink: #bce4e5;
-  --note-ink-faint: #97acc8;
-  --note-edge: #bce4e5;
 }
 
 :root {
-  /* Wada paper, the same colors as real sticky notes */
-  --note-hello: #ffffff;
-  --note-idea: #96d1aa; /* Cobalt Green */
-  --note-feedback: #fdd4bd; /* Seashell Pink */
-  --note-collab: #f8ed43; /* Lemon Yellow */
-  --note-ink: #051230;
-  --note-ink-faint: #12354e; /* 4.5:1 or better on every paper */
-  --note-edge: #051230;
-
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 0.18s;

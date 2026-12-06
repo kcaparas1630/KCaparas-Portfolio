@@ -3,12 +3,8 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { environment } from "@/server/environment";
 import { redis } from "@/server/redis";
 
-const LOGIN_ATTEMPTS_PER_HOUR = 10;
-
 async function hashIp(ip: string): Promise<string> {
-  const data = new TextEncoder().encode(
-    `${ip}:${environment.WALL_ADMIN_TOKEN}`,
-  );
+  const data = new TextEncoder().encode(`${ip}:${environment.RATE_LIMIT_SALT}`);
   const digest = await crypto.subtle.digest("SHA-256", data);
 
   return Array.from(new Uint8Array(digest))
@@ -23,24 +19,14 @@ export interface RateLimitResult {
   reset: number;
 }
 
-function limiter(prefix: string, perHour: number) {
-  return new Ratelimit({
+export function createRateLimiter(prefix: string, perHour: number) {
+  const limiter = new Ratelimit({
     redis,
     limiter: Ratelimit.slidingWindow(perHour, "1 h"),
     prefix,
     analytics: false,
   });
-}
 
-const noteLimiter = limiter("wall:rate", environment.WALL_RATE_LIMIT_PER_HOUR);
-const loginLimiter = limiter("admin:login-rate", LOGIN_ATTEMPTS_PER_HOUR);
-
-export async function checkRateLimit(ip: string): Promise<RateLimitResult> {
-  return noteLimiter.limit(await hashIp(ip));
-}
-
-export async function checkLoginRateLimit(
-  ip: string,
-): Promise<RateLimitResult> {
-  return loginLimiter.limit(await hashIp(ip));
+  return async (ip: string): Promise<RateLimitResult> =>
+    limiter.limit(await hashIp(ip));
 }

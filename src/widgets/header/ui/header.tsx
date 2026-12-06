@@ -13,7 +13,6 @@ interface NavLink {
 const LINKS: NavLink[] = [
   { label: "work", href: "/projects" },
   { label: "writing", href: "/blog" },
-  { label: "wall", href: "/wall" },
 ];
 
 export function Header() {

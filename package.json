@@ -14,7 +14,6 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "fsd": "steiger ./src",
-    "check:board": "bun src/widgets/board/lib/board-layout.check.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "fix": "prettier --write . && eslint --fix .",
