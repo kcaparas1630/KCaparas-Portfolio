@@ -7,18 +7,18 @@ import {
   ADMIN_COOKIE_MAX_AGE,
   makeAdminCookieValue,
   tokenMatches,
-} from '@/server/lib/admin-cookie';
-import { isProd } from '@/server/lib/env';
-import { audit } from '@/server/lib/notes/audit';
-import { checkLoginRateLimit } from '@/server/lib/rate-limit';
+} from '@/server/admin/admin-cookie';
+import { isProd } from '@/server/environment';
+import { audit } from '@/server/notes/audit';
+import { checkLoginRateLimit } from '@/server/rate-limit/rate-limit';
 import {
   getApprovedNotesFull,
   getPendingNotes,
   getRejectedNotes,
   softDeleteNote,
   updateNoteStatus,
-} from '@/server/lib/notes/storage';
-import { adminProcedure, publicProcedure, router } from '@/server/lib/trpc';
+} from '@/server/notes/storage';
+import { adminProcedure, publicProcedure, router } from '@/server/trpc/trpc';
 
 const LIMIT = 200;
 

@@ -82,7 +82,7 @@ export default defineConfig(
   },
   {
     files: [
-      "src/server/lib/env.ts",
+      "src/server/environment.ts",
       "scripts/**",
       "drizzle.config.ts",
       "eslint-rules/tests/no-direct-environment.test.ts",

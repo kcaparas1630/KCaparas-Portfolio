@@ -1,5 +1,5 @@
 import 'server-only';
-import { redis } from '@/server/lib/redis';
+import { redis } from '@/server/redis';
 import { toPublicNote } from '@/entities/note/model/types';
 import type { Note, NoteStatus, PublicNote, Topic } from '@/entities/note/model/types';
 

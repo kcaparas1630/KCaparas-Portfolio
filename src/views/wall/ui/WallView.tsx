@@ -1,5 +1,5 @@
 import type { PublicNote } from '@/entities/note';
-import { getApprovedNotes } from '@/server/lib/notes/storage';
+import { getApprovedNotes } from '@/server/notes/storage';
 import { PageIntro } from '@/shared/ui';
 import { Wall } from '@/widgets/sticky-wall';
 

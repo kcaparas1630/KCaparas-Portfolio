@@ -1,5 +1,5 @@
 import { projectTransitionName, statusLabel, type Project } from '@/entities/project';
-import { renderProject } from '@/server/lib/content/projects';
+import { renderProject } from '@/server/content/projects';
 import styles from './project.module.css';
 
 export async function ProjectView({ project }: { project: Project }) {

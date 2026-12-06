@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { ADMIN_COOKIE, verifyAdminCookieValue } from '@/server/lib/admin-cookie';
+import { ADMIN_COOKIE, verifyAdminCookieValue } from '@/server/admin/admin-cookie';
 import { ADMIN_PATH } from '@/shared/lib/admin-routes';
 
 // Guards the admin area. The admin root is the login page and stays reachable;

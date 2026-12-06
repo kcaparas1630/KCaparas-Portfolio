@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { SITE_URL } from '@/server/lib/env';
+import { SITE_URL } from '@/server/environment';
 import { pageMetadata } from '@/shared/lib/page-metadata';
 import { Footer } from '@/widgets/footer';
 import { Header } from '@/widgets/header';

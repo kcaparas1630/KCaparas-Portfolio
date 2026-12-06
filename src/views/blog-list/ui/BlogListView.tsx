@@ -1,5 +1,5 @@
 import { PostRow } from '@/entities/post';
-import { getPublishedPosts } from '@/server/lib/content/posts';
+import { getPublishedPosts } from '@/server/content/posts';
 import { PageIntro } from '@/shared/ui';
 
 export const BLOG_LEDE =

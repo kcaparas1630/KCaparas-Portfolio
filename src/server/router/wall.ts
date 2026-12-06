@@ -4,19 +4,19 @@ import { nanoid } from 'nanoid';
 import { z } from 'zod';
 import { SubmissionSchema } from '@/entities/note/model/schema';
 import type { ModerationResult, Note } from '@/entities/note/model/types';
-import { env } from '@/server/lib/env';
-import { moderate, statusForVerdict } from '@/server/lib/moderation/moderate';
-import { audit } from '@/server/lib/notes/audit';
-import { checkRateLimit } from '@/server/lib/rate-limit';
-import { notifySlack } from '@/server/lib/notes/slack';
+import { env } from '@/server/environment';
+import { moderate, statusForVerdict } from '@/server/moderation/moderate';
+import { audit } from '@/server/notes/audit';
+import { checkRateLimit } from '@/server/rate-limit/rate-limit';
+import { notifySlack } from '@/server/notes/slack';
 import {
   createNote,
   getApprovedNotes,
   getDailyModerations,
   incrementDailyModerations,
-} from '@/server/lib/notes/storage';
-import { normalizeWhitespace, screen } from '@/server/lib/notes/validate';
-import { publicProcedure, router } from '@/server/lib/trpc';
+} from '@/server/notes/storage';
+import { normalizeWhitespace, screen } from '@/server/notes/validate';
+import { publicProcedure, router } from '@/server/trpc/trpc';
 
 export const wallRouter = router({
   // Public read side: approved notes only.

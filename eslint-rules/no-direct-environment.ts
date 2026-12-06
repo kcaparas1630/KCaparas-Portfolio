@@ -54,11 +54,11 @@ export const noDirectEnvironment = createRule({
     type: "problem",
     docs: {
       description:
-        "Environment variables are read only through src/server/lib/env.ts.",
+        "Environment variables are read only through src/server/environment.ts.",
     },
     messages: {
       directEnvironment:
-        "Read environment variables only through src/server/lib/env.ts.",
+        "Read environment variables only through src/server/environment.ts.",
     },
     schema: [],
   },

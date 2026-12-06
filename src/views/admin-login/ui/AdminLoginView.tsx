@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { AdminLogin, LogoutButton } from '@/features/admin-auth';
-import { ADMIN_COOKIE, verifyAdminCookieValue } from '@/server/lib/admin-cookie';
+import { ADMIN_COOKIE, verifyAdminCookieValue } from '@/server/admin/admin-cookie';
 import { ADMIN_WALL_PATH } from '@/shared/lib/admin-routes';
 import '@/shared/styles/wall.css';
 import styles from './admin-login.module.css';

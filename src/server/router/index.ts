@@ -1,5 +1,5 @@
 import 'server-only';
-import { router } from '@/server/lib/trpc';
+import { router } from '@/server/trpc/trpc';
 import { adminRouter } from './admin';
 import { wallRouter } from './wall';
 

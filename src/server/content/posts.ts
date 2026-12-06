@@ -2,10 +2,10 @@ import 'server-only';
 import { eq } from 'drizzle-orm';
 import type { ReactNode } from 'react';
 import type { Post } from '@/entities/post/model/schema';
-import { db } from '@/server/lib/db';
-import { content, type BlogMeta, type Content } from '@/server/lib/db/schema';
-import { isProd } from '@/server/lib/env';
-import { getObjectText } from '@/server/lib/storage';
+import { db } from '@/server/database';
+import { content, type BlogMeta, type Content } from '@/server/database/schema';
+import { isProd } from '@/server/environment';
+import { getObjectText } from '@/server/object-storage';
 import { renderMdx } from './mdx';
 
 function toPost(row: Content): Post {

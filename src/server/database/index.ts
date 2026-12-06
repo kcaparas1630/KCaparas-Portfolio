@@ -1,7 +1,7 @@
 import 'server-only';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
-import { env } from '../env';
+import { env } from '@/server/environment';
 import * as schema from './schema';
 
 // Supabase's transaction pooler doesn't support prepared statements. The driver

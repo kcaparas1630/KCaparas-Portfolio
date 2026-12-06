@@ -1,5 +1,5 @@
 import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
-import { createContext } from '@/server/lib/context';
+import { createContext } from '@/server/trpc/context';
 import { appRouter } from '@/server/router';
 
 function handler(req: Request) {

@@ -2,7 +2,7 @@ import { defineConfig } from 'drizzle-kit';
 
 export default defineConfig({
   dialect: 'postgresql',
-  schema: './src/server/lib/db/schema.ts',
+  schema: './src/server/database/schema.ts',
   out: './drizzle',
   dbCredentials: {
     url: process.env.DATABASE_MIGRATION_URL ?? process.env.DATABASE_URL ?? '',

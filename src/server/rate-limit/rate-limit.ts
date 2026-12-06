@@ -1,7 +1,7 @@
 import 'server-only';
 import { Ratelimit } from '@upstash/ratelimit';
-import { env } from './env';
-import { redis } from './redis';
+import { env } from '@/server/environment';
+import { redis } from '@/server/redis';
 
 const LOGIN_ATTEMPTS_PER_HOUR = 10;
 

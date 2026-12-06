@@ -1,8 +1,8 @@
 import { getImageProps } from 'next/image';
 import { formatStamp, postHref } from '@/entities/post';
-import { getRecentPosts } from '@/server/lib/content/posts';
+import { getRecentPosts } from '@/server/content/posts';
 import { projectHref, statusLabel, type Project } from '@/entities/project';
-import { getJobs, getRecentProjects } from '@/server/lib/content/projects';
+import { getJobs, getRecentProjects } from '@/server/content/projects';
 import { ABOUT_NOTES, Board, LINK_NOTES, type BoardItem } from '@/widgets/board';
 import { Hero } from '@/widgets/hero';
 import portrait from '../assets/portrait.jpg';

@@ -1,5 +1,5 @@
 import 'server-only';
-import { env } from '@/server/lib/env';
+import { env } from '@/server/environment';
 
 // Defense-in-depth: validation runs before any moderation call so we never
 // burn an Anthropic request on garbage, and never store raw HTML.

@@ -1,6 +1,6 @@
 import 'server-only';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { env } from '@/server/lib/env';
+import { env } from '@/server/environment';
 
 export const ADMIN_COOKIE = 'wall_admin';
 export const ADMIN_COOKIE_MAX_AGE = 60 * 60 * 24 * 7; // 7 days

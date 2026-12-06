@@ -3,10 +3,10 @@ import { eq } from 'drizzle-orm';
 import type { ReactNode } from 'react';
 import { isJob } from '@/entities/project/lib/format';
 import type { Project } from '@/entities/project/model/schema';
-import { db } from '@/server/lib/db';
-import { content, type Content, type ProjectMeta } from '@/server/lib/db/schema';
-import { isProd } from '@/server/lib/env';
-import { getObjectText } from '@/server/lib/storage';
+import { db } from '@/server/database';
+import { content, type Content, type ProjectMeta } from '@/server/database/schema';
+import { isProd } from '@/server/environment';
+import { getObjectText } from '@/server/object-storage';
 import { renderMdx } from './mdx';
 
 function toProject(row: Content): Project {

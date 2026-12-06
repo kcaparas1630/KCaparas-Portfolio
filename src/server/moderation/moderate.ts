@@ -1,7 +1,7 @@
 import 'server-only';
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
-import { env } from '@/server/lib/env';
+import { env } from '@/server/environment';
 import type { ModerationResult, NoteStatus, Submission } from '@/entities/note/model/types';
 import { MODERATION_PROMPT } from './prompt';
 import { ModerationResultSchema } from './schema';

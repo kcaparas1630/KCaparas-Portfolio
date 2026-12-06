@@ -1,6 +1,6 @@
 import { formatTag, postHref } from '@/entities/post';
-import { getPublishedPosts } from '@/server/lib/content/posts';
-import { SITE_URL } from '@/server/lib/env';
+import { getPublishedPosts } from '@/server/content/posts';
+import { SITE_URL } from '@/server/environment';
 
 export const dynamic = 'force-static';
 
