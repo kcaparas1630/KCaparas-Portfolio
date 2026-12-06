@@ -175,11 +175,11 @@ export function WorkbookMotion() {
         }
 
         gsap.from("#why [data-motion='body']", {
-          y: rise,
+          y: pixels("--distance-large"),
           opacity: 0,
           duration: settle,
           ease: "smoothOut",
-          stagger,
+          stagger: stagger * 2,
           scrollTrigger: { trigger: "#why", start: "top 70%" },
         });
 
