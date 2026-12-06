@@ -270,16 +270,51 @@
   }
 }
 
+.char {
+  display: inline-block;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  :global(html:not(.no-js):not([data-motion="done"]))
-    :is([data-motion="name"], [data-motion="lede"], [data-motion="rise"]) {
-    opacity: 0;
-    animation: reveal-without-script 0s 2s forwards;
+  .char {
+    animation-name: char-rise;
+    animation-duration: var(--duration-fast);
+    animation-timing-function: var(--ease-smooth-out);
+    animation-fill-mode: both;
+  }
+
+  .lede {
+    animation: soft-rise var(--duration-very-slow) var(--ease-smooth-out) 400ms
+      both;
+  }
+
+  .actions,
+  .spec {
+    animation: rise var(--duration-very-slow) var(--ease-smooth-out) 650ms both;
+  }
+
+  .spec {
+    animation-delay: 690ms;
   }
 }
 
-@keyframes reveal-without-script {
-  to {
-    opacity: 1;
+@keyframes char-rise {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-medium));
+    filter: blur(var(--blur-medium));
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-medium));
   }
 }

@@ -26,6 +26,38 @@ function Tab({ children }: { children: string }) {
   );
 }
 
+function SplitName({ words }: { words: string[] }) {
+  let index = 0;
+
+  return (
+    <span aria-hidden="true">
+      {words.map((word, wordIndex) => (
+        <span key={word}>
+          {wordIndex > 0 && <br />}
+          {Array.from(
+            new Intl.Segmenter().segment(word),
+            ({ segment }) => segment,
+          ).map((char) => {
+            const style = {
+              animationDelay: `calc(${String(index++)} * var(--duration-stagger))`,
+            };
+
+            return (
+              <span
+                key={`${word}-${String(index)}`}
+                className={styles.char}
+                style={style}
+              >
+                {char}
+              </span>
+            );
+          })}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export async function HomeView() {
   const projects = featuredProjects(await getProjects());
   const resume = await getCurrentResume();
@@ -46,15 +78,12 @@ export async function HomeView() {
               <p className={styles.kicker}>
                 Kent&apos;s workbook · design → build
               </p>
-              <h1 className={styles.name} id="who-title" data-motion="name">
-                Kent
-                <br />
-                Caparas
+              <h1 className={styles.name} id="who-title">
+                <span className="sr-only">Kent Caparas</span>
+                <SplitName words={["Kent", "Caparas"]} />
               </h1>
-              <p className={styles.lede} data-motion="lede">
-                {HEADLINE}
-              </p>
-              <div className={styles.actions} data-motion="rise">
+              <p className={styles.lede}>{HEADLINE}</p>
+              <div className={styles.actions}>
                 <a className={styles.cta} href={EMAIL_HREF}>
                   If you&apos;re hiring, let&apos;s talk →
                 </a>
@@ -73,7 +102,7 @@ export async function HomeView() {
               </MarginNote>
               <MarginArrow className={styles.arrow} />
             </div>
-            <div className={styles.spec} data-motion="rise">
+            <div className={styles.spec}>
               <p className={styles.kicker}>Spec sheet</p>
               <dl>
                 {SPEC.map(({ label, value }) => (

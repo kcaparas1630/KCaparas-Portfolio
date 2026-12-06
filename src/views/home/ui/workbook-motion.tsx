@@ -56,42 +56,17 @@ export function WorkbookMotion() {
       const settle = seconds("--duration-very-slow");
       const fast = seconds("--duration-fast");
       const stagger = seconds("--duration-stagger");
-      const rise = pixels("--distance-medium");
 
       root.dataset.motion = "done";
 
       const context = gsap.context(() => {
         gsap.set("[data-motion='write']", { clipPath: UNWRITTEN_NOTE });
 
-        const name = SplitText.create("[data-motion='name']", {
-          type: "words,chars",
-        });
-
         gsap
           .timeline({ defaults: { ease: "smoothOut", duration: settle } })
-          .from(name.chars, {
-            yPercent: 110,
-            opacity: 0,
-            duration: fast,
-            stagger: { amount: settle - fast },
-          })
-          .from(
-            "[data-motion='lede']",
-            {
-              y: rise,
-              opacity: 0,
-              filter: `blur(${token("--blur-medium")})`,
-              clearProps: "filter",
-            },
-            `-=${String(fast)}`,
-          )
-          .from(
-            "[data-motion='rise']",
-            { y: rise, opacity: 0, stagger },
-            `-=${String(fast)}`,
-          )
           .to("#who [data-motion='write']", {
             clipPath: WRITTEN_NOTE,
+            delay: Math.max(0, 1.1 - performance.now() / 1000),
             ease: "none",
             stagger: STAGGER_CAP_SECONDS,
           })
