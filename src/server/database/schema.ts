@@ -24,6 +24,8 @@ export interface ProjectMeta {
   cardLine?: string;
   featured?: number;
   image?: string;
+  lastUpdated?: string;
+  latestRelease?: string;
   repo?: string;
   demo?: string;
 }

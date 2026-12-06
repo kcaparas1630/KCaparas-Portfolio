@@ -27,7 +27,7 @@ A project shown on the home page, at its featured position: bottega-ui first, th
 _Avoid_: Highlighted project, pinned project
 
 **Project facts**:
-What GitHub says about a featured project's repository: when it was last updated and its latest release. Read every hour; when GitHub fails, the previous facts stay.
+Two facts Kent keeps on a featured project's content row: when it was last updated and its latest release. Kent updates them by hand.
 _Avoid_: Repo stats
 
 **Résumé**:

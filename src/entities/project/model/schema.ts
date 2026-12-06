@@ -16,6 +16,8 @@ export const ProjectFrontmatterSchema = z.object({
   cardLine: z.string().optional(),
   featured: z.number().int().positive().optional(),
   image: z.string().startsWith("/").optional(),
+  lastUpdated: z.coerce.date().optional(),
+  latestRelease: z.string().optional(),
   tags: z.array(z.string()),
   repo: z.url().optional(),
   demo: z.url().optional(),

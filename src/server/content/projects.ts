@@ -25,6 +25,9 @@ function toProject(row: Content): Project {
       cardLine: meta.cardLine,
       featured: meta.featured,
       image: meta.image,
+      lastUpdated:
+        meta.lastUpdated === undefined ? undefined : new Date(meta.lastUpdated),
+      latestRelease: meta.latestRelease,
       repo: meta.repo,
       demo: meta.demo,
       date: row.publishedAt ?? undefined,

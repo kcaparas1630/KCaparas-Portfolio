@@ -4,7 +4,6 @@ import {
   ProjectFacts,
 } from "@/entities/project";
 import { getProjects } from "@/server/content/projects";
-import { getProjectFacts } from "@/server/github";
 import { getCurrentResume } from "@/server/resume";
 import { EMAIL_HREF } from "@/shared/lib/contact";
 import { RESUME_HREF, RESUME_PDF_HREF } from "@/shared/lib/resume";
@@ -30,10 +29,7 @@ function Tab({ children }: { children: string }) {
 
 export async function HomeView() {
   const projects = featuredProjects(await getProjects());
-  const [facts, resume] = await Promise.all([
-    Promise.all(projects.map((project) => getProjectFacts(project.data.repo))),
-    getCurrentResume(),
-  ]);
+  const resume = await getCurrentResume();
 
   return (
     <div className={styles.workbook}>
@@ -89,7 +85,14 @@ export async function HomeView() {
             key={project.id}
             project={project}
             number={index + 1}
-            facts={facts[index] && <ProjectFacts {...facts[index]} />}
+            facts={
+              project.data.lastUpdated && (
+                <ProjectFacts
+                  lastUpdated={project.data.lastUpdated}
+                  latestRelease={project.data.latestRelease}
+                />
+              )
+            }
           />
         ))}
         {resume && (
