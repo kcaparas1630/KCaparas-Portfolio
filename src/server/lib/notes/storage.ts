@@ -43,7 +43,7 @@ function rowToNote(row: Record<string, unknown> | null): Note | null {
     verdict: str(row.verdict),
     confidence: Number(row.confidence ?? 0),
     reason: str(row.reason),
-    deletedAt: row.deletedAt ? str(row.deletedAt) : undefined,
+    ...(row.deletedAt ? { deletedAt: str(row.deletedAt) } : {}),
   };
 }
 

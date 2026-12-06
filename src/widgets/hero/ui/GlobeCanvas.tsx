@@ -19,7 +19,7 @@ interface Props {
 }
 
 interface DrawnWord {
-  id?: string;
+  id?: string | undefined;
   word: string;
   x: number;
   y: number;

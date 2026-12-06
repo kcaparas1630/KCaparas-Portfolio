@@ -59,7 +59,7 @@ export function layoutBoard(notes: LayoutNote[], boardWidth: number, mode: Board
     const col = colHeights.indexOf(Math.min(...colHeights));
     const rng = mulberry32(hashStr(note.id));
     let x = offset + col * (noteWidth + gapX);
-    let y = colHeights[col];
+    let y = colHeights[col] ?? 0;
     let r = 0;
 
     if (mode === 'scatter') {
@@ -71,7 +71,7 @@ export function layoutBoard(notes: LayoutNote[], boardWidth: number, mode: Board
     }
 
     places.set(note.id, { x, y: Math.max(0, y), r });
-    colHeights[col] += note.height + GAP_Y[mode];
+    colHeights[col] = (colHeights[col] ?? 0) + note.height + GAP_Y[mode];
   }
 
   return { noteWidth, height: Math.max(...colHeights) + BOTTOM_ROOM, places };

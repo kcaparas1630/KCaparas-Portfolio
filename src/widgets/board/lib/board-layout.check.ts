@@ -29,7 +29,9 @@ for (const width of [280, 320, 350, 760, 1072]) {
   for (const column of byColumn.values()) {
     column.sort((a, b) => a.y - b.y);
     for (let i = 1; i < column.length; i++) {
-      assert.ok(column[i].y >= column[i - 1].y + column[i - 1].h, `tidy overlap at ${width}`);
+      const current = column[i];
+      const previous = column[i - 1];
+      assert.ok(current && previous && current.y >= previous.y + previous.h, `tidy overlap at ${width}`);
     }
   }
 

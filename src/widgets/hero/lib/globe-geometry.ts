@@ -25,7 +25,7 @@ export function buildWordPoints(loose: GlobeWord[], plain: string[]): WordPoint[
   let next = 0;
   for (let i = 0; i < total; i++) {
     if (slots[i]) continue;
-    slots[i] = { word: plain[next++] };
+    slots[i] = { word: plain[next++] ?? '' };
   }
 
   const phi = Math.PI * (Math.sqrt(5) - 1);

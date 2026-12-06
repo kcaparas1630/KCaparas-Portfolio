@@ -36,7 +36,11 @@ export const wallRouter = router({
     // 1. Reject HTML and obvious injection before spending anything.
     const screened = screen({ name: input.name, body: input.body });
     if (!screened.ok) {
-      throw new TRPCError({ code: 'UNPROCESSABLE_CONTENT', message: screened.reason });
+      throw new TRPCError(
+        screened.reason === undefined
+          ? { code: 'UNPROCESSABLE_CONTENT' }
+          : { code: 'UNPROCESSABLE_CONTENT', message: screened.reason },
+      );
     }
 
     // 2. Rate-limit by IP (before moderation — don't pay for spam).

@@ -190,7 +190,11 @@ export function Wall({ initialNotes }: WallProps) {
       moved: false,
     };
     setDraggingId(id);
-    setPositions((prev) => ({ ...prev, [id]: { ...prev[id], zIndex: 9999 } }));
+    setPositions((prev) => {
+      const current = prev[id];
+
+      return current ? { ...prev, [id]: { ...current, zIndex: 9999 } } : prev;
+    });
   }
 
   function handleBlankPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
@@ -275,16 +279,21 @@ export function Wall({ initialNotes }: WallProps) {
         {notes.length === 0 && <EmptyState />}
 
         {notes.map(
-          (note) =>
-            positions[note.id] && (
+          (note) => {
+            const position = positions[note.id];
+
+            return (
+              position && (
               <Note
                 key={note.id}
                 note={note}
-                position={positions[note.id]}
+                position={position}
                 dragging={draggingId === note.id}
                 onPointerDown={handleNotePointerDown}
               />
-            ),
+              )
+            );
+          },
         )}
       </div>
 

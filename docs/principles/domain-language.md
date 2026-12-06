@@ -1,0 +1,26 @@
+---
+description: How things are named. Read before naming a type, function, file, table, column, screen label or tRPC procedure.
+applies-to: everything
+---
+
+# Domain language
+
+Only rules that need a reviewer's judgment are written here. Abbreviations, file-name case and words from an Avoid line are enforced by lint and are not repeated.
+
+## Code speaks the glossary
+
+**We want**: every name for a domain thing, in code, in the database and on screen, to be the exact term in `GLOSSARY.md`.
+**We don't want**: a second word for something the glossary already names.
+**Checked by**: the review agent.
+
+## The glossary gets a word first
+
+**We want**: a new domain word added to `GLOSSARY.md` in the same pull request that first uses it.
+**We don't want**: a domain word that exists only in code.
+**Checked by**: the review agent.
+
+## A name tells the truth
+
+**We want**: a name that says what the thing is or does, so that no comment is needed. Functions are a verb with a glossary noun, such as `moderateSubmission` or `listPosts`.
+**We don't want**: names that say nothing (`handle`, `process`, `data`, `util`, `manager`), or that promise more or less than the code does.
+**Checked by**: the review agent.

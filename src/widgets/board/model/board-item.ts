@@ -16,7 +16,7 @@ export interface BoardItem {
   /** small text on the right of the head */
   meta?: string;
   title?: string;
-  body?: string;
+  body?: string | undefined;
   href?: string;
   image?: BoardImage;
   /** ISO date, visitor notes only */
