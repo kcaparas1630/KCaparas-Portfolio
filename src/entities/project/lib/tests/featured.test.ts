@@ -4,7 +4,6 @@ import { featuredProjects } from "../featured";
 function project(id: string, featured?: number): Project {
   return {
     id,
-    s3Key: `projects/${id}.mdx`,
     data: {
       name: id,
       status: "live",

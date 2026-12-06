@@ -15,7 +15,7 @@ The kind of post: postmortem, teardown, patch notes or field notes.
 _Avoid_: Post kind
 
 **Project**:
-One thing Kent built or works on, with a project status, tags and optional repository and demo links. Its body is MDX kept in object storage.
+One thing Kent built or works on, with a project status, tags and optional repository and demo links. Its fields are written in code and its write-up is an MDX file in the repository.
 _Avoid_: Work item, portfolio item
 
 **Card line**:
@@ -31,7 +31,7 @@ A project shown on the home page, at its featured position: bottega-ui first, th
 _Avoid_: Highlighted project, pinned project
 
 **Project facts**:
-Two facts Kent keeps on a featured project's content row: when it was last updated and its latest release. Kent updates them by hand.
+Two facts Kent keeps on a featured project: when it was last updated and its latest release. Kent updates them by hand.
 _Avoid_: Repo stats
 
 **Résumé**:
@@ -47,7 +47,7 @@ Where a project stands: live, broken, work in progress, archived or day job.
 _Avoid_: Project state
 
 **Content**:
-Posts and projects together, as stored: one row per slug and category (blog or project), pointing at its MDX body.
+Posts and projects together. Posts are stored one row per slug, pointing at an MDX body in object storage; projects live in the repository.
 _Avoid_: Document
 
 **Slug**:

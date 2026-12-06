@@ -1,6 +1,6 @@
 # GSAP lives in the portfolio, not in bottega-ui
 
-The workbook home page drives its scroll motion with GSAP: the ink-line sweep, smooth scroll, letter-by-letter reveals and stroke drawing. GSAP is a dependency of the portfolio only. bottega-ui components the page needs, such as the ink-line reveal and the tab bar, expose their states through attributes and CSS custom properties, and the portfolio's motion layer drives those values. Timing comes from the transitions.dev motion tokens, which the portfolio owns in its global styles.
+The workbook home page drives its scroll motion with GSAP: the ink-line sweep, smooth scroll, letter-by-letter reveals and stroke drawing. GSAP is a dependency of the portfolio only. bottega-ui components the page needs, such as the tab bar, expose their states through attributes and CSS custom properties, and the portfolio's motion layer drives those values. Timing comes from the transitions.dev motion tokens, which the portfolio owns in its global styles.
 
 ## Considered Options
 

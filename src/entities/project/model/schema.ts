@@ -31,5 +31,4 @@ export type ProjectFrontmatter = z.output<typeof ProjectFrontmatterSchema>;
 export interface Project {
   id: string;
   data: ProjectFrontmatter;
-  s3Key: string;
 }
