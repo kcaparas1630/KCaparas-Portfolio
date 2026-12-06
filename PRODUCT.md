@@ -40,6 +40,8 @@ Stack: kept as it is. Next.js, bun, bottega-ui for components, S3 object storage
 
 Featured projects, curated by hand in this order: bottega-ui, bottega-ui-site, Diplex, FireflyBC. Household Purchase Ledger is private and held back for now.
 
+Project text is written by Kent in the portfolio's own content, never pulled from GitHub descriptions or READMEs. Each project has a card line that says what the project is and what Kent did on it, and a full page in MDX that tells the story: the problem, what he built, the decisions and what broke. Kent updates both when he releases changes. A command publishes a project (uploads the MDX and writes its content row); it does not exist yet.
+
 Résumé: a DOCX that Diplex, Kent's own document rendering engine, renders once into page images and a PDF, stored in S3. The site never calls Diplex live.
 
 Restyle, the AI feature: a visitor describes a look in a short prompt. The model returns bottega-ui token values only. The server validates them against bottega-ui's token schema and checks WCAG contrast, then fixes or rejects a failing theme. The restyled view lives in the URL so it can be shared, with a reset back to Kent's design. It cannot change content or code. It is rate-limited and the prompt length is capped. It is offered in two places: across the whole site, and as a demo on bottega-ui's project page.
