@@ -42,7 +42,7 @@ Featured projects, curated by hand in this order: bottega-ui, bottega-ui-site, D
 
 Résumé: a DOCX that Diplex, Kent's own document rendering engine, renders once into page images and a PDF, stored in S3. The site never calls Diplex live.
 
-Restyle, the AI feature: a visitor describes a look in a short prompt. The model returns bottega-ui token values only. The server validates them against bottega-ui's token schema and checks WCAG contrast, then fixes or rejects a failing theme. The restyled view lives in the URL so it can be shared, with a reset back to Kent's design. It cannot change content or code. It is rate-limited and the prompt length is capped. Open decision: whether it restyles the whole site or only a demo on bottega-ui's project page.
+Restyle, the AI feature: a visitor describes a look in a short prompt. The model returns bottega-ui token values only. The server validates them against bottega-ui's token schema and checks WCAG contrast, then fixes or rejects a failing theme. The restyled view lives in the URL so it can be shared, with a reset back to Kent's design. It cannot change content or code. It is rate-limited and the prompt length is capped. It is offered in two places: across the whole site, and as a demo on bottega-ui's project page.
 
 Restyle evaluation: a public panel shows how many restyles were requested, how many passed validation and contrast, and what was rejected and why.
 
