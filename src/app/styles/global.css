@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "bottega-ui/styles.css";
+@source "../../../node_modules/bottega-ui/dist";
 
 /* Colors: Sanzo Wada, A Dictionary of Color Combinations (1930s), hex from
  * github.com/mattdesl/dictionary-of-colour-combinations. Ratios are against --color-bg. */

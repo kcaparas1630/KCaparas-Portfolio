@@ -1,39 +1,110 @@
-import { PostRow } from "@/entities/post";
-import { ProjectRow } from "@/entities/project";
-import { getRecentPosts } from "@/server/content/posts";
-import { getRecentProjects } from "@/server/content/projects";
-import { Hero } from "@/widgets/hero";
+import { EMAIL_HREF } from "@/shared/lib/contact";
+import styles from "./home.module.css";
 
-export async function HomeView() {
-  const [projects, posts] = await Promise.all([
-    getRecentProjects(3),
-    getRecentPosts(3),
-  ]);
+const HEADLINE =
+  "Frontend-leaning full-stack engineer looking for my next role as an AI engineer or full-stack engineer.";
 
+const SPEC = [
+  { label: "Name", value: "Kent Caparas" },
+  { label: "Seeking", value: "AI eng · full-stack" },
+  { label: "Leans", value: "Frontend" },
+];
+
+function Tab({ children }: { children: string }) {
   return (
-    <>
-      <Hero
-        looseWords={[
-          ...projects.map(({ id, data }) => ({
-            id,
-            word: data.name.toLowerCase(),
-          })),
-          ...posts.map(({ id, data }) => ({
-            id,
-            word: data.title.toLowerCase(),
-          })),
-        ]}
-      />
-      <section aria-label="Work">
-        {projects.map((project) => (
-          <ProjectRow key={project.id} project={project} />
-        ))}
+    <span className={styles.tab} aria-hidden="true">
+      {children}
+    </span>
+  );
+}
+
+export function HomeView() {
+  return (
+    <div className={styles.workbook}>
+      <section className={styles.page} id="who" aria-labelledby="who-title">
+        <Tab>p.1 · who</Tab>
+        <div className={styles.hero}>
+          <div>
+            <p className={styles.kicker}>
+              Kent&apos;s workbook · design → build
+            </p>
+            <h1 className={styles.name} id="who-title">
+              Kent
+              <br />
+              Caparas
+            </h1>
+            <p className={styles.lede}>{HEADLINE}</p>
+            <div className={styles.actions}>
+              <a className={styles.cta} href={EMAIL_HREF}>
+                If you&apos;re hiring, let&apos;s talk →
+              </a>
+            </div>
+          </div>
+          <dl className={styles.spec}>
+            {SPEC.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+            <div>
+              <dt>Contact</dt>
+              <dd>
+                <a href={EMAIL_HREF}>Email me →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
       </section>
-      <section aria-label="Writing">
-        {posts.map((post) => (
-          <PostRow key={post.id} post={post} />
-        ))}
+
+      <section className={styles.page} id="work" aria-labelledby="work-title">
+        <Tab>p.2 · work</Tab>
+        <p className={styles.kicker}>
+          Drawn first, then built · in priority order
+        </p>
+        <h2 className={styles.heading} id="work-title">
+          The work
+        </h2>
       </section>
-    </>
+
+      <section className={styles.page} id="why" aria-labelledby="why-title">
+        <Tab>p.3 · why</Tab>
+        <h2 className={styles.heading} id="why-title">
+          Why
+        </h2>
+        <div className={styles.two}>
+          <div>
+            <h3 className={styles.subheading}>
+              Sites that look right and load fast
+            </h3>
+            <p>Kent&apos;s words go here.</p>
+          </div>
+          <div>
+            <h3 className={styles.subheading}>Handing manual work to AI</h3>
+            <p>Kent&apos;s words go here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.page} id="ai" aria-labelledby="ai-title">
+        <Tab>p.4 · AI</Tab>
+        <h2 className={styles.heading} id="ai-title">
+          Re-ink this page
+        </h2>
+        <p>Restyle is on its way.</p>
+      </section>
+
+      <section className={styles.back} id="hire" aria-labelledby="hire-title">
+        <p className={styles.kicker}>Back cover</p>
+        <h2 className={styles.ask} id="hire-title">
+          If you&apos;re hiring,
+          <br />
+          let&apos;s talk.
+        </h2>
+        <a className={styles.cta} href={EMAIL_HREF}>
+          Email Kent →
+        </a>
+      </section>
+    </div>
   );
 }

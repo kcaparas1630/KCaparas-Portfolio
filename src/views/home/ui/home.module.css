@@ -1,0 +1,205 @@
+.workbook {
+  --color-line-yellow: #f5c400;
+  --color-yellow-deep: #d9ad00;
+  --color-sign-ink: #13261f;
+  --color-panel-white: #fdfdfb;
+  --color-stone-ground: #e6ece8;
+  --color-timetable-grey: #4f5d57;
+  --color-signal-red: #b5341f;
+  --font-house: "Barlow", system-ui, sans-serif;
+  --grid: #cfe0d8;
+  --pencil: #4f5d57;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --mono: "Martian Mono", ui-monospace, monospace;
+  --hand: "Caveat", cursive;
+
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 20px;
+  background: var(--color-line-yellow);
+  color: var(--color-sign-ink);
+  font-family: var(--font-house);
+}
+
+.page {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto 20px;
+  padding: 48px 48px 40px;
+  border-left: 14px solid var(--color-stone-ground);
+  background-color: var(--color-panel-white);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tab {
+  position: absolute;
+  top: 0;
+  right: 48px;
+  padding: 6px 12px;
+  background: var(--color-sign-ink);
+  color: var(--color-line-yellow);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 40px;
+  align-items: start;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(76px, 11vw, 150px);
+  font-weight: 900;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 22ch;
+  margin: 20px 0 0;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.cta {
+  display: inline-block;
+  padding: 16px 24px;
+  border: 3px solid var(--color-sign-ink);
+  background: var(--color-sign-ink);
+  color: var(--color-line-yellow);
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.cta:hover {
+  background: var(--color-line-yellow);
+  color: var(--color-sign-ink);
+}
+
+.spec {
+  margin: 0;
+  padding: 14px;
+  border: 3px solid var(--color-sign-ink);
+  background: var(--color-panel-white);
+}
+
+.spec div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-sign-ink);
+  font-size: 17px;
+}
+
+.spec div:last-child {
+  border-bottom: 0;
+}
+
+.spec dt {
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.spec dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.spec a {
+  color: var(--color-signal-red);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(46px, 6vw, 76px);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.subheading {
+  margin: 6px 0 10px;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 20px;
+  font-size: 19px;
+}
+
+.back {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px 34px;
+  border: 3px solid var(--color-sign-ink);
+}
+
+.ask {
+  margin: 0 0 24px;
+  font-family: var(--display);
+  font-size: clamp(60px, 10vw, 132px);
+  font-weight: 900;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .workbook {
+    padding: 10px;
+  }
+
+  .page {
+    padding: 36px 16px 28px;
+    border-left-width: 8px;
+  }
+
+  .hero,
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .tab {
+    right: 16px;
+  }
+}
