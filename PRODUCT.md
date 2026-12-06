@@ -38,6 +38,8 @@ The résumé carries work history, education and dates. The site does not repeat
 
 Stack: kept as it is. Next.js, bun, bottega-ui for components, S3 object storage, Redis for rate limiting.
 
+The whole portfolio is built with bottega-ui: every control and component a visitor sees comes from the package, themed through its tokens with the portfolio's own visual identity. A component bottega-ui does not have yet is added to bottega-ui (its second tranche is in progress), not built locally in the portfolio. The site may claim it is built with bottega-ui only for the parts that are.
+
 Featured projects, curated by hand in this order: bottega-ui, bottega-ui-site, Diplex, FireflyBC. Household Purchase Ledger is private and held back for now.
 
 Project text is written by Kent in the portfolio's own content, never pulled from GitHub descriptions or READMEs. Each project has a card line that says what the project is and what Kent did on it, and a full page in MDX that tells the story: the problem, what he built, the decisions and what broke. Kent updates both when he releases changes. A command publishes a project (uploads the MDX and writes its content row); it does not exist yet.
