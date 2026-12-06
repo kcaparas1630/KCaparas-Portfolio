@@ -21,6 +21,7 @@ const SPEC = [
   { label: "Name", value: "Kent Caparas" },
   { label: "Seeking", value: "AI eng · full-stack" },
   { label: "Leans", value: "Frontend" },
+  { label: "Loves", value: "Breaking and building things" },
 ];
 
 const PROJECT_NOTES: Partial<Record<number, string>> = {
@@ -92,12 +93,6 @@ export async function HomeView() {
                     <dd>{value}</dd>
                   </div>
                 ))}
-                <div>
-                  <dt>Contact</dt>
-                  <dd>
-                    <a href={EMAIL_HREF}>Email me →</a>
-                  </dd>
-                </div>
               </dl>
             </div>
           </div>

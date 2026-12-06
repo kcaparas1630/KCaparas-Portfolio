@@ -165,10 +165,6 @@
   font-weight: 600;
 }
 
-.spec a {
-  color: var(--color-signal-red);
-}
-
 .heading {
   margin: 0;
   font-family: var(--display);
