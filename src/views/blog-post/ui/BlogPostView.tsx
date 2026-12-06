@@ -4,5 +4,6 @@ import { PostLayout } from "@/widgets/post-layout";
 
 export async function BlogPostView({ post }: { post: Post }) {
   const content = await renderPost(post);
+
   return <PostLayout post={post}>{content}</PostLayout>;
 }

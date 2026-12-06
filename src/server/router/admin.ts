@@ -35,12 +35,14 @@ export const adminRouter = router({
           message: "Too many attempts. Try again later.",
         });
       }
+
       if (!tokenMatches(input.token)) {
         throw new TRPCError({
           code: "UNAUTHORIZED",
           message: "Invalid token.",
         });
       }
+
       ctx.cookies.set(ADMIN_COOKIE, makeAdminCookieValue(), {
         httpOnly: true,
         sameSite: "strict",
@@ -48,11 +50,13 @@ export const adminRouter = router({
         path: "/",
         maxAge: ADMIN_COOKIE_MAX_AGE,
       });
+
       return { ok: true } as const;
     }),
 
   logout: adminProcedure.mutation(async ({ ctx }) => {
     ctx.cookies.delete({ name: ADMIN_COOKIE, path: "/" });
+
     return { ok: true } as const;
   }),
 
@@ -81,12 +85,14 @@ export const adminRouter = router({
       if (!updated)
         throw new TRPCError({ code: "NOT_FOUND", message: "Note not found." });
       const action = input.status === "approved" ? "approve" : "reject";
+
       await audit({
         actor: "admin",
         action,
         noteId: input.id,
         after: { status: input.status },
       });
+
       return updated;
     }),
 
@@ -102,6 +108,7 @@ export const adminRouter = router({
         noteId: input.id,
         after: { status: "deleted" },
       });
+
       return deleted;
     }),
 });

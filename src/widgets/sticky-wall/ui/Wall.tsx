@@ -42,24 +42,24 @@ interface DragSession {
   moved: boolean;
 }
 
-interface WallProps {
+interface WallProperties {
   initialNotes: PublicNote[];
 }
 
-export function Wall({ initialNotes }: WallProps) {
+export function Wall({ initialNotes }: WallProperties) {
   const [notes, setNotes] = useState<PublicNote[]>(initialNotes);
   const [width, setWidth] = useState(0);
   const [positions, setPositions] = useState<Record<string, NotePosition>>({});
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [blankPos, setBlankPos] = useState<Pos>(HOME);
 
-  const canvasRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const dragRef = useRef<DragSession | null>(null);
-  const manualRef = useRef<Record<string, Pos>>({});
-  const blankPosRef = useRef<Pos>(HOME);
-  const dropPosRef = useRef<Pos | null>(null);
-  const suppressClickRef = useRef(false);
+  const canvasReference = useRef<HTMLDivElement>(null);
+  const dialogReference = useRef<HTMLDialogElement>(null);
+  const dragReference = useRef<DragSession | null>(null);
+  const manualReference = useRef<Record<string, Pos>>({});
+  const blankPosReference = useRef<Pos>(HOME);
+  const dropPosReference = useRef<Pos | null>(null);
+  const suppressClickReference = useRef(false);
 
   const idsKey = notes.map((n) => n.id).join(",");
 
@@ -68,14 +68,15 @@ export function Wall({ initialNotes }: WallProps) {
   }
 
   function setBlank(pos: Pos) {
-    blankPosRef.current = pos;
+    blankPosReference.current = pos;
     setBlankPos(pos);
   }
 
   function clampToCanvas(pos: Pos): Pos {
-    const el = canvasRef.current;
-    const w = el ? el.clientWidth : width;
-    const h = el ? el.clientHeight : 0;
+    const element = canvasReference.current;
+    const w = element ? element.clientWidth : width;
+    const h = element ? element.clientHeight : 0;
+
     return {
       x: clamp(pos.x, PAD, Math.max(PAD, w - NOTE_W - PAD)),
       y: clamp(pos.y, PAD, Math.max(PAD, h - NOTE_H - PAD)),
@@ -83,27 +84,36 @@ export function Wall({ initialNotes }: WallProps) {
   }
 
   function openDialog() {
-    dialogRef.current?.showModal();
+    dialogReference.current?.showModal();
   }
 
   function closeDialog() {
-    dialogRef.current?.close();
+    dialogReference.current?.close();
   }
 
   useLayoutEffect(() => {
-    const el = canvasRef.current;
-    if (!el) return;
-    const update = () => setWidth(el.clientWidth);
+    const element = canvasReference.current;
+    if (!element) return;
+    const update = () => {
+      setWidth(element.clientWidth);
+    };
+
     update();
+
     const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   const canvasHeight = useMemo(() => {
     if (width <= 0) return 0;
     const perRow = Math.max(1, Math.floor(width / (NOTE_W + 24)));
     const rows = Math.max(1, Math.ceil((notes.length + 1) / perRow)); // +1 for the blank note
+
     return Math.max(rows * (NOTE_H + 48) + 80, 360);
   }, [width, notes.length]);
 
@@ -114,6 +124,7 @@ export function Wall({ initialNotes }: WallProps) {
     const maxX = Math.max(PAD, width - NOTE_W - PAD);
     const maxY = Math.max(PAD, canvasHeight - NOTE_H - PAD);
     const next: Record<string, NotePosition> = {};
+
     notes.forEach((note, index) => {
       const rng = mulberry32(hashStr(note.id));
       const base = {
@@ -121,7 +132,8 @@ export function Wall({ initialNotes }: WallProps) {
         y: PAD + rng() * (maxY - PAD),
       };
       const rotate = -6 + rng() * 12;
-      const manual = manualRef.current[note.id];
+      const manual = manualReference.current[note.id];
+
       next[note.id] = {
         x: manual ? manual.x : base.x,
         y: manual ? manual.y : base.y,
@@ -136,7 +148,7 @@ export function Wall({ initialNotes }: WallProps) {
   // Single set of window listeners; the live drag lives in a ref.
   useEffect(() => {
     const move = (event: PointerEvent) => {
-      const session = dragRef.current;
+      const session = dragReference.current;
       if (!session) return;
       const dx = event.clientX - session.pointerStartX;
       const dy = event.clientY - session.pointerStartY;
@@ -147,28 +159,32 @@ export function Wall({ initialNotes }: WallProps) {
 
       if (session.kind === "new") {
         setBlank({ x, y });
+
         return;
       }
-      manualRef.current[session.id] = { x, y };
-      setPositions((prev) => {
-        const current = prev[session.id];
-        if (!current) return prev;
-        return { ...prev, [session.id]: { ...current, x, y } };
+
+      manualReference.current[session.id] = { x, y };
+      setPositions((previous) => {
+        const current = previous[session.id];
+        if (!current) return previous;
+
+        return { ...previous, [session.id]: { ...current, x, y } };
       });
     };
 
     const end = () => {
-      const session = dragRef.current;
+      const session = dragReference.current;
       if (!session) return;
-      dragRef.current = null;
+      dragReference.current = null;
       setDraggingId(null);
 
       if (session.kind === "new") {
         if (session.moved) {
-          dropPosRef.current = clampToCanvas(blankPosRef.current);
-          suppressClickRef.current = true; // a click fires after the drag; ignore it
+          dropPosReference.current = clampToCanvas(blankPosReference.current);
+          suppressClickReference.current = true; // a click fires after the drag; ignore it
           openDialog();
         }
+
         setBlank(HOME);
       }
     };
@@ -176,6 +192,7 @@ export function Wall({ initialNotes }: WallProps) {
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", end);
     window.addEventListener("pointercancel", end);
+
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", end);
@@ -192,7 +209,7 @@ export function Wall({ initialNotes }: WallProps) {
     const pos = positions[id];
     if (!pos) return;
     event.preventDefault();
-    dragRef.current = {
+    dragReference.current = {
       kind: "note",
       id,
       pointerStartX: event.clientX,
@@ -202,53 +219,57 @@ export function Wall({ initialNotes }: WallProps) {
       moved: false,
     };
     setDraggingId(id);
-    setPositions((prev) => {
-      const current = prev[id];
+    setPositions((previous) => {
+      const current = previous[id];
 
-      return current ? { ...prev, [id]: { ...current, zIndex: 9999 } } : prev;
+      return current
+        ? { ...previous, [id]: { ...current, zIndex: 9999 } }
+        : previous;
     });
   }
 
   function handleBlankPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (isMobile()) return; // tap is handled by the click fallback
     event.preventDefault();
-    dragRef.current = {
+    dragReference.current = {
       kind: "new",
       id: "__new__",
       pointerStartX: event.clientX,
       pointerStartY: event.clientY,
-      originX: blankPosRef.current.x,
-      originY: blankPosRef.current.y,
+      originX: blankPosReference.current.x,
+      originY: blankPosReference.current.y,
       moved: false,
     };
     setDraggingId("__new__");
   }
 
   function handleBlankClick() {
-    if (suppressClickRef.current) {
-      suppressClickRef.current = false;
+    if (suppressClickReference.current) {
+      suppressClickReference.current = false;
+
       return;
     }
-    dropPosRef.current = null;
+
+    dropPosReference.current = null;
     openDialog();
   }
 
   function handleBlankKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      dropPosRef.current = null;
+      dropPosReference.current = null;
       openDialog();
     }
   }
 
   function handleDialogClick(event: ReactMouseEvent<HTMLDialogElement>) {
-    if (event.target === dialogRef.current) closeDialog(); // backdrop click
+    if (event.target === dialogReference.current) closeDialog(); // backdrop click
   }
 
   function handleSubmitted(submitted: SubmittedNote) {
     if (submitted.status === "approved") {
-      if (dropPosRef.current)
-        manualRef.current[submitted.noteId] = dropPosRef.current;
+      if (dropPosReference.current)
+        manualReference.current[submitted.noteId] = dropPosReference.current;
       const optimistic: PublicNote = {
         id: submitted.noteId,
         name: submitted.name,
@@ -256,9 +277,11 @@ export function Wall({ initialNotes }: WallProps) {
         body: submitted.body,
         createdAt: new Date().toISOString(),
       };
-      setNotes((prev) => [optimistic, ...prev]);
+
+      setNotes((previous) => [optimistic, ...previous]);
     }
-    dropPosRef.current = null;
+
+    dropPosReference.current = null;
   }
 
   const blankStyle = {
@@ -272,7 +295,7 @@ export function Wall({ initialNotes }: WallProps) {
     <div className="wall">
       <div
         className="wall-canvas"
-        ref={canvasRef}
+        ref={canvasReference}
         style={canvasHeight ? { height: `${canvasHeight}px` } : undefined}
       >
         <div
@@ -311,7 +334,7 @@ export function Wall({ initialNotes }: WallProps) {
       </div>
 
       <dialog
-        ref={dialogRef}
+        ref={dialogReference}
         className="wall-dialog"
         onClick={handleDialogClick}
       >

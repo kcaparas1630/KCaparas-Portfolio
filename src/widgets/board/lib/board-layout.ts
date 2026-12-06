@@ -35,6 +35,7 @@ export function noteWidthFor(boardWidth: number): number {
   if (!isNarrow(boardWidth)) return MAX_NOTE_WIDTH;
   const twoUp = Math.floor((boardWidth - NARROW_GAP_X) / 2);
   if (twoUp >= MIN_TWO_UP_WIDTH) return twoUp;
+
   return Math.max(160, Math.min(MAX_NOTE_WIDTH, boardWidth - 8));
 }
 
@@ -74,6 +75,7 @@ export function layoutBoard(
     if (mode === "scatter") {
       // a single column has room to wander sideways, wide boards only a little
       const wander = cols === 1 ? freeX : Math.min(28, gapX * 2);
+
       x = clamp(
         x + (rng() - 0.5) * wander + (cols === 1 ? freeX / 2 : 0),
         0,

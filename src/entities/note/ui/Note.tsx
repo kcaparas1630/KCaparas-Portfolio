@@ -9,14 +9,19 @@ export interface NotePosition {
   zIndex: number;
 }
 
-interface NoteProps {
+interface NoteProperties {
   note: PublicNote;
   position: NotePosition;
   dragging: boolean;
   onPointerDown: (event: PointerEvent<HTMLDivElement>, id: string) => void;
 }
 
-export function Note({ note, position, dragging, onPointerDown }: NoteProps) {
+export function Note({
+  note,
+  position,
+  dragging,
+  onPointerDown,
+}: NoteProperties) {
   const style = {
     left: `${position.x}px`,
     top: `${position.y}px`,
@@ -30,7 +35,9 @@ export function Note({ note, position, dragging, onPointerDown }: NoteProps) {
       className={className}
       data-topic={note.topic}
       style={style}
-      onPointerDown={(event) => onPointerDown(event, note.id)}
+      onPointerDown={(event) => {
+        onPointerDown(event, note.id);
+      }}
     >
       <div className="wall-note__head">
         <span className="wall-note__name">{note.name || "anon"}</span>

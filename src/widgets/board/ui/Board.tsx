@@ -31,7 +31,7 @@ import type { BoardItem } from "../model/board-item";
 import { fallProgress, wordPoints } from "@/shared/lib/scene";
 import { clamp, hashStr, mulberry32 } from "@/shared/lib/scatter";
 
-interface Props {
+interface Properties {
   items: BoardItem[];
 }
 
@@ -73,6 +73,7 @@ const Z = { base: 3, flying: 40, dragging: 45 };
 
 function makeBody(id: string, stack: number): Body {
   const rng = mulberry32(hashStr(`${id}:fall`));
+
   return {
     x: spring(0),
     y: spring(0),
@@ -101,29 +102,32 @@ function visitorItem(note: PublicNote): BoardItem {
 
 function toggleLabel(mode: BoardMode): string {
   if (mode === "scatter") return "tidy up";
+
   return "mess it up";
 }
 
 function zFor(body: Body, frame: NoteFrame, dragging: boolean): number {
   if (dragging) return Z.dragging;
   if (frame.flying) return Z.flying;
+
   return Z.base + body.stack;
 }
 
 /** Writes only what changed since the last frame. */
-function paint(el: HTMLElement, body: Body, frame: NoteFrame, z: number) {
+function paint(element: HTMLElement, body: Body, frame: NoteFrame, z: number) {
   const painted = body.painted;
   if (frame.transform !== painted.transform)
-    el.style.transform = frame.transform;
+    element.style.transform = frame.transform;
   if (frame.opacity !== painted.opacity) {
-    el.style.opacity = String(frame.opacity);
+    element.style.opacity = String(frame.opacity);
     // hidden notes stay focusable, so tabbing to one scrolls it in and it lands
-    el.style.pointerEvents = frame.opacity === 0 ? "none" : "";
+    element.style.pointerEvents = frame.opacity === 0 ? "none" : "";
   }
-  if (z !== painted.z) el.style.zIndex = String(z);
+
+  if (z !== painted.z) element.style.zIndex = String(z);
   // a promoted layer only while flying, so landed text re-rasterizes crisp
   if (frame.flying !== painted.flying)
-    el.style.willChange = frame.flying ? "transform" : "";
+    element.style.willChange = frame.flying ? "transform" : "";
   body.painted = {
     transform: frame.transform,
     opacity: frame.opacity,
@@ -154,28 +158,31 @@ function stepBody(
     snapSpring(body.x, target.x);
     snapSpring(body.y, target.y);
     snapSpring(body.r, target.r);
+
     return busy;
   }
+
   if (now < body.holdUntil) return true;
 
   const xDone = stepSpring(body.x, target.x, dt, MOVE);
   const yDone = stepSpring(body.y, target.y, dt, MOVE);
   const rDone = stepSpring(body.r, target.r, dt, MOVE);
+
   return busy || !xDone || !yDone || !rDone;
 }
 
-export function Board({ items }: Props) {
+export function Board({ items }: Properties) {
   const [mode, setMode] = useState<BoardMode>("scatter");
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(0);
   const [fontsReady, setFontsReady] = useState(false);
 
-  const boardRef = useRef<HTMLDivElement>(null);
+  const boardReference = useRef<HTMLDivElement>(null);
   const els = useRef(new Map<string, HTMLElement>());
   const bodies = useRef(new Map<string, Body>());
   const targets = useRef(new Map<string, Placement>());
   const manual = useRef(new Map<string, Placement>());
-  const dragRef = useRef<DragSession | null>(null);
+  const dragReference = useRef<DragSession | null>(null);
   const suppressClick = useRef(false);
   const noteWidth = useRef(0);
   const stackTop = useRef(0);
@@ -193,18 +200,29 @@ export function Board({ items }: Props) {
   const live = width > 0;
 
   useEffect(() => {
-    document.fonts?.ready.then(() => setFontsReady(true));
+    document.fonts?.ready.then(() => {
+      setFontsReady(true);
+    });
   }, []);
 
   useLayoutEffect(() => {
     reduced.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const board = boardRef.current;
+
+    const board = boardReference.current;
     if (!board) return;
-    const update = () => setWidth(board.clientWidth);
+    const update = () => {
+      setWidth(board.clientWidth);
+    };
+
     update();
+
     const observer = new ResizeObserver(update);
+
     observer.observe(board);
-    return () => observer.disconnect();
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   // measure every note at its live width, then place it
@@ -218,23 +236,29 @@ export function Board({ items }: Props) {
         bodies.current.set(item.id, body);
         stackTop.current = Math.max(stackTop.current, index);
       }
+
       body.height = els.current.get(item.id)?.offsetHeight ?? 120;
+
       return { id: item.id, height: body.height };
     });
 
     const layout = layoutBoard(notes, width, mode);
+
     noteWidth.current = layout.noteWidth;
     all.forEach((item, index) => {
       const body = bodies.current.get(item.id)!;
       const place = manual.current.get(item.id) ?? layout.places.get(item.id)!;
       const isNew = !targets.current.has(item.id);
+
       targets.current.set(item.id, place);
       if (isNew) {
         snapSpring(body.x, place.x);
         snapSpring(body.y, place.y);
         snapSpring(body.r, place.r);
+
         return;
       }
+
       body.holdUntil = now + index * CASCADE_MS;
     });
     setHeight(layout.height);
@@ -249,20 +273,24 @@ export function Board({ items }: Props) {
 
     const frame = (now: number) => {
       raf = 0;
-      const board = boardRef.current;
+
+      const board = boardReference.current;
       if (!board) return;
       const dt = Math.min((now - last) / 1000, 1 / 30);
+
       last = now;
+
       const rect = board.getBoundingClientRect();
       const snap = first || reduced.current;
-      let busy = Boolean(dragRef.current);
+      let busy = Boolean(dragReference.current);
 
       for (const [id, body] of bodies.current) {
-        const el = els.current.get(id);
+        const element = els.current.get(id);
         const target = targets.current.get(id);
-        if (!el || !target) continue;
-        const dragging = dragRef.current?.id === id;
+        if (!element || !target) continue;
+        const dragging = dragReference.current?.id === id;
         const spotTop = reduced.current ? -Infinity : rect.top + target.y;
+
         busy = stepBody(body, target, spotTop, dt, now, snap, dragging) || busy;
         fallProgress.set(id, body.fall.value);
 
@@ -278,7 +306,8 @@ export function Board({ items }: Props) {
           end,
           wordPoints.get(id),
         );
-        paint(el, body, noteState, zFor(body, noteState, dragging));
+
+        paint(element, body, noteState, zFor(body, noteState, dragging));
       }
 
       first = false;
@@ -288,9 +317,11 @@ export function Board({ items }: Props) {
     const run = () => {
       if (!raf) raf = requestAnimationFrame(frame);
     };
+
     kick.current = run;
     addEventListener("scroll", run, { passive: true });
     run();
+
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener("scroll", run);
@@ -301,8 +332,8 @@ export function Board({ items }: Props) {
   // one set of window listeners, the live drag sits in a ref
   useEffect(() => {
     const move = (event: PointerEvent) => {
-      const session = dragRef.current;
-      const board = boardRef.current;
+      const session = dragReference.current;
+      const board = boardReference.current;
       if (!session || !board) return;
       const dx = event.clientX - session.startX;
       const dy = event.clientY - session.startY;
@@ -311,6 +342,7 @@ export function Board({ items }: Props) {
         session.moved = true;
         els.current.get(session.id)?.classList.add("is-dragging");
       }
+
       const body = bodies.current.get(session.id);
       if (!body) return;
       const x = clamp(
@@ -323,18 +355,21 @@ export function Board({ items }: Props) {
         0,
         board.clientHeight - body.height,
       );
+
       snapSpring(body.x, x);
       snapSpring(body.y, y);
+
       const place = { x, y, r: targets.current.get(session.id)?.r ?? 0 };
+
       targets.current.set(session.id, place);
       manual.current.set(session.id, place);
       kick.current();
     };
 
     const end = () => {
-      const session = dragRef.current;
+      const session = dragReference.current;
       if (!session) return;
-      dragRef.current = null;
+      dragReference.current = null;
       els.current.get(session.id)?.classList.remove("is-dragging");
       if (session.moved) suppressClick.current = true;
       kick.current();
@@ -343,6 +378,7 @@ export function Board({ items }: Props) {
     addEventListener("pointermove", move);
     addEventListener("pointerup", end);
     addEventListener("pointercancel", end);
+
     return () => {
       removeEventListener("pointermove", move);
       removeEventListener("pointerup", end);
@@ -354,24 +390,29 @@ export function Board({ items }: Props) {
   useEffect(() => {
     const onFocus = (event: Event) => {
       const id = (event as CustomEvent<string>).detail;
-      const board = boardRef.current;
+      const board = boardReference.current;
       const target = targets.current.get(id);
       const body = bodies.current.get(id);
-      const el = els.current.get(id);
-      if (!board || !target || !body || !el) return;
+      const element = els.current.get(id);
+      if (!board || !target || !body || !element) return;
       const top =
         board.getBoundingClientRect().top +
         scrollY +
         target.y +
         body.height / 2 -
         innerHeight / 2;
+
       scrollTo({ top, behavior: reduced.current ? "auto" : "smooth" });
-      el.classList.remove("is-called");
-      void el.offsetWidth;
-      el.classList.add("is-called");
+      element.classList.remove("is-called");
+      element.offsetWidth;
+      element.classList.add("is-called");
     };
+
     addEventListener("board:focus", onFocus);
-    return () => removeEventListener("board:focus", onFocus);
+
+    return () => {
+      removeEventListener("board:focus", onFocus);
+    };
   }, []);
 
   function handlePointerDown(
@@ -383,7 +424,7 @@ export function Board({ items }: Props) {
     const body = bodies.current.get(id);
     if (!body || Math.abs(body.fall.value - 1) > 0.01) return;
     body.stack = ++stackTop.current;
-    dragRef.current = {
+    dragReference.current = {
       id,
       startX: event.clientX,
       startY: event.clientY,
@@ -405,8 +446,8 @@ export function Board({ items }: Props) {
     setMode((current) => (current === "scatter" ? "tidy" : "scatter"));
   }
 
-  function setNoteEl(id: string, el: HTMLElement | null) {
-    if (el) els.current.set(id, el);
+  function setNoteElement(id: string, element: HTMLElement | null) {
+    if (element) els.current.set(id, element);
     else els.current.delete(id);
   }
 
@@ -431,13 +472,17 @@ export function Board({ items }: Props) {
           {toggleLabel(mode)}
         </button>
       </div>
-      <div ref={boardRef} className={boardClass} style={boardStyle}>
+      <div ref={boardReference} className={boardClass} style={boardStyle}>
         {all.map((item) => (
           <BoardNote
             key={item.id}
             item={item}
-            noteRef={(el) => setNoteEl(item.id, el)}
-            onPointerDown={(event) => handlePointerDown(event, item.id)}
+            noteRef={(element) => {
+              setNoteElement(item.id, element);
+            }}
+            onPointerDown={(event) => {
+              handlePointerDown(event, item.id);
+            }}
             onClick={handleClick}
           />
         ))}

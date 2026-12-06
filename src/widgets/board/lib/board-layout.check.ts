@@ -2,14 +2,15 @@
 import assert from "node:assert/strict";
 import { layoutBoard } from "./board-layout";
 
-const notes = Array.from({ length: 11 }, (_, i) => ({
-  id: `n${i}`,
-  height: 90 + ((i * 37) % 80),
+const notes = Array.from({ length: 11 }, (_, index) => ({
+  id: `n${index}`,
+  height: 90 + ((index * 37) % 80),
 }));
 
 for (const width of [280, 320, 350, 760, 1072]) {
   const tidy = layoutBoard(notes, width, "tidy");
   const scatter = layoutBoard(notes, width, "scatter");
+
   assert.equal(tidy.places.size, notes.length);
   assert.equal(scatter.places.size, notes.length);
 
@@ -30,16 +31,21 @@ for (const width of [280, 320, 350, 760, 1072]) {
   const byColumn = new Map<number, { y: number; h: number }[]>();
   for (const note of notes) {
     const place = tidy.places.get(note.id)!;
+
     assert.equal(place.r, 0);
+
     const column = byColumn.get(place.x) ?? [];
+
     column.push({ y: place.y, h: note.height });
     byColumn.set(place.x, column);
   }
+
   for (const column of byColumn.values()) {
     column.sort((a, b) => a.y - b.y);
-    for (let i = 1; i < column.length; i++) {
-      const current = column[i];
-      const previous = column[i - 1];
+    for (let index = 1; index < column.length; index++) {
+      const current = column[index];
+      const previous = column[index - 1];
+
       assert.ok(
         current && previous && current.y >= previous.y + previous.h,
         `tidy overlap at ${width}`,

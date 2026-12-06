@@ -36,7 +36,9 @@ export function AdminNotes() {
               className={`admin-tab${tab === t.key ? " is-active" : ""}`}
               role="tab"
               aria-selected={tab === t.key}
-              onClick={() => switchTab(t.key)}
+              onClick={() => {
+                switchTab(t.key);
+              }}
             >
               {t.label}
             </button>

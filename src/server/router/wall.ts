@@ -29,9 +29,9 @@ export const wallRouter = router({
     .query(async ({ input }) => {
       try {
         return await getApprovedNotes({ limit: input.limit });
-      } catch (err) {
+      } catch (error) {
         // storage being down is not a crash, the wall just renders empty
-        console.error("[wall] failed to load approved notes:", err);
+        console.error("[wall] failed to load approved notes:", error);
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "Wall unavailable.",
@@ -83,7 +83,9 @@ export const wallRouter = router({
         moderated = false;
       } else {
         await incrementDailyModerations();
+
         const outcome = await moderate(submission);
+
         result = outcome.result;
         moderated = outcome.ok;
       }
@@ -101,6 +103,7 @@ export const wallRouter = router({
         confidence: result.confidence,
         reason: result.reason,
       };
+
       await createNote(note);
 
       // 6. Audit, then the Slack hook (fire-and-forget no-op for now).
@@ -120,6 +123,7 @@ export const wallRouter = router({
       // 7. Never reveal an auto-rejection to the submitter — report it as pending so
       //    bad actors can't iterate against the moderator.
       const clientStatus = status === "approved" ? "approved" : "pending";
+
       return { status: clientStatus, noteId: note.id } as const;
     }),
 });

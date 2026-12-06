@@ -17,6 +17,7 @@ function safeEqual(a: string, b: string): boolean {
   const ab = Buffer.from(a);
   const bb = Buffer.from(b);
   if (ab.length !== bb.length) return false;
+
   return timingSafeEqual(ab, bb);
 }
 
@@ -28,10 +29,12 @@ export function verifyAdminCookieValue(
   value: string | undefined | null,
 ): boolean {
   if (!value) return false;
+
   return safeEqual(value, sign(env.WALL_ADMIN_TOKEN));
 }
 
 export function tokenMatches(provided: string | undefined | null): boolean {
   if (!provided) return false;
+
   return safeEqual(provided, env.WALL_ADMIN_TOKEN);
 }

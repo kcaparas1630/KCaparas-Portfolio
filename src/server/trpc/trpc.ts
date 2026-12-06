@@ -14,10 +14,12 @@ const t = initTRPC.context<Context>().create({
         message: error.cause.issues[0]?.message ?? "Invalid input.",
       };
     }
+
     // unexpected throws can carry env var names and upstream details
     if (error.code === "INTERNAL_SERVER_ERROR") {
       return { ...shape, message: "Something went wrong." };
     }
+
     return shape;
   },
 });
@@ -29,5 +31,6 @@ export const publicProcedure = t.procedure;
 export const adminProcedure = t.procedure.use(({ ctx, next }) => {
   if (!ctx.isAdmin)
     throw new TRPCError({ code: "UNAUTHORIZED", message: "Unauthorized." });
+
   return next({ ctx });
 });

@@ -7,8 +7,8 @@ export async function WallView() {
   let notes: PublicNote[] = [];
   try {
     notes = await getApprovedNotes({ limit: 100 });
-  } catch (err) {
-    console.error("[wall] failed to load approved notes:", err);
+  } catch (error) {
+    console.error("[wall] failed to load approved notes:", error);
   }
 
   return (

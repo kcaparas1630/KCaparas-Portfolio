@@ -15,7 +15,9 @@ export function LogoutButton() {
       className="admin-logout"
       type="button"
       disabled={logout.isPending}
-      onClick={() => logout.mutate()}
+      onClick={() => {
+        logout.mutate();
+      }}
     >
       log out
     </button>

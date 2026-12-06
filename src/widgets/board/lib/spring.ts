@@ -23,8 +23,10 @@ export function stepSpring(
 ): boolean {
   const force =
     config.stiffness * (target - s.value) - config.damping * s.velocity;
+
   s.velocity += force * dt;
   s.value += s.velocity * dt;
+
   const atRest =
     Math.abs(target - s.value) < config.rest &&
     Math.abs(s.velocity) < config.rest;
@@ -32,6 +34,7 @@ export function stepSpring(
     s.value = target;
     s.velocity = 0;
   }
+
   return atRest;
 }
 

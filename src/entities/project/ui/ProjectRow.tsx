@@ -2,11 +2,11 @@ import { projectHref, projectTransitionName, statusLabel } from "../lib/format";
 import type { Project } from "../model/schema";
 import styles from "./project-row.module.css";
 
-interface Props {
+interface Properties {
   project: Project;
 }
 
-export function ProjectRow({ project }: Props) {
+export function ProjectRow({ project }: Properties) {
   const { name, status, description, tags } = project.data;
   const statusClass =
     status === "live" ? `${styles.status} ${styles.live}` : styles.status;

@@ -22,20 +22,29 @@ export function buildWordPoints(
 ): WordPoint[] {
   const total = loose.length + plain.length;
   const slots: GlobeWord[] = new Array(total);
+
   loose.forEach((word, k) => {
     slots[Math.floor(((k + 0.5) * total) / loose.length)] = word;
   });
+
   let next = 0;
-  for (let i = 0; i < total; i++) {
-    if (slots[i]) continue;
-    slots[i] = { word: plain[next++] ?? "" };
+  for (let index = 0; index < total; index++) {
+    if (slots[index]) continue;
+    slots[index] = { word: plain[next++] ?? "" };
   }
 
   const phi = Math.PI * (Math.sqrt(5) - 1);
-  return slots.map((slot, i) => {
-    const y = 1 - (i / (total - 1)) * 2;
+
+  return slots.map((slot, index) => {
+    const y = 1 - (index / (total - 1)) * 2;
     const r = Math.sqrt(1 - y * y);
-    return { x: Math.cos(phi * i) * r, y, z: Math.sin(phi * i) * r, ...slot };
+
+    return {
+      x: Math.cos(phi * index) * r,
+      y,
+      z: Math.sin(phi * index) * r,
+      ...slot,
+    };
   });
 }
 
@@ -48,23 +57,29 @@ export function buildRings(): Vec[][] {
     const r = Math.cos((lat * Math.PI) / 180);
     for (let a = 0; a <= 360; a += 4) {
       const rad = (a * Math.PI) / 180;
+
       ring.push({ x: Math.cos(rad) * r, y, z: Math.sin(rad) * r });
     }
+
     rings.push(ring);
   }
+
   for (let lon = 0; lon < 360; lon += 30) {
     const ring: Vec[] = [];
     const rad = (lon * Math.PI) / 180;
     for (let a = -90; a <= 90; a += 4) {
       const arad = (a * Math.PI) / 180;
+
       ring.push({
         x: Math.cos(arad) * Math.cos(rad),
         y: Math.sin(arad),
         z: Math.cos(arad) * Math.sin(rad),
       });
     }
+
     rings.push(ring);
   }
+
   return rings;
 }
 
@@ -79,6 +94,7 @@ export function rotatePoint(
   const ca = Math.cos(yaw);
   const x = p.x * ca + p.z * sa;
   const z1 = -p.x * sa + p.z * ca;
+
   return {
     x,
     y: p.y * cosTilt - z1 * sinTilt,

@@ -18,7 +18,7 @@ export interface SubmittedNote {
   body: string;
 }
 
-interface NoteFormProps {
+interface NoteFormProperties {
   onSubmitted: (note: SubmittedNote) => void;
 }
 
@@ -28,7 +28,7 @@ const PENDING_TEXT = "thanks — your note is being reviewed before it appears."
 const FAILED_TEXT = "something went wrong. try again.";
 const TIMEOUT_TEXT = "that took too long. try again.";
 
-export function NoteForm({ onSubmitted }: NoteFormProps) {
+export function NoteForm({ onSubmitted }: NoteFormProperties) {
   const [name, setName] = useState("");
   const [topic, setTopic] = useState<Topic>("feedback");
   const [body, setBody] = useState("");
@@ -51,6 +51,7 @@ export function NoteForm({ onSubmitted }: NoteFormProps) {
       } else {
         setStatus({ kind: "pending", text: PENDING_TEXT });
       }
+
       setBody("");
     },
     onError(error) {
@@ -84,14 +85,18 @@ export function NoteForm({ onSubmitted }: NoteFormProps) {
             maxLength={NOTE_NAME_MAX}
             placeholder="anon"
             autoComplete="off"
-            onChange={(e) => setName(e.currentTarget.value)}
+            onChange={(e) => {
+              setName(e.currentTarget.value);
+            }}
           />
         </label>
         <label className="wall-form__field" style={{ flex: "0 0 140px" }}>
           <span className="wall-form__label">topic</span>
           <select
             value={topic}
-            onChange={(e) => setTopic(e.currentTarget.value as Topic)}
+            onChange={(e) => {
+              setTopic(e.currentTarget.value as Topic);
+            }}
           >
             {TOPICS.map((t) => (
               <option key={t} value={t}>
@@ -107,7 +112,9 @@ export function NoteForm({ onSubmitted }: NoteFormProps) {
         <textarea
           value={body}
           placeholder="tell me something. ask anything. propose a collab."
-          onChange={(e) => setBody(e.currentTarget.value)}
+          onChange={(e) => {
+            setBody(e.currentTarget.value);
+          }}
         />
       </div>
 

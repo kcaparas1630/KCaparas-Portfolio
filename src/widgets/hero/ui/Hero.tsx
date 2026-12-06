@@ -3,11 +3,11 @@ import { GlobeCanvas } from "./GlobeCanvas";
 import styles from "./hero.module.css";
 import glitch from "./glitch.module.css";
 
-interface Props {
+interface Properties {
   looseWords: GlobeWord[];
 }
 
-export function Hero({ looseWords }: Props) {
+export function Hero({ looseWords }: Properties) {
   return (
     <section className={styles.hero} data-hero>
       <div className={styles.inner}>

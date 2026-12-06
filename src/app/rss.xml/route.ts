@@ -22,6 +22,7 @@ export async function GET() {
   const items = posts
     .map((post) => {
       const link = escapeXml(new URL(postHref(post), SITE_URL).href);
+
       return [
         "<item>",
         `<title>${escapeXml(post.data.title)}</title>`,

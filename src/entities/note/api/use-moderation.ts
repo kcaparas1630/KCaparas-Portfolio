@@ -6,6 +6,7 @@ import type { ModerationQueue } from "../model/types";
 
 export function useModerationQueue(queue: ModerationQueue) {
   const trpc = useTRPC();
+
   return useQuery(trpc.admin.list.queryOptions({ queue }, { retry: false }));
 }
 

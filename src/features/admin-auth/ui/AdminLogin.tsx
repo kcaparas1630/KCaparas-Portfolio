@@ -12,8 +12,8 @@ export function AdminLogin() {
     onSuccess() {
       window.location.href = ADMIN_WALL_PATH;
     },
-    onError(err) {
-      setError(err.message || "Login failed.");
+    onError(error_) {
+      setError(error_.message || "Login failed.");
     },
   });
 
@@ -33,7 +33,9 @@ export function AdminLogin() {
           value={token}
           autoComplete="off"
           placeholder="paste WALL_ADMIN_TOKEN"
-          onChange={(e) => setToken(e.currentTarget.value)}
+          onChange={(e) => {
+            setToken(e.currentTarget.value);
+          }}
         />
       </label>
       <div className="wall-form__foot" style={{ justifyContent: "flex-end" }}>

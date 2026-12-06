@@ -10,6 +10,7 @@ import { ADMIN_PATH } from "@/shared/lib/admin-routes";
 export function proxy(request: NextRequest) {
   if (verifyAdminCookieValue(request.cookies.get(ADMIN_COOKIE)?.value))
     return NextResponse.next();
+
   return NextResponse.redirect(new URL(ADMIN_PATH, request.url));
 }
 

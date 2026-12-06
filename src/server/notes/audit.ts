@@ -14,10 +14,10 @@ export interface AuditEvent {
 export async function audit(event: AuditEvent): Promise<void> {
   try {
     await appendAudit({ ts: new Date().toISOString(), ...event });
-  } catch (err) {
+  } catch (error) {
     console.error(
       "[wall] audit append failed:",
-      err instanceof Error ? err.message : err,
+      error instanceof Error ? error.message : error,
     );
   }
 }

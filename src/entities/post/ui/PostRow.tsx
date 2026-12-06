@@ -7,13 +7,13 @@ import {
 import type { Post } from "../model/schema";
 import styles from "./post-row.module.css";
 
-interface Props {
+interface Properties {
   post: Post;
   /** title and meta only, for the home page */
   compact?: boolean;
 }
 
-export function PostRow({ post, compact = false }: Props) {
+export function PostRow({ post, compact = false }: Properties) {
   const { title, date, tag, readingTime, excerpt } = post.data;
 
   return (

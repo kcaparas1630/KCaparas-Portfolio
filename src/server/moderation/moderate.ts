@@ -61,12 +61,14 @@ export async function moderate(sub: Submission): Promise<ModerationOutcome> {
     );
 
     if (!message.parsed_output) return { result: FALLBACK, ok: false };
+
     return { result: message.parsed_output, ok: true };
-  } catch (err) {
+  } catch (error) {
     console.error(
       "[wall] moderation failed:",
-      err instanceof Error ? err.message : err,
+      error instanceof Error ? error.message : error,
     );
+
     return { result: FALLBACK, ok: false };
   }
 }
@@ -82,5 +84,6 @@ export function statusForVerdict(
     return "approved";
   if (result.verdict === "flag" && result.confidence >= APPROVE_THRESHOLD)
     return "rejected";
+
   return "pending";
 }

@@ -18,12 +18,14 @@ interface Options {
 
 export function isSubmitTimeout(error: Error): boolean {
   const name = error.cause instanceof Error ? error.cause.name : error.name;
+
   return name === "TimeoutError" || name === "AbortError";
 }
 
 /** Sends a note to the server, which runs moderation before it is stored. */
 export function useSubmitNote({ onSuccess, onError }: Options) {
   const client = useTRPCClient();
+
   return useMutation({
     mutationFn: (input: SubmissionInput) =>
       client.wall.submit.mutate(input, {

@@ -17,5 +17,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...posts.map(postHref),
     ...projects.map(projectHref),
   ];
+
   return paths.map((path) => ({ url: new URL(path, SITE_URL).href }));
 }

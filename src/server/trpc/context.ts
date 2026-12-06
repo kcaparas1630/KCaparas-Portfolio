@@ -8,6 +8,7 @@ import { requestIp } from "@/server/rate-limit/request-ip";
 
 export async function createContext({ req }: { req: Request }) {
   const cookieStore = await cookies();
+
   return {
     ip: requestIp(req.headers),
     cookies: cookieStore,

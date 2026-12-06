@@ -5,14 +5,14 @@ import { relativeTime } from "@/shared/lib/relative-time";
 import { NotePin } from "@/entities/note";
 import type { BoardItem, BoardKind } from "../model/board-item";
 
-interface Props {
+interface Properties {
   item: BoardItem;
   noteRef: Ref<HTMLElement>;
   onPointerDown: (event: PointerEvent<HTMLElement>) => void;
   onClick: (event: MouseEvent<HTMLElement>) => void;
 }
 
-interface BodyProps {
+interface BodyProperties {
   item: BoardItem;
 }
 
@@ -27,7 +27,7 @@ const TOPIC: Record<BoardKind, string> = {
   visitor: "hello",
 };
 
-function Head({ item }: BodyProps) {
+function Head({ item }: BodyProperties) {
   return (
     <div className="wall-note__head">
       <span className="wall-note__name">{item.label}</span>
@@ -36,8 +36,9 @@ function Head({ item }: BodyProps) {
   );
 }
 
-function PhotoBody({ item }: BodyProps) {
+function PhotoBody({ item }: BodyProperties) {
   if (!item.image) return null;
+
   return (
     <>
       <img
@@ -56,6 +57,7 @@ function PhotoBody({ item }: BodyProps) {
 function breakAtSign(text = ""): ReactNode {
   const at = text.indexOf("@");
   if (at < 0) return text;
+
   return (
     <>
       {text.slice(0, at)}
@@ -65,7 +67,7 @@ function breakAtSign(text = ""): ReactNode {
   );
 }
 
-function TextBody({ item }: BodyProps) {
+function TextBody({ item }: BodyProperties) {
   return (
     <>
       <Head item={item} />
@@ -79,7 +81,7 @@ function TextBody({ item }: BodyProps) {
   );
 }
 
-function EntryBody({ item }: BodyProps) {
+function EntryBody({ item }: BodyProperties) {
   return (
     <>
       <Head item={item} />
@@ -89,7 +91,7 @@ function EntryBody({ item }: BodyProps) {
   );
 }
 
-function InviteBody({ item }: BodyProps) {
+function InviteBody({ item }: BodyProperties) {
   return (
     <>
       <span className="wall-note--new__label">{item.label}</span>
@@ -98,7 +100,7 @@ function InviteBody({ item }: BodyProps) {
   );
 }
 
-const BODIES: Record<BoardKind, (props: BodyProps) => ReactNode> = {
+const BODIES: Record<BoardKind, (properties: BodyProperties) => ReactNode> = {
   photo: PhotoBody,
   about: TextBody,
   link: TextBody,
@@ -109,18 +111,25 @@ const BODIES: Record<BoardKind, (props: BodyProps) => ReactNode> = {
 };
 
 // outside links open in a new tab
-function linkAttrs(href: string): { target?: string; rel?: string } {
+function linkAttributes(href: string): { target?: string; rel?: string } {
   if (href.startsWith("http")) return { target: "_blank", rel: "noopener" };
+
   return {};
 }
 
 function noteClass(kind: BoardKind): string {
   if (kind === "photo") return "wall-note board-note board-note--photo";
   if (kind === "invite") return "wall-note wall-note--new board-note";
+
   return "wall-note board-note";
 }
 
-export function BoardNote({ item, noteRef, onPointerDown, onClick }: Props) {
+export function BoardNote({
+  item,
+  noteRef,
+  onPointerDown,
+  onClick,
+}: Properties) {
   const Body = BODIES[item.kind];
   const shared = {
     id: `note-${item.id}`,
@@ -142,7 +151,7 @@ export function BoardNote({ item, noteRef, onPointerDown, onClick }: Props) {
   return (
     <a
       {...shared}
-      {...linkAttrs(item.href)}
+      {...linkAttributes(item.href)}
       ref={noteRef as Ref<HTMLAnchorElement>}
       href={item.href}
       draggable={false}

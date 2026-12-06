@@ -37,19 +37,20 @@ function setKeyForStatus(status: NoteStatus): string | null {
 // back as a number. Coerce every field explicitly to keep types honest.
 function rowToNote(row: Record<string, unknown> | null): Note | null {
   if (!row || Object.keys(row).length === 0) return null;
-  const str = (v: unknown): string =>
+  const string_ = (v: unknown): string =>
     v == null ? "" : typeof v === "string" ? v : JSON.stringify(v);
+
   return {
-    id: str(row.id),
-    name: str(row.name),
-    topic: str(row.topic) as Topic,
-    body: str(row.body),
-    createdAt: str(row.createdAt),
-    status: str(row.status) as NoteStatus,
-    verdict: str(row.verdict),
+    id: string_(row.id),
+    name: string_(row.name),
+    topic: string_(row.topic) as Topic,
+    body: string_(row.body),
+    createdAt: string_(row.createdAt),
+    status: string_(row.status) as NoteStatus,
+    verdict: string_(row.verdict),
     confidence: Number(row.confidence ?? 0),
-    reason: str(row.reason),
-    ...(row.deletedAt ? { deletedAt: str(row.deletedAt) } : {}),
+    reason: string_(row.reason),
+    ...(row.deletedAt ? { deletedAt: string_(row.deletedAt) } : {}),
   };
 }
 
@@ -66,19 +67,23 @@ function noteToRow(note: Note): Record<string, string | number> {
     reason: note.reason,
   };
   if (note.deletedAt) row.deletedAt = note.deletedAt;
+
   return row;
 }
 
 export async function createNote(note: Note): Promise<void> {
   const score = new Date(note.createdAt).getTime();
+
   await redis.hset(KEY.note(note.id), noteToRow(note));
+
   const setKey = setKeyForStatus(note.status);
   if (setKey) await redis.zadd(setKey, { score, member: note.id });
 }
 
 export async function getNote(id: string): Promise<Note | null> {
   const row = await redis.hgetall(KEY.note(id));
-  return rowToNote(row as Record<string, unknown> | null);
+
+  return rowToNote(row);
 }
 
 async function getNotesFromSet(setKey: string, limit: number): Promise<Note[]> {
@@ -87,8 +92,11 @@ async function getNotesFromSet(setKey: string, limit: number): Promise<Note[]> {
   })) as string[];
   if (!ids.length) return [];
   const pipeline = redis.pipeline();
+
   ids.forEach((id) => pipeline.hgetall(KEY.note(id)));
+
   const rows = (await pipeline.exec()) as (Record<string, unknown> | null)[];
+
   return rows.map(rowToNote).filter((n): n is Note => n !== null);
 }
 
@@ -97,6 +105,7 @@ export async function getApprovedNotes({
   limit = 100,
 }: { limit?: number } = {}): Promise<PublicNote[]> {
   const notes = await getNotesFromSet(KEY.approved, limit);
+
   return notes.filter((n) => n.status === "approved").map(toPublicNote);
 }
 
@@ -136,10 +145,12 @@ export async function updateNoteStatus(
       newStatus === "rejected"
         ? Date.now()
         : new Date(note.createdAt).getTime();
+
     await redis.zadd(newSet, { score, member: id });
   }
 
   await redis.hset(KEY.note(id), { status: newStatus });
+
   return { ...note, status: newStatus };
 }
 
@@ -151,7 +162,9 @@ export async function softDeleteNote(id: string): Promise<Note | null> {
   if (oldSet) await redis.zrem(oldSet, id);
 
   const deletedAt = new Date().toISOString();
+
   await redis.hset(KEY.note(id), { status: "deleted", deletedAt });
+
   return { ...note, status: "deleted", deletedAt };
 }
 
@@ -164,6 +177,7 @@ export async function appendAudit(
 // Daily moderation counter for the cost cap. TTL just past 24h so it self-clears.
 export async function getDailyModerations(): Promise<number> {
   const day = new Date().toISOString().slice(0, 10);
+
   return (await redis.get<number>(KEY.dailyModerations(day))) ?? 0;
 }
 
@@ -172,5 +186,6 @@ export async function incrementDailyModerations(): Promise<number> {
   const key = KEY.dailyModerations(day);
   const count = await redis.incr(key);
   if (count === 1) await redis.expire(key, 60 * 60 * 26);
+
   return count;
 }

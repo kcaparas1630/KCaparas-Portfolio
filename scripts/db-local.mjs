@@ -6,12 +6,13 @@ import { spawnSync } from "node:child_process";
 
 const LOCAL_URL = "postgres://postgres:postgres@127.0.0.1:5433/portfolio";
 
-function run(command, args, env = {}) {
-  const result = spawnSync(command, args, {
+function run(command, arguments_, environment = {}) {
+  const result = spawnSync(command, arguments_, {
     stdio: "inherit",
-    env: { ...process.env, ...env },
+    env: { ...process.env, ...environment },
   });
   if (result.error) throw result.error;
+
   return result.status ?? 1;
 }
 

@@ -28,8 +28,11 @@ function reveal(button: HTMLButtonElement, update: () => void) {
     Math.max(x, innerWidth - x),
     Math.max(y, innerHeight - y),
   );
+
   root.classList.add("theme-switching");
+
   const transition = document.startViewTransition(update);
+
   transition.ready.then(
     () =>
       root.animate(
@@ -47,11 +50,13 @@ function reveal(button: HTMLButtonElement, update: () => void) {
       ),
     () => {},
   );
-  transition.finished.finally(() => root.classList.remove("theme-switching"));
+  transition.finished.finally(() => {
+    root.classList.remove("theme-switching");
+  });
 }
 
 export function ThemeToggle() {
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const buttonReference = useRef<HTMLButtonElement>(null);
   const [pressed, setPressed] = useState(false);
 
   // the theme is resolved by the inline head script before hydration
@@ -60,20 +65,21 @@ export function ThemeToggle() {
   }, []);
 
   function handleClick() {
-    const button = buttonRef.current;
+    const button = buttonReference.current;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     // startViewTransition runs its callback later, so the state is read in there
     const update = () => {
       apply();
       setPressed(isDusk());
     };
+
     if (!button || !document.startViewTransition || reduced) update();
     else reveal(button, update);
   }
 
   return (
     <button
-      ref={buttonRef}
+      ref={buttonReference}
       type="button"
       className={styles.toggle}
       data-theme-toggle

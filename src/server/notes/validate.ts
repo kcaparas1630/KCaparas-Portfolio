@@ -34,8 +34,10 @@ export function screen(fields: { name: string; body: string }): ScreenResult {
   if (containsHtml(fields.name) || containsHtml(fields.body)) {
     return { ok: false, reason: "HTML is not allowed in a note." };
   }
+
   if (looksLikeInjection(fields.body) || looksLikeInjection(fields.name)) {
     return { ok: false, reason: "Submission rejected." };
   }
+
   return { ok: true };
 }

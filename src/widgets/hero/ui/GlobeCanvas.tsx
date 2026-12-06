@@ -19,7 +19,7 @@ import {
 import { fallProgress, wordPoints } from "@/shared/lib/scene";
 import { clamp } from "@/shared/lib/scatter";
 
-interface Props {
+interface Properties {
   looseWords: GlobeWord[];
 }
 
@@ -47,17 +47,17 @@ const REST_TILT = -0.35;
 const DOTS_BELOW = 0.42; // under this scale, words draw as dots
 const DRAG_THRESHOLD = 4;
 
-export function GlobeCanvas({ looseWords }: Props) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+export function GlobeCanvas({ looseWords }: Properties) {
+  const buttonReference = useRef<HTMLButtonElement>(null);
+  const canvasReference = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const button = buttonRef.current;
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
+    const button = buttonReference.current;
+    const canvas = canvasReference.current;
+    const context = canvas?.getContext("2d");
     const slot = document.querySelector<HTMLElement>("[data-globe-slot]");
     const hero = document.querySelector<HTMLElement>("[data-hero]");
-    if (!button || !canvas || !ctx || !slot || !hero) return;
+    if (!button || !canvas || !context || !slot || !hero) return;
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -91,6 +91,7 @@ export function GlobeCanvas({ looseWords }: Props) {
 
     function readTheme() {
       const styles = getComputedStyle(document.documentElement);
+
       ink = styles.getPropertyValue("--color-ink").trim();
       accent = styles.getPropertyValue("--color-accent").trim();
       monoFont = styles.getPropertyValue("--font-mono").trim() || "monospace";
@@ -103,7 +104,7 @@ export function GlobeCanvas({ looseWords }: Props) {
       canvas!.height = Math.round(size * dpr);
       button!.style.width = `${size}px`;
       button!.style.height = `${size}px`;
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      context!.setTransform(dpr, 0, 0, dpr, 0, 0);
       kick();
     }
 
@@ -115,13 +116,17 @@ export function GlobeCanvas({ looseWords }: Props) {
         headerBottom,
         toggle ? toggle.getBoundingClientRect() : null,
       );
+
       place = globePlacement(slot!.getBoundingClientRect(), progress, mini);
+
       const key = `${place.left.toFixed(1)} ${place.top.toFixed(1)} ${place.scale.toFixed(4)}`;
       if (key !== placeKey) {
         placeKey = key;
         button!.style.transform = `translate(${place.left}px, ${place.top}px) scale(${place.scale})`;
       }
+
       const parked = progress > 0.98;
+
       button!.classList.toggle("is-mini", parked);
       button!.tabIndex = parked ? 0 : -1;
       button!.setAttribute("aria-hidden", String(!parked));
@@ -134,7 +139,8 @@ export function GlobeCanvas({ looseWords }: Props) {
       sinT: number,
       cosT: number,
     ) {
-      ctx!.beginPath();
+      context!.beginPath();
+
       let started = false;
       for (const point of ring) {
         const r = rotatePoint(point, yaw, sinT, cosT);
@@ -142,11 +148,13 @@ export function GlobeCanvas({ looseWords }: Props) {
           started = false;
           continue;
         }
-        if (started) ctx!.lineTo(c + r.x * R, c + r.y * R);
-        else ctx!.moveTo(c + r.x * R, c + r.y * R);
+
+        if (started) context!.lineTo(c + r.x * R, c + r.y * R);
+        else context!.moveTo(c + r.x * R, c + r.y * R);
         started = true;
       }
-      ctx!.stroke();
+
+      context!.stroke();
     }
 
     function drawWord(
@@ -165,49 +173,54 @@ export function GlobeCanvas({ looseWords }: Props) {
       font = Math.max(11, Math.round(font / 5.5) * 5.5);
       x = Math.round(x);
       y = Math.round(y);
-      ctx!.font = `${loose ? 500 : 400} ${font.toFixed(1)}px ${monoFont}`;
-      ctx!.fillStyle = loose ? accent : ink;
-      ctx!.globalAlpha = loose ? 0.5 + depth * 0.5 : 0.15 + depth * 0.45;
-      ctx!.fillText(point.word, x, y);
+      context!.font = `${loose ? 500 : 400} ${font.toFixed(1)}px ${monoFont}`;
+      context!.fillStyle = loose ? accent : ink;
+      context!.globalAlpha = loose ? 0.5 + depth * 0.5 : 0.15 + depth * 0.45;
+      context!.fillText(point.word, x, y);
       if (isHovered) {
-        const width = ctx!.measureText(point.word).width;
-        ctx!.fillRect(x - width / 2, y + font * 0.62, width, 1.5);
+        const width = context!.measureText(point.word).width;
+
+        context!.fillRect(x - width / 2, y + font * 0.62, width, 1.5);
       }
+
       drawn.push({ id: point.id, word: point.word, x, y, font });
     }
 
     // dots keep the globe readable once it is corner sized
     function drawDot(point: WordPoint, x: number, y: number, depth: number) {
       const loose = Boolean(point.id);
-      ctx!.fillStyle = loose ? accent : ink;
-      ctx!.globalAlpha = loose ? 0.95 : 0.2 + depth * 0.4;
-      ctx!.beginPath();
-      ctx!.arc(
+
+      context!.fillStyle = loose ? accent : ink;
+      context!.globalAlpha = loose ? 0.95 : 0.2 + depth * 0.4;
+      context!.beginPath();
+      context!.arc(
         x,
         y,
         ((loose ? 1.9 : 1.1) * (0.6 + depth * 0.4)) / place.scale,
         0,
         Math.PI * 2,
       );
-      ctx!.fill();
+      context!.fill();
     }
 
     function draw() {
-      ctx!.clearRect(0, 0, size, size);
+      context!.clearRect(0, 0, size, size);
+
       const c = size / 2;
       const R = size * 0.42;
       const sinT = Math.sin(tilt);
       const cosT = Math.cos(tilt);
       const k = clamp(size / 620, 0.8, 1.25);
 
-      ctx!.strokeStyle = accent;
-      ctx!.lineWidth = 1 / Math.max(place.scale, 0.2);
-      ctx!.globalAlpha = 0.22 + (1 - place.scale) * 0.25;
+      context!.strokeStyle = accent;
+      context!.lineWidth = 1 / Math.max(place.scale, 0.2);
+      context!.globalAlpha = 0.22 + (1 - place.scale) * 0.25;
       for (const ring of rings) drawRing(ring, c, R, sinT, cosT);
 
       const asDots = place.scale < DOTS_BELOW;
-      ctx!.textAlign = "center";
-      ctx!.textBaseline = "middle";
+
+      context!.textAlign = "center";
+      context!.textBaseline = "middle";
       drawn = [];
       for (const point of points) {
         const r = rotatePoint(point, yaw, sinT, cosT);
@@ -221,17 +234,21 @@ export function GlobeCanvas({ looseWords }: Props) {
           });
           if ((fallProgress.get(point.id) ?? 0) > 0.02) continue;
         }
+
         if (r.z < 0) continue;
         const depth = (r.z + 1) / 2;
         if (asDots) drawDot(point, x, y, depth);
         else drawWord(point, x, y, depth, k);
       }
-      ctx!.globalAlpha = 1;
+
+      context!.globalAlpha = 1;
     }
 
     function frame(now: number) {
       raf = 0;
+
       const dt = Math.min((now - last) / 1000, 0.05);
+
       last = now;
       updatePlacement();
       if (!drag) {
@@ -239,8 +256,10 @@ export function GlobeCanvas({ looseWords }: Props) {
           yawVel += (DRIFT - yawVel) * (1 - Math.exp(-dt * 1.2));
           tilt += (REST_TILT - tilt) * (1 - Math.exp(-dt * 2.5));
         }
+
         yaw += yawVel * dt;
       }
+
       draw();
       if (!reduced || drag) kick();
     }
@@ -257,6 +276,7 @@ export function GlobeCanvas({ looseWords }: Props) {
         )
           return word.id;
       }
+
       return undefined;
     }
 
@@ -284,8 +304,10 @@ export function GlobeCanvas({ looseWords }: Props) {
     function onPointerMove(event: PointerEvent) {
       if (!drag) {
         setHovered(looseWordAt(event.clientX, event.clientY));
+
         return;
       }
+
       const travelled = Math.hypot(
         event.clientX - drag.startX,
         event.clientY - drag.startY,
@@ -293,9 +315,11 @@ export function GlobeCanvas({ looseWords }: Props) {
       if (!drag.moved && travelled < DRAG_THRESHOLD) return;
       drag.moved = true;
       slot!.classList.add("is-grabbing", "was-dragged");
+
       const dx = event.clientX - drag.lastX;
       const dy = event.clientY - drag.lastY;
       const seconds = Math.max(event.timeStamp - drag.lastT, 1) / 1000;
+
       yaw += dx * DRAG_SPEED;
       tilt = clamp(tilt + dy * DRAG_SPEED * 0.6, -1.2, 0.5);
       yawVel = yawVel * 0.4 + ((dx * DRAG_SPEED) / seconds) * 0.6;
@@ -310,6 +334,7 @@ export function GlobeCanvas({ looseWords }: Props) {
       const wasClick = !drag.moved;
       // holding still before letting go means no fling
       const held = event.timeStamp - drag.lastT > 90;
+
       yawVel = clamp(held ? 0 : yawVel, -MAX_FLING, MAX_FLING);
       if (reduced) yawVel = 0;
       drag = null;
@@ -318,6 +343,7 @@ export function GlobeCanvas({ looseWords }: Props) {
         const id = looseWordAt(event.clientX, event.clientY);
         if (id) dispatchEvent(new CustomEvent("board:focus", { detail: id }));
       }
+
       kick();
     }
 
@@ -335,8 +361,11 @@ export function GlobeCanvas({ looseWords }: Props) {
     button.classList.add("is-ready");
 
     const resizeObserver = new ResizeObserver(resize);
+
     resizeObserver.observe(slot);
+
     const themeObserver = new MutationObserver(readTheme);
+
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],
@@ -346,9 +375,15 @@ export function GlobeCanvas({ looseWords }: Props) {
     slot.addEventListener("pointermove", onPointerMove, { signal });
     slot.addEventListener("pointerup", onPointerUp, { signal });
     slot.addEventListener("pointercancel", onPointerCancel, { signal });
-    slot.addEventListener("pointerleave", () => setHovered(undefined), {
-      signal,
-    });
+    slot.addEventListener(
+      "pointerleave",
+      () => {
+        setHovered(undefined);
+      },
+      {
+        signal,
+      },
+    );
     button.addEventListener("click", onButtonClick, { signal });
     addEventListener("scroll", kick, { passive: true, signal });
 
@@ -364,14 +399,14 @@ export function GlobeCanvas({ looseWords }: Props) {
 
   return (
     <button
-      ref={buttonRef}
+      ref={buttonReference}
       type="button"
       className="globe"
       tabIndex={-1}
       aria-hidden="true"
       aria-label="Back to the top"
     >
-      <canvas ref={canvasRef} />
+      <canvas ref={canvasReference} />
     </button>
   );
 }

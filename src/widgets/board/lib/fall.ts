@@ -56,6 +56,7 @@ export function noteFrame(
   const y = fromY + (end.y - fromY) * tc * tc + Math.max(0, t - 1) * BOUNCE;
   const scale = fromScale + (1 - fromScale) * tc;
   const rotate = place.r + swing * (1 - tc);
+
   return {
     transform: `translate(${place.x + x - end.x}px, ${place.y + y - end.y}px) rotate(${rotate}deg) scale(${scale})`,
     opacity: clamp(t * 5, 0, 1),

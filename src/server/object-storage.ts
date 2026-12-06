@@ -37,5 +37,6 @@ export async function getObjectText(key: string): Promise<string> {
     new GetObjectCommand({ Bucket: env.AWS_S3_BUCKET, Key: key }),
   );
   if (!object.Body) throw new Error(`S3 object has no body: ${key}`);
+
   return object.Body.transformToString("utf-8");
 }

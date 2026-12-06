@@ -2,25 +2,31 @@
 
 import { useModerationActions, type ModerationQueue } from "@/entities/note";
 
-interface Props {
+interface Properties {
   noteId: string;
   queue: ModerationQueue;
   onError?: (message: string) => void;
 }
 
-export function NoteActions({ noteId, queue, onError }: Props) {
+export function NoteActions({ noteId, queue, onError }: Properties) {
   const { setStatus, remove } = useModerationActions();
   const busy =
     (setStatus.isPending && setStatus.variables?.id === noteId) ||
     (remove.isPending && remove.variables?.id === noteId);
-  const fail = (err: { message: string }) =>
-    onError?.(err.message || "Action failed.");
+  const fail = (error: { message: string }) =>
+    onError?.(error.message || "Action failed.");
 
-  const approve = () =>
+  const approve = () => {
     setStatus.mutate({ id: noteId, status: "approved" }, { onError: fail });
-  const reject = () =>
+  };
+
+  const reject = () => {
     setStatus.mutate({ id: noteId, status: "rejected" }, { onError: fail });
-  const del = () => remove.mutate({ id: noteId }, { onError: fail });
+  };
+
+  const del = () => {
+    remove.mutate({ id: noteId }, { onError: fail });
+  };
 
   return (
     <div className="admin-row__actions">

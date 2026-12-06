@@ -7,6 +7,7 @@ export const BLOG_LEDE =
 
 export async function BlogListView() {
   const posts = await getPublishedPosts();
+
   return (
     <>
       <PageIntro title="Writing" lede={BLOG_LEDE} />

@@ -10,6 +10,7 @@ export function relativeTime(iso: string): string {
   if (hours < 24) return `${hours}h ago`;
   const days = Math.round(hours / 24);
   if (days < 30) return `${days}d ago`;
+
   return new Date(iso).toLocaleDateString(undefined, {
     month: "short",
     day: "numeric",

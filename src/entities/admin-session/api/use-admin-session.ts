@@ -8,10 +8,12 @@ export function useAdminLogin(options: {
   onError: (error: { message: string }) => void;
 }) {
   const trpc = useTRPC();
+
   return useMutation(trpc.admin.login.mutationOptions(options));
 }
 
 export function useAdminLogout(options: { onSettled: () => void }) {
   const trpc = useTRPC();
+
   return useMutation(trpc.admin.logout.mutationOptions(options));
 }

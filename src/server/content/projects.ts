@@ -15,6 +15,7 @@ import { renderMdx } from "./mdx";
 
 function toProject(row: Content): Project {
   const meta = row.meta as ProjectMeta;
+
   return {
     id: row.slug,
     s3Key: row.s3Key,
@@ -43,11 +44,13 @@ export async function getProjects(): Promise<Project[]> {
     .select()
     .from(content)
     .where(eq(content.category, "project"));
+
   return rows
     .map(toProject)
     .filter(isVisible)
     .sort((a, b) => {
       if (isJob(a) !== isJob(b)) return isJob(a) ? -1 : 1;
+
       return shippedAt(b) - shippedAt(a);
     });
 }

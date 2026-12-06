@@ -41,13 +41,16 @@ export function miniSpot(
 ): MiniSpot {
   if (viewportWidth < PHONE_WIDTH && toggle) {
     const size = MINI_SIZE.phone;
+
     return {
       left: toggle.left - MINI_GAP - size,
       top: toggle.top + (toggle.height - size) / 2,
       size,
     };
   }
+
   const size = MINI_SIZE.wide;
+
   return {
     left: viewportWidth - MINI_MARGIN - size,
     top: headerBottom + MINI_GAP,
@@ -62,6 +65,7 @@ export function globePlacement(
   mini: MiniSpot,
 ): GlobePlacement {
   const size = lerp(slot.width, mini.size, progress);
+
   return {
     left: lerp(slot.left, mini.left, progress),
     top: lerp(slot.top, mini.top, progress),

@@ -9,6 +9,7 @@ const LOGIN_ATTEMPTS_PER_HOUR = 10;
 async function hashIp(ip: string): Promise<string> {
   const data = new TextEncoder().encode(`${ip}:${env.WALL_ADMIN_TOKEN}`);
   const digest = await crypto.subtle.digest("SHA-256", data);
+
   return Array.from(new Uint8Array(digest))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("")

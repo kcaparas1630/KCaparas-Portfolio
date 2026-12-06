@@ -1,11 +1,11 @@
 import styles from "./page-intro.module.css";
 
-interface Props {
+interface Properties {
   title: string;
   lede?: string;
 }
 
-export function PageIntro({ title, lede }: Props) {
+export function PageIntro({ title, lede }: Properties) {
   return (
     <div className={styles.intro}>
       <h1 className={styles.title}>{title}</h1>

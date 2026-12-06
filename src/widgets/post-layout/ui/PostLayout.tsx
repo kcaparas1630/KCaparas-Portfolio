@@ -7,12 +7,12 @@ import {
 } from "@/entities/post";
 import styles from "./post-layout.module.css";
 
-interface Props {
+interface Properties {
   post: Post;
   children: ReactNode;
 }
 
-export function PostLayout({ post, children }: Props) {
+export function PostLayout({ post, children }: Properties) {
   const { title, date, tag, readingTime } = post.data;
 
   return (

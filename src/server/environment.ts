@@ -55,6 +55,7 @@ if (!parsed.success) {
   // Names and reasons only, values must never reach a log.
   const problems = parsed.error.issues.map((issue) => {
     const name = issue.path.join(".");
+
     return `  ${name}: ${provided[name] === undefined ? "missing" : issue.message}`;
   });
   throw new Error(`Invalid environment variables:\n${problems.join("\n")}`);

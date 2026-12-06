@@ -10,6 +10,7 @@ import { renderMdx } from "./mdx";
 
 function toPost(row: Content): Post {
   const meta = row.meta as BlogMeta;
+
   return {
     id: row.slug,
     s3Key: row.s3Key,
@@ -32,6 +33,7 @@ export async function getPublishedPosts(): Promise<Post[]> {
     .select()
     .from(content)
     .where(eq(content.category, "blog"));
+
   return rows
     .map(toPost)
     .filter(isVisible)

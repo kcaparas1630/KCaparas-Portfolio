@@ -7,6 +7,7 @@ export const WORK_LEDE =
 
 export async function ProjectsListView() {
   const projects = await getProjects();
+
   return (
     <>
       <PageIntro title="Work" lede={WORK_LEDE} />
