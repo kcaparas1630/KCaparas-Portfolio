@@ -1,14 +1,14 @@
-import type { PublicNote } from '@/entities/note';
-import { getApprovedNotes } from '@/server/notes/storage';
-import { PageIntro } from '@/shared/ui';
-import { Wall } from '@/widgets/sticky-wall';
+import type { PublicNote } from "@/entities/note";
+import { getApprovedNotes } from "@/server/notes/storage";
+import { PageIntro } from "@/shared/ui";
+import { Wall } from "@/widgets/sticky-wall";
 
 export async function WallView() {
   let notes: PublicNote[] = [];
   try {
     notes = await getApprovedNotes({ limit: 100 });
   } catch (err) {
-    console.error('[wall] failed to load approved notes:', err);
+    console.error("[wall] failed to load approved notes:", err);
   }
 
   return (

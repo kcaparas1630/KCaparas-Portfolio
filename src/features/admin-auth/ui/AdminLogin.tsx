@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import { useState, type FormEvent } from 'react';
-import { useAdminLogin } from '@/entities/admin-session';
-import { ADMIN_WALL_PATH } from '@/shared/lib/admin-routes';
+import { useState, type FormEvent } from "react";
+import { useAdminLogin } from "@/entities/admin-session";
+import { ADMIN_WALL_PATH } from "@/shared/lib/admin-routes";
 
 export function AdminLogin() {
-  const [token, setToken] = useState('');
-  const [error, setError] = useState('');
+  const [token, setToken] = useState("");
+  const [error, setError] = useState("");
 
   const login = useAdminLogin({
     onSuccess() {
       window.location.href = ADMIN_WALL_PATH;
     },
     onError(err) {
-      setError(err.message || 'Login failed.');
+      setError(err.message || "Login failed.");
     },
   });
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!token || login.isPending) return;
-    setError('');
+    setError("");
     login.mutate({ token });
   }
 
@@ -36,9 +36,13 @@ export function AdminLogin() {
           onChange={(e) => setToken(e.currentTarget.value)}
         />
       </label>
-      <div className="wall-form__foot" style={{ justifyContent: 'flex-end' }}>
-        <button className="wall-btn" type="submit" disabled={!token || login.isPending}>
-          {login.isPending ? 'checking…' : 'enter'}
+      <div className="wall-form__foot" style={{ justifyContent: "flex-end" }}>
+        <button
+          className="wall-btn"
+          type="submit"
+          disabled={!token || login.isPending}
+        >
+          {login.isPending ? "checking…" : "enter"}
         </button>
       </div>
       {error && (

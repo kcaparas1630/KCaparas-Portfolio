@@ -1,7 +1,7 @@
 // Versioned in git on purpose — the iteration history is the raw material for
 // the "how I designed the moderation prompt" post. Bump PROMPT_VERSION on any
 // behavioral change so audit entries can be traced to a prompt revision.
-export const PROMPT_VERSION = '2026-05-23.1';
+export const PROMPT_VERSION = "2026-05-23.1";
 
 export const MODERATION_PROMPT = `ROLE: You are a moderator for a personal website's public message wall.
 

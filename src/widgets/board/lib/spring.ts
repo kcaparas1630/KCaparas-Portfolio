@@ -15,11 +15,19 @@ export function spring(value: number): Spring {
 }
 
 /** One semi-implicit Euler step. Returns true when the spring is at rest. */
-export function stepSpring(s: Spring, target: number, dt: number, config: SpringConfig): boolean {
-  const force = config.stiffness * (target - s.value) - config.damping * s.velocity;
+export function stepSpring(
+  s: Spring,
+  target: number,
+  dt: number,
+  config: SpringConfig,
+): boolean {
+  const force =
+    config.stiffness * (target - s.value) - config.damping * s.velocity;
   s.velocity += force * dt;
   s.value += s.velocity * dt;
-  const atRest = Math.abs(target - s.value) < config.rest && Math.abs(s.velocity) < config.rest;
+  const atRest =
+    Math.abs(target - s.value) < config.rest &&
+    Math.abs(s.velocity) < config.rest;
   if (atRest) {
     s.value = target;
     s.velocity = 0;

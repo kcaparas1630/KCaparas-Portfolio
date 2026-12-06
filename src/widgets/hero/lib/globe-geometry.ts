@@ -16,7 +16,10 @@ export interface GlobeWord {
 }
 
 /** Fibonacci sphere. Loose words are spaced evenly so they never bunch up. */
-export function buildWordPoints(loose: GlobeWord[], plain: string[]): WordPoint[] {
+export function buildWordPoints(
+  loose: GlobeWord[],
+  plain: string[],
+): WordPoint[] {
   const total = loose.length + plain.length;
   const slots: GlobeWord[] = new Array(total);
   loose.forEach((word, k) => {
@@ -25,7 +28,7 @@ export function buildWordPoints(loose: GlobeWord[], plain: string[]): WordPoint[
   let next = 0;
   for (let i = 0; i < total; i++) {
     if (slots[i]) continue;
-    slots[i] = { word: plain[next++] ?? '' };
+    slots[i] = { word: plain[next++] ?? "" };
   }
 
   const phi = Math.PI * (Math.sqrt(5) - 1);
@@ -66,10 +69,19 @@ export function buildRings(): Vec[][] {
 }
 
 /** Spin around y, then tilt around x. */
-export function rotatePoint(p: Vec, yaw: number, sinTilt: number, cosTilt: number): Vec {
+export function rotatePoint(
+  p: Vec,
+  yaw: number,
+  sinTilt: number,
+  cosTilt: number,
+): Vec {
   const sa = Math.sin(yaw);
   const ca = Math.cos(yaw);
   const x = p.x * ca + p.z * sa;
   const z1 = -p.x * sa + p.z * ca;
-  return { x, y: p.y * cosTilt - z1 * sinTilt, z: p.y * sinTilt + z1 * cosTilt };
+  return {
+    x,
+    y: p.y * cosTilt - z1 * sinTilt,
+    z: p.y * sinTilt + z1 * cosTilt,
+  };
 }

@@ -126,7 +126,7 @@ a.board-note:hover .board-note__title {
 }
 
 .board-note--photo::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -11px;
   left: 50%;
@@ -165,7 +165,7 @@ a.board-note:hover .board-note__title {
   pointer-events: none;
 }
 
-[data-theme='dusk'] .note-pin {
+[data-theme="dusk"] .note-pin {
   filter: none;
 }
 
@@ -192,7 +192,7 @@ a.board-note:hover .board-note__title {
 
 /* pulse when a globe word sends you here */
 .board-note.is-called::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: -7px;
   border: 2px solid var(--color-accent);

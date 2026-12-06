@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import type { MouseEvent, PointerEvent, ReactNode, Ref } from 'react';
-import { relativeTime } from '@/shared/lib/relative-time';
-import { NotePin } from '@/entities/note';
-import type { BoardItem, BoardKind } from '../model/board-item';
+import type { MouseEvent, PointerEvent, ReactNode, Ref } from "react";
+import { relativeTime } from "@/shared/lib/relative-time";
+import { NotePin } from "@/entities/note";
+import type { BoardItem, BoardKind } from "../model/board-item";
 
 interface Props {
   item: BoardItem;
@@ -18,13 +18,13 @@ interface BodyProps {
 
 // reuses the wall's paper colors
 const TOPIC: Record<BoardKind, string> = {
-  photo: 'photo',
-  about: 'hello',
-  post: 'idea',
-  project: 'feedback',
-  link: 'collab',
-  invite: 'invite',
-  visitor: 'hello',
+  photo: "photo",
+  about: "hello",
+  post: "idea",
+  project: "feedback",
+  link: "collab",
+  invite: "invite",
+  visitor: "hello",
 };
 
 function Head({ item }: BodyProps) {
@@ -40,15 +40,21 @@ function PhotoBody({ item }: BodyProps) {
   if (!item.image) return null;
   return (
     <>
-      <img src={item.image.src} srcSet={item.image.srcset} sizes="240px" alt={item.image.alt} draggable={false} />
+      <img
+        src={item.image.src}
+        srcSet={item.image.srcset}
+        sizes="240px"
+        alt={item.image.alt}
+        draggable={false}
+      />
       <span className="board-note__caption">{item.label}</span>
     </>
   );
 }
 
 // addresses wrap at the @ on narrow notes instead of mid word
-function breakAtSign(text = ''): ReactNode {
-  const at = text.indexOf('@');
+function breakAtSign(text = ""): ReactNode {
+  const at = text.indexOf("@");
   if (at < 0) return text;
   return (
     <>
@@ -104,14 +110,14 @@ const BODIES: Record<BoardKind, (props: BodyProps) => ReactNode> = {
 
 // outside links open in a new tab
 function linkAttrs(href: string): { target?: string; rel?: string } {
-  if (href.startsWith('http')) return { target: '_blank', rel: 'noopener' };
+  if (href.startsWith("http")) return { target: "_blank", rel: "noopener" };
   return {};
 }
 
 function noteClass(kind: BoardKind): string {
-  if (kind === 'photo') return 'wall-note board-note board-note--photo';
-  if (kind === 'invite') return 'wall-note wall-note--new board-note';
-  return 'wall-note board-note';
+  if (kind === "photo") return "wall-note board-note board-note--photo";
+  if (kind === "invite") return "wall-note wall-note--new board-note";
+  return "wall-note board-note";
 }
 
 export function BoardNote({ item, noteRef, onPointerDown, onClick }: Props) {
@@ -119,7 +125,7 @@ export function BoardNote({ item, noteRef, onPointerDown, onClick }: Props) {
   const shared = {
     id: `note-${item.id}`,
     className: noteClass(item.kind),
-    'data-topic': item.topic ?? TOPIC[item.kind],
+    "data-topic": item.topic ?? TOPIC[item.kind],
     onPointerDown,
     onClick,
   };
@@ -134,7 +140,13 @@ export function BoardNote({ item, noteRef, onPointerDown, onClick }: Props) {
   }
 
   return (
-    <a {...shared} {...linkAttrs(item.href)} ref={noteRef as Ref<HTMLAnchorElement>} href={item.href} draggable={false}>
+    <a
+      {...shared}
+      {...linkAttrs(item.href)}
+      ref={noteRef as Ref<HTMLAnchorElement>}
+      href={item.href}
+      draggable={false}
+    >
       {item.pinned && <NotePin />}
       <Body item={item} />
     </a>

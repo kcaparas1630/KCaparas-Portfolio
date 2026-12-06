@@ -1,6 +1,6 @@
-import { ADMIN_PATH } from '@/shared/lib/admin-routes';
-import { AdminNotes } from '@/widgets/admin-notes';
-import styles from './admin-wall.module.css';
+import { ADMIN_PATH } from "@/shared/lib/admin-routes";
+import { AdminNotes } from "@/widgets/admin-notes";
+import styles from "./admin-wall.module.css";
 
 // The proxy guarantees a valid session before this renders; the widget fetches
 // its own data through the cookie-gated admin procedures.

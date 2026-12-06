@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect, useRef } from 'react';
-import { GLOBE_WORDS } from '../lib/globe-words';
+import { useEffect, useRef } from "react";
+import { GLOBE_WORDS } from "../lib/globe-words";
 import {
   buildRings,
   buildWordPoints,
@@ -9,10 +9,15 @@ import {
   type GlobeWord,
   type Vec,
   type WordPoint,
-} from '../lib/globe-geometry';
-import { globePlacement, globeProgress, miniSpot, type GlobePlacement } from '../lib/globe-placement';
-import { fallProgress, wordPoints } from '@/shared/lib/scene';
-import { clamp } from '@/shared/lib/scatter';
+} from "../lib/globe-geometry";
+import {
+  globePlacement,
+  globeProgress,
+  miniSpot,
+  type GlobePlacement,
+} from "../lib/globe-placement";
+import { fallProgress, wordPoints } from "@/shared/lib/scene";
+import { clamp } from "@/shared/lib/scatter";
 
 interface Props {
   looseWords: GlobeWord[];
@@ -49,27 +54,27 @@ export function GlobeCanvas({ looseWords }: Props) {
   useEffect(() => {
     const button = buttonRef.current;
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    const slot = document.querySelector<HTMLElement>('[data-globe-slot]');
-    const hero = document.querySelector<HTMLElement>('[data-hero]');
+    const ctx = canvas?.getContext("2d");
+    const slot = document.querySelector<HTMLElement>("[data-globe-slot]");
+    const hero = document.querySelector<HTMLElement>("[data-hero]");
     if (!button || !canvas || !ctx || !slot || !hero) return;
 
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    const header = document.querySelector('header');
-    const toggle = document.querySelector('[data-theme-toggle]');
+    const header = document.querySelector("header");
+    const toggle = document.querySelector("[data-theme-toggle]");
     const points = buildWordPoints(looseWords, GLOBE_WORDS);
     const rings = buildRings();
 
     let size = 0;
-    let ink = '';
-    let accent = '';
-    let monoFont = 'monospace';
+    let ink = "";
+    let accent = "";
+    let monoFont = "monospace";
     let yaw = 0;
     let tilt = REST_TILT;
     let yawVel = reduced ? 0 : DRIFT;
     let place: GlobePlacement = { left: 0, top: 0, scale: 1 };
-    let placeKey = '';
+    let placeKey = "";
     let hovered: string | undefined;
     let drawn: DrawnWord[] = [];
     let drag: DragState | null = null;
@@ -86,9 +91,9 @@ export function GlobeCanvas({ looseWords }: Props) {
 
     function readTheme() {
       const styles = getComputedStyle(document.documentElement);
-      ink = styles.getPropertyValue('--color-ink').trim();
-      accent = styles.getPropertyValue('--color-accent').trim();
-      monoFont = styles.getPropertyValue('--font-mono').trim() || 'monospace';
+      ink = styles.getPropertyValue("--color-ink").trim();
+      accent = styles.getPropertyValue("--color-accent").trim();
+      monoFont = styles.getPropertyValue("--font-mono").trim() || "monospace";
       kick();
     }
 
@@ -105,7 +110,11 @@ export function GlobeCanvas({ looseWords }: Props) {
     function updatePlacement() {
       const progress = reduced ? 0 : globeProgress(scrollY, hero!.offsetHeight);
       const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-      const mini = miniSpot(innerWidth, headerBottom, toggle ? toggle.getBoundingClientRect() : null);
+      const mini = miniSpot(
+        innerWidth,
+        headerBottom,
+        toggle ? toggle.getBoundingClientRect() : null,
+      );
       place = globePlacement(slot!.getBoundingClientRect(), progress, mini);
       const key = `${place.left.toFixed(1)} ${place.top.toFixed(1)} ${place.scale.toFixed(4)}`;
       if (key !== placeKey) {
@@ -113,12 +122,18 @@ export function GlobeCanvas({ looseWords }: Props) {
         button!.style.transform = `translate(${place.left}px, ${place.top}px) scale(${place.scale})`;
       }
       const parked = progress > 0.98;
-      button!.classList.toggle('is-mini', parked);
+      button!.classList.toggle("is-mini", parked);
       button!.tabIndex = parked ? 0 : -1;
-      button!.setAttribute('aria-hidden', String(!parked));
+      button!.setAttribute("aria-hidden", String(!parked));
     }
 
-    function drawRing(ring: Vec[], c: number, R: number, sinT: number, cosT: number) {
+    function drawRing(
+      ring: Vec[],
+      c: number,
+      R: number,
+      sinT: number,
+      cosT: number,
+    ) {
       ctx!.beginPath();
       let started = false;
       for (const point of ring) {
@@ -134,7 +149,13 @@ export function GlobeCanvas({ looseWords }: Props) {
       ctx!.stroke();
     }
 
-    function drawWord(point: WordPoint, x: number, y: number, depth: number, k: number) {
+    function drawWord(
+      point: WordPoint,
+      x: number,
+      y: number,
+      depth: number,
+      k: number,
+    ) {
       const loose = Boolean(point.id);
       const isHovered = loose && point.id === hovered;
       let font = (9 + depth * 6) * k;
@@ -161,7 +182,13 @@ export function GlobeCanvas({ looseWords }: Props) {
       ctx!.fillStyle = loose ? accent : ink;
       ctx!.globalAlpha = loose ? 0.95 : 0.2 + depth * 0.4;
       ctx!.beginPath();
-      ctx!.arc(x, y, ((loose ? 1.9 : 1.1) * (0.6 + depth * 0.4)) / place.scale, 0, Math.PI * 2);
+      ctx!.arc(
+        x,
+        y,
+        ((loose ? 1.9 : 1.1) * (0.6 + depth * 0.4)) / place.scale,
+        0,
+        Math.PI * 2,
+      );
       ctx!.fill();
     }
 
@@ -179,15 +206,19 @@ export function GlobeCanvas({ looseWords }: Props) {
       for (const ring of rings) drawRing(ring, c, R, sinT, cosT);
 
       const asDots = place.scale < DOTS_BELOW;
-      ctx!.textAlign = 'center';
-      ctx!.textBaseline = 'middle';
+      ctx!.textAlign = "center";
+      ctx!.textBaseline = "middle";
       drawn = [];
       for (const point of points) {
         const r = rotatePoint(point, yaw, sinT, cosT);
         const x = c + r.x * R;
         const y = c + r.y * R;
         if (point.id) {
-          wordPoints.set(point.id, { x: place.left + x * place.scale, y: place.top + y * place.scale, scale: place.scale });
+          wordPoints.set(point.id, {
+            x: place.left + x * place.scale,
+            y: place.top + y * place.scale,
+            scale: place.scale,
+          });
           if ((fallProgress.get(point.id) ?? 0) > 0.02) continue;
         }
         if (r.z < 0) continue;
@@ -220,7 +251,11 @@ export function GlobeCanvas({ looseWords }: Props) {
       for (const word of drawn) {
         if (!word.id) continue;
         const halfWidth = word.word.length * word.font * 0.31 + 6;
-        if (Math.abs(x - word.x) < halfWidth && Math.abs(y - word.y) < word.font) return word.id;
+        if (
+          Math.abs(x - word.x) < halfWidth &&
+          Math.abs(y - word.y) < word.font
+        )
+          return word.id;
       }
       return undefined;
     }
@@ -228,7 +263,7 @@ export function GlobeCanvas({ looseWords }: Props) {
     function setHovered(id: string | undefined) {
       if (id === hovered) return;
       hovered = id;
-      slot!.classList.toggle('is-over-word', Boolean(id));
+      slot!.classList.toggle("is-over-word", Boolean(id));
       kick();
     }
 
@@ -251,10 +286,13 @@ export function GlobeCanvas({ looseWords }: Props) {
         setHovered(looseWordAt(event.clientX, event.clientY));
         return;
       }
-      const travelled = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+      const travelled = Math.hypot(
+        event.clientX - drag.startX,
+        event.clientY - drag.startY,
+      );
       if (!drag.moved && travelled < DRAG_THRESHOLD) return;
       drag.moved = true;
-      slot!.classList.add('is-grabbing', 'was-dragged');
+      slot!.classList.add("is-grabbing", "was-dragged");
       const dx = event.clientX - drag.lastX;
       const dy = event.clientY - drag.lastY;
       const seconds = Math.max(event.timeStamp - drag.lastT, 1) / 1000;
@@ -275,39 +313,44 @@ export function GlobeCanvas({ looseWords }: Props) {
       yawVel = clamp(held ? 0 : yawVel, -MAX_FLING, MAX_FLING);
       if (reduced) yawVel = 0;
       drag = null;
-      slot!.classList.remove('is-grabbing');
+      slot!.classList.remove("is-grabbing");
       if (wasClick) {
         const id = looseWordAt(event.clientX, event.clientY);
-        if (id) dispatchEvent(new CustomEvent('board:focus', { detail: id }));
+        if (id) dispatchEvent(new CustomEvent("board:focus", { detail: id }));
       }
       kick();
     }
 
     function onPointerCancel() {
       drag = null;
-      slot!.classList.remove('is-grabbing');
+      slot!.classList.remove("is-grabbing");
     }
 
     function onButtonClick() {
-      scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
     }
 
     readTheme();
     resize();
-    button.classList.add('is-ready');
+    button.classList.add("is-ready");
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(slot);
     const themeObserver = new MutationObserver(readTheme);
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
     document.fonts?.ready.then(readTheme);
-    slot.addEventListener('pointerdown', onPointerDown, { signal });
-    slot.addEventListener('pointermove', onPointerMove, { signal });
-    slot.addEventListener('pointerup', onPointerUp, { signal });
-    slot.addEventListener('pointercancel', onPointerCancel, { signal });
-    slot.addEventListener('pointerleave', () => setHovered(undefined), { signal });
-    button.addEventListener('click', onButtonClick, { signal });
-    addEventListener('scroll', kick, { passive: true, signal });
+    slot.addEventListener("pointerdown", onPointerDown, { signal });
+    slot.addEventListener("pointermove", onPointerMove, { signal });
+    slot.addEventListener("pointerup", onPointerUp, { signal });
+    slot.addEventListener("pointercancel", onPointerCancel, { signal });
+    slot.addEventListener("pointerleave", () => setHovered(undefined), {
+      signal,
+    });
+    button.addEventListener("click", onButtonClick, { signal });
+    addEventListener("scroll", kick, { passive: true, signal });
 
     return () => {
       // StrictMode runs this effect twice, nothing from the first pass may survive
@@ -320,7 +363,14 @@ export function GlobeCanvas({ looseWords }: Props) {
   }, []);
 
   return (
-    <button ref={buttonRef} type="button" className="globe" tabIndex={-1} aria-hidden="true" aria-label="Back to the top">
+    <button
+      ref={buttonRef}
+      type="button"
+      className="globe"
+      tabIndex={-1}
+      aria-hidden="true"
+      aria-label="Back to the top"
+    >
       <canvas ref={canvasRef} />
     </button>
   );

@@ -1,9 +1,12 @@
-import { cookies } from 'next/headers';
-import { AdminLogin, LogoutButton } from '@/features/admin-auth';
-import { ADMIN_COOKIE, verifyAdminCookieValue } from '@/server/admin/admin-cookie';
-import { ADMIN_WALL_PATH } from '@/shared/lib/admin-routes';
-import '@/shared/styles/wall.css';
-import styles from './admin-login.module.css';
+import { cookies } from "next/headers";
+import { AdminLogin, LogoutButton } from "@/features/admin-auth";
+import {
+  ADMIN_COOKIE,
+  verifyAdminCookieValue,
+} from "@/server/admin/admin-cookie";
+import { ADMIN_WALL_PATH } from "@/shared/lib/admin-routes";
+import "@/shared/styles/wall.css";
+import styles from "./admin-login.module.css";
 
 export async function AdminLoginView() {
   const cookieStore = await cookies();

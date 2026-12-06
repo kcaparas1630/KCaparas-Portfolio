@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   useEffect,
@@ -9,16 +9,27 @@ import {
   type CSSProperties,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
-} from 'react';
-import { useApprovedNotes, type PublicNote } from '@/entities/note';
-import { BoardNote } from './BoardNote';
-import './board.css';
-import { layoutBoard, noteWidthFor, type BoardMode, type Placement } from '../lib/board-layout';
-import { noteFrame, type NoteFrame } from '../lib/fall';
-import { snapSpring, spring, stepSpring, type Spring, type SpringConfig } from '../lib/spring';
-import type { BoardItem } from '../model/board-item';
-import { fallProgress, wordPoints } from '@/shared/lib/scene';
-import { clamp, hashStr, mulberry32 } from '@/shared/lib/scatter';
+} from "react";
+import { useApprovedNotes, type PublicNote } from "@/entities/note";
+import { BoardNote } from "./BoardNote";
+import "./board.css";
+import {
+  layoutBoard,
+  noteWidthFor,
+  type BoardMode,
+  type Placement,
+} from "../lib/board-layout";
+import { noteFrame, type NoteFrame } from "../lib/fall";
+import {
+  snapSpring,
+  spring,
+  stepSpring,
+  type Spring,
+  type SpringConfig,
+} from "../lib/spring";
+import type { BoardItem } from "../model/board-item";
+import { fallProgress, wordPoints } from "@/shared/lib/scene";
+import { clamp, hashStr, mulberry32 } from "@/shared/lib/scatter";
 
 interface Props {
   items: BoardItem[];
@@ -72,15 +83,15 @@ function makeBody(id: string, stack: number): Body {
     height: 0,
     stack,
     holdUntil: 0,
-    painted: { transform: '', opacity: -1, z: -1, flying: false },
+    painted: { transform: "", opacity: -1, z: -1, flying: false },
   };
 }
 
 function visitorItem(note: PublicNote): BoardItem {
   return {
     id: `visitor-${note.id}`,
-    kind: 'visitor',
-    label: note.name || 'anon',
+    kind: "visitor",
+    label: note.name || "anon",
     meta: note.topic,
     topic: note.topic,
     body: note.body,
@@ -89,8 +100,8 @@ function visitorItem(note: PublicNote): BoardItem {
 }
 
 function toggleLabel(mode: BoardMode): string {
-  if (mode === 'scatter') return 'tidy up';
-  return 'mess it up';
+  if (mode === "scatter") return "tidy up";
+  return "mess it up";
 }
 
 function zFor(body: Body, frame: NoteFrame, dragging: boolean): number {
@@ -102,16 +113,23 @@ function zFor(body: Body, frame: NoteFrame, dragging: boolean): number {
 /** Writes only what changed since the last frame. */
 function paint(el: HTMLElement, body: Body, frame: NoteFrame, z: number) {
   const painted = body.painted;
-  if (frame.transform !== painted.transform) el.style.transform = frame.transform;
+  if (frame.transform !== painted.transform)
+    el.style.transform = frame.transform;
   if (frame.opacity !== painted.opacity) {
     el.style.opacity = String(frame.opacity);
     // hidden notes stay focusable, so tabbing to one scrolls it in and it lands
-    el.style.pointerEvents = frame.opacity === 0 ? 'none' : '';
+    el.style.pointerEvents = frame.opacity === 0 ? "none" : "";
   }
   if (z !== painted.z) el.style.zIndex = String(z);
   // a promoted layer only while flying, so landed text re-rasterizes crisp
-  if (frame.flying !== painted.flying) el.style.willChange = frame.flying ? 'transform' : '';
-  body.painted = { transform: frame.transform, opacity: frame.opacity, z, flying: frame.flying };
+  if (frame.flying !== painted.flying)
+    el.style.willChange = frame.flying ? "transform" : "";
+  body.painted = {
+    transform: frame.transform,
+    opacity: frame.opacity,
+    z,
+    flying: frame.flying,
+  };
 }
 
 /** Advances one note. Returns true while it still needs frames. */
@@ -147,7 +165,7 @@ function stepBody(
 }
 
 export function Board({ items }: Props) {
-  const [mode, setMode] = useState<BoardMode>('scatter');
+  const [mode, setMode] = useState<BoardMode>("scatter");
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(0);
   const [fontsReady, setFontsReady] = useState(false);
@@ -165,10 +183,13 @@ export function Board({ items }: Props) {
   const kick = useRef<() => void>(() => {});
 
   const approved = useApprovedNotes(VISITOR_LIMIT);
-  const visitors = useMemo(() => (approved.data ?? []).map(visitorItem), [approved.data]);
+  const visitors = useMemo(
+    () => (approved.data ?? []).map(visitorItem),
+    [approved.data],
+  );
 
   const all = [...items, ...visitors];
-  const idsKey = all.map((item) => item.id).join(',');
+  const idsKey = all.map((item) => item.id).join(",");
   const live = width > 0;
 
   useEffect(() => {
@@ -176,7 +197,7 @@ export function Board({ items }: Props) {
   }, []);
 
   useLayoutEffect(() => {
-    reduced.current = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reduced.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const board = boardRef.current;
     if (!board) return;
     const update = () => setWidth(board.clientWidth);
@@ -246,8 +267,17 @@ export function Board({ items }: Props) {
         fallProgress.set(id, body.fall.value);
 
         const place = { x: body.x.value, y: body.y.value, r: body.r.value };
-        const end = { x: rect.left + place.x + noteWidth.current / 2, y: rect.top + place.y + body.height / 2 };
-        const noteState = noteFrame(place, body.fall.value, body.swing, end, wordPoints.get(id));
+        const end = {
+          x: rect.left + place.x + noteWidth.current / 2,
+          y: rect.top + place.y + body.height / 2,
+        };
+        const noteState = noteFrame(
+          place,
+          body.fall.value,
+          body.swing,
+          end,
+          wordPoints.get(id),
+        );
         paint(el, body, noteState, zFor(body, noteState, dragging));
       }
 
@@ -259,11 +289,11 @@ export function Board({ items }: Props) {
       if (!raf) raf = requestAnimationFrame(frame);
     };
     kick.current = run;
-    addEventListener('scroll', run, { passive: true });
+    addEventListener("scroll", run, { passive: true });
     run();
     return () => {
       cancelAnimationFrame(raf);
-      removeEventListener('scroll', run);
+      removeEventListener("scroll", run);
       kick.current = () => {};
     };
   }, [live]);
@@ -279,12 +309,20 @@ export function Board({ items }: Props) {
       if (!session.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
       if (!session.moved) {
         session.moved = true;
-        els.current.get(session.id)?.classList.add('is-dragging');
+        els.current.get(session.id)?.classList.add("is-dragging");
       }
       const body = bodies.current.get(session.id);
       if (!body) return;
-      const x = clamp(session.originX + dx, 0, board.clientWidth - noteWidth.current);
-      const y = clamp(session.originY + dy, 0, board.clientHeight - body.height);
+      const x = clamp(
+        session.originX + dx,
+        0,
+        board.clientWidth - noteWidth.current,
+      );
+      const y = clamp(
+        session.originY + dy,
+        0,
+        board.clientHeight - body.height,
+      );
       snapSpring(body.x, x);
       snapSpring(body.y, y);
       const place = { x, y, r: targets.current.get(session.id)?.r ?? 0 };
@@ -297,18 +335,18 @@ export function Board({ items }: Props) {
       const session = dragRef.current;
       if (!session) return;
       dragRef.current = null;
-      els.current.get(session.id)?.classList.remove('is-dragging');
+      els.current.get(session.id)?.classList.remove("is-dragging");
       if (session.moved) suppressClick.current = true;
       kick.current();
     };
 
-    addEventListener('pointermove', move);
-    addEventListener('pointerup', end);
-    addEventListener('pointercancel', end);
+    addEventListener("pointermove", move);
+    addEventListener("pointerup", end);
+    addEventListener("pointercancel", end);
     return () => {
-      removeEventListener('pointermove', move);
-      removeEventListener('pointerup', end);
-      removeEventListener('pointercancel', end);
+      removeEventListener("pointermove", move);
+      removeEventListener("pointerup", end);
+      removeEventListener("pointercancel", end);
     };
   }, []);
 
@@ -321,17 +359,25 @@ export function Board({ items }: Props) {
       const body = bodies.current.get(id);
       const el = els.current.get(id);
       if (!board || !target || !body || !el) return;
-      const top = board.getBoundingClientRect().top + scrollY + target.y + body.height / 2 - innerHeight / 2;
-      scrollTo({ top, behavior: reduced.current ? 'auto' : 'smooth' });
-      el.classList.remove('is-called');
+      const top =
+        board.getBoundingClientRect().top +
+        scrollY +
+        target.y +
+        body.height / 2 -
+        innerHeight / 2;
+      scrollTo({ top, behavior: reduced.current ? "auto" : "smooth" });
+      el.classList.remove("is-called");
       void el.offsetWidth;
-      el.classList.add('is-called');
+      el.classList.add("is-called");
     };
-    addEventListener('board:focus', onFocus);
-    return () => removeEventListener('board:focus', onFocus);
+    addEventListener("board:focus", onFocus);
+    return () => removeEventListener("board:focus", onFocus);
   }, []);
 
-  function handlePointerDown(event: ReactPointerEvent<HTMLElement>, id: string) {
+  function handlePointerDown(
+    event: ReactPointerEvent<HTMLElement>,
+    id: string,
+  ) {
     suppressClick.current = false;
     if (event.button !== 0 || innerWidth <= MOBILE_BP) return;
     const body = bodies.current.get(id);
@@ -356,7 +402,7 @@ export function Board({ items }: Props) {
 
   function handleToggle() {
     manual.current.clear();
-    setMode((current) => (current === 'scatter' ? 'tidy' : 'scatter'));
+    setMode((current) => (current === "scatter" ? "tidy" : "scatter"));
   }
 
   function setNoteEl(id: string, el: HTMLElement | null) {
@@ -364,11 +410,11 @@ export function Board({ items }: Props) {
     else els.current.delete(id);
   }
 
-  let boardClass = 'board';
+  let boardClass = "board";
   let boardStyle: (CSSProperties & Record<string, string>) | undefined;
   if (live) {
-    boardClass = 'board is-live';
-    boardStyle = { '--note-w': `${noteWidthFor(width)}px` };
+    boardClass = "board is-live";
+    boardStyle = { "--note-w": `${noteWidthFor(width)}px` };
     if (height) boardStyle.height = `${height}px`;
   }
 
@@ -377,7 +423,9 @@ export function Board({ items }: Props) {
       <div className="board-head">
         <div>
           <h2 className="board-title">the wall</h2>
-          <p className="board-sub">notes from me, and from people who stopped by.</p>
+          <p className="board-sub">
+            notes from me, and from people who stopped by.
+          </p>
         </div>
         <button type="button" className="board-toggle" onClick={handleToggle}>
           {toggleLabel(mode)}

@@ -1,7 +1,7 @@
-import type { GlobeWord } from '../lib/globe-geometry';
-import { GlobeCanvas } from './GlobeCanvas';
-import styles from './hero.module.css';
-import glitch from './glitch.module.css';
+import type { GlobeWord } from "../lib/globe-geometry";
+import { GlobeCanvas } from "./GlobeCanvas";
+import styles from "./hero.module.css";
+import glitch from "./glitch.module.css";
 
 interface Props {
   looseWords: GlobeWord[];
@@ -18,14 +18,16 @@ export function Hero({ looseWords }: Props) {
             </span>
           </h1>
           <p className={styles.tagline}>
-            <span className={styles.slashes}>//</span> i build things. use cases excite me.
+            <span className={styles.slashes}>//</span> i build things. use cases
+            excite me.
           </p>
           <p className={styles.role}>
-            ai forward deployed developer at{' '}
+            ai forward deployed developer at{" "}
             <a href="https://trelent.com" rel="noopener" target="_blank">
               trelent
             </a>
-            . i wire private ai into the workflows quietly draining a team&apos;s hours.
+            . i wire private ai into the workflows quietly draining a
+            team&apos;s hours.
           </p>
         </div>
 

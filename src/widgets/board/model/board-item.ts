@@ -1,4 +1,5 @@
-export type BoardKind = 'photo' | 'about' | 'post' | 'project' | 'link' | 'invite' | 'visitor';
+export type BoardKind =
+  "photo" | "about" | "post" | "project" | "link" | "invite" | "visitor";
 
 export interface BoardImage {
   src: string;

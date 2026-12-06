@@ -1,6 +1,11 @@
-import type { ReactNode } from 'react';
-import { formatStamp, formatTag, postTransitionName, type Post } from '@/entities/post';
-import styles from './post-layout.module.css';
+import type { ReactNode } from "react";
+import {
+  formatStamp,
+  formatTag,
+  postTransitionName,
+  type Post,
+} from "@/entities/post";
+import styles from "./post-layout.module.css";
 
 interface Props {
   post: Post;
@@ -18,7 +23,10 @@ export function PostLayout({ post, children }: Props) {
           <span>{formatTag(tag)}</span>
           {readingTime && <span>{readingTime} min</span>}
         </div>
-        <h1 className={styles.title} style={{ viewTransitionName: postTransitionName(post) }}>
+        <h1
+          className={styles.title}
+          style={{ viewTransitionName: postTransitionName(post) }}
+        >
           {title}
         </h1>
       </div>

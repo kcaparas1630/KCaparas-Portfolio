@@ -1,15 +1,16 @@
-import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
-import { createContext } from '@/server/trpc/context';
-import { appRouter } from '@/server/router';
+import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
+import { createContext } from "@/server/trpc/context";
+import { appRouter } from "@/server/router";
 
 function handler(req: Request) {
   return fetchRequestHandler({
-    endpoint: '/api/trpc',
+    endpoint: "/api/trpc",
     req,
     router: appRouter,
     createContext,
     onError({ path, error }) {
-      if (error.code === 'INTERNAL_SERVER_ERROR') console.error(`[trpc] ${path}:`, error);
+      if (error.code === "INTERNAL_SERVER_ERROR")
+        console.error(`[trpc] ${path}:`, error);
     },
   });
 }

@@ -1,6 +1,11 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-export const PostTagSchema = z.enum(['postmortem', 'teardown', 'patch-notes', 'field-notes']);
+export const PostTagSchema = z.enum([
+  "postmortem",
+  "teardown",
+  "patch-notes",
+  "field-notes",
+]);
 export type PostTag = z.infer<typeof PostTagSchema>;
 
 export const PostFrontmatterSchema = z.object({

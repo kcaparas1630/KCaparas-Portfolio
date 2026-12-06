@@ -1,27 +1,32 @@
-import 'server-only';
-import { redis } from '@/server/redis';
-import { toPublicNote } from '@/entities/note/model/types';
-import type { Note, NoteStatus, PublicNote, Topic } from '@/entities/note/model/types';
+import "server-only";
+import { redis } from "@/server/redis";
+import { toPublicNote } from "@/entities/note/model/types";
+import type {
+  Note,
+  NoteStatus,
+  PublicNote,
+  Topic,
+} from "@/entities/note/model/types";
 
 // Storage boundary for notes. Redis today; the Drizzle/Supabase table replaces
 // the internals of this module without touching callers.
 
 const KEY = {
   note: (id: string) => `wall:note:${id}`,
-  approved: 'wall:approved',
-  pending: 'wall:pending',
-  rejected: 'wall:rejected',
-  audit: 'wall:audit',
+  approved: "wall:approved",
+  pending: "wall:pending",
+  rejected: "wall:rejected",
+  audit: "wall:audit",
   dailyModerations: (day: string) => `wall:moderations:${day}`,
 };
 
 function setKeyForStatus(status: NoteStatus): string | null {
   switch (status) {
-    case 'approved':
+    case "approved":
       return KEY.approved;
-    case 'pending':
+    case "pending":
       return KEY.pending;
-    case 'rejected':
+    case "rejected":
       return KEY.rejected;
     default:
       return null; // deleted lives in no set
@@ -32,7 +37,8 @@ function setKeyForStatus(status: NoteStatus): string | null {
 // back as a number. Coerce every field explicitly to keep types honest.
 function rowToNote(row: Record<string, unknown> | null): Note | null {
   if (!row || Object.keys(row).length === 0) return null;
-  const str = (v: unknown): string => (v == null ? '' : typeof v === 'string' ? v : JSON.stringify(v));
+  const str = (v: unknown): string =>
+    v == null ? "" : typeof v === "string" ? v : JSON.stringify(v);
   return {
     id: str(row.id),
     name: str(row.name),
@@ -76,7 +82,9 @@ export async function getNote(id: string): Promise<Note | null> {
 }
 
 async function getNotesFromSet(setKey: string, limit: number): Promise<Note[]> {
-  const ids = (await redis.zrange(setKey, 0, limit - 1, { rev: true })) as string[];
+  const ids = (await redis.zrange(setKey, 0, limit - 1, {
+    rev: true,
+  })) as string[];
   if (!ids.length) return [];
   const pipeline = redis.pipeline();
   ids.forEach((id) => pipeline.hgetall(KEY.note(id)));
@@ -85,25 +93,36 @@ async function getNotesFromSet(setKey: string, limit: number): Promise<Note[]> {
 }
 
 // Public wall — only ever reads the approved set, never sees other states.
-export async function getApprovedNotes({ limit = 100 }: { limit?: number } = {}): Promise<PublicNote[]> {
+export async function getApprovedNotes({
+  limit = 100,
+}: { limit?: number } = {}): Promise<PublicNote[]> {
   const notes = await getNotesFromSet(KEY.approved, limit);
-  return notes.filter((n) => n.status === 'approved').map(toPublicNote);
+  return notes.filter((n) => n.status === "approved").map(toPublicNote);
 }
 
 // Admin surfaces — full records, moderation internals included.
-export async function getPendingNotes({ limit = 100 }: { limit?: number } = {}): Promise<Note[]> {
+export async function getPendingNotes({
+  limit = 100,
+}: { limit?: number } = {}): Promise<Note[]> {
   return getNotesFromSet(KEY.pending, limit);
 }
 
-export async function getRejectedNotes({ limit = 100 }: { limit?: number } = {}): Promise<Note[]> {
+export async function getRejectedNotes({
+  limit = 100,
+}: { limit?: number } = {}): Promise<Note[]> {
   return getNotesFromSet(KEY.rejected, limit);
 }
 
-export async function getApprovedNotesFull({ limit = 100 }: { limit?: number } = {}): Promise<Note[]> {
+export async function getApprovedNotesFull({
+  limit = 100,
+}: { limit?: number } = {}): Promise<Note[]> {
   return getNotesFromSet(KEY.approved, limit);
 }
 
-export async function updateNoteStatus(id: string, newStatus: NoteStatus): Promise<Note | null> {
+export async function updateNoteStatus(
+  id: string,
+  newStatus: NoteStatus,
+): Promise<Note | null> {
   const note = await getNote(id);
   if (!note) return null;
 
@@ -113,7 +132,10 @@ export async function updateNoteStatus(id: string, newStatus: NoteStatus): Promi
   const newSet = setKeyForStatus(newStatus);
   if (newSet) {
     // Rejections are scored by decision time; others keep submission order.
-    const score = newStatus === 'rejected' ? Date.now() : new Date(note.createdAt).getTime();
+    const score =
+      newStatus === "rejected"
+        ? Date.now()
+        : new Date(note.createdAt).getTime();
     await redis.zadd(newSet, { score, member: id });
   }
 
@@ -129,11 +151,13 @@ export async function softDeleteNote(id: string): Promise<Note | null> {
   if (oldSet) await redis.zrem(oldSet, id);
 
   const deletedAt = new Date().toISOString();
-  await redis.hset(KEY.note(id), { status: 'deleted', deletedAt });
-  return { ...note, status: 'deleted', deletedAt };
+  await redis.hset(KEY.note(id), { status: "deleted", deletedAt });
+  return { ...note, status: "deleted", deletedAt };
 }
 
-export async function appendAudit(entry: Record<string, unknown>): Promise<void> {
+export async function appendAudit(
+  entry: Record<string, unknown>,
+): Promise<void> {
   await redis.rpush(KEY.audit, JSON.stringify(entry));
 }
 

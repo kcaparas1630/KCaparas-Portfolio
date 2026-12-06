@@ -16,30 +16,30 @@
 }
 
 /* night: a menu window, light frame with a page colored outline */
-[data-theme='dusk'] .wall-note {
+[data-theme="dusk"] .wall-note {
   border-radius: 6px;
   box-shadow: 0 0 0 3px var(--color-bg);
 }
 
-[data-theme='dusk'] .wall-note.is-dragging {
+[data-theme="dusk"] .wall-note.is-dragging {
   box-shadow:
     0 0 0 3px var(--color-bg),
     0 0 0 5px var(--note-edge);
 }
 
-.wall-note[data-topic='feedback'] {
+.wall-note[data-topic="feedback"] {
   background: var(--note-feedback);
 }
 
-.wall-note[data-topic='idea'] {
+.wall-note[data-topic="idea"] {
   background: var(--note-idea);
 }
 
-.wall-note[data-topic='collab'] {
+.wall-note[data-topic="collab"] {
   background: var(--note-collab);
 }
 
-.wall-note[data-topic='hello'] {
+.wall-note[data-topic="hello"] {
   background: var(--note-hello);
 }
 

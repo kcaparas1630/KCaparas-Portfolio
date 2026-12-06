@@ -1,4 +1,4 @@
-import styles from './page-intro.module.css';
+import styles from "./page-intro.module.css";
 
 interface Props {
   title: string;

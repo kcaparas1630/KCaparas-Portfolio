@@ -1,4 +1,4 @@
-import { clamp } from '@/shared/lib/scatter';
+import { clamp } from "@/shared/lib/scatter";
 
 export interface GlobePlacement {
   left: number;
@@ -34,17 +34,33 @@ export function globeProgress(scrollY: number, heroHeight: number): number {
 }
 
 /** Phones tuck the globe into the header next to the theme toggle, wider screens park it under the header. */
-export function miniSpot(viewportWidth: number, headerBottom: number, toggle: DOMRect | null): MiniSpot {
+export function miniSpot(
+  viewportWidth: number,
+  headerBottom: number,
+  toggle: DOMRect | null,
+): MiniSpot {
   if (viewportWidth < PHONE_WIDTH && toggle) {
     const size = MINI_SIZE.phone;
-    return { left: toggle.left - MINI_GAP - size, top: toggle.top + (toggle.height - size) / 2, size };
+    return {
+      left: toggle.left - MINI_GAP - size,
+      top: toggle.top + (toggle.height - size) / 2,
+      size,
+    };
   }
   const size = MINI_SIZE.wide;
-  return { left: viewportWidth - MINI_MARGIN - size, top: headerBottom + MINI_GAP, size };
+  return {
+    left: viewportWidth - MINI_MARGIN - size,
+    top: headerBottom + MINI_GAP,
+    size,
+  };
 }
 
 /** Where the globe sits between its hero slot and its corner spot. */
-export function globePlacement(slot: DOMRect, progress: number, mini: MiniSpot): GlobePlacement {
+export function globePlacement(
+  slot: DOMRect,
+  progress: number,
+  mini: MiniSpot,
+): GlobePlacement {
   const size = lerp(slot.width, mini.size, progress);
   return {
     left: lerp(slot.left, mini.left, progress),

@@ -1,7 +1,7 @@
-import styles from './footer.module.css';
+import styles from "./footer.module.css";
 
-const EMAIL = 'kentcaparas12@gmail.com';
-const GITHUB = 'https://github.com/kent-caparas';
+const EMAIL = "kentcaparas12@gmail.com";
+const GITHUB = "https://github.com/kent-caparas";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -13,7 +13,12 @@ export function Footer() {
           <a className={styles.link} href={`mailto:${EMAIL}`}>
             {EMAIL}
           </a>
-          <a className={styles.link} href={GITHUB} rel="me noopener" target="_blank">
+          <a
+            className={styles.link}
+            href={GITHUB}
+            rel="me noopener"
+            target="_blank"
+          >
             github
           </a>
           <a className={styles.link} href="/rss.xml">

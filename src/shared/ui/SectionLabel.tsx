@@ -1,4 +1,4 @@
-import styles from './section-label.module.css';
+import styles from "./section-label.module.css";
 
 interface Props {
   text: string;

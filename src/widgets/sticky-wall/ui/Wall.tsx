@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   useEffect,
@@ -9,11 +9,16 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
-} from 'react';
-import { EmptyState, Note, type NotePosition, type PublicNote } from '@/entities/note';
-import { NoteForm, type SubmittedNote } from '@/features/submit-note';
-import '@/shared/styles/wall.css';
-import { clamp, hashStr, mulberry32 } from '@/shared/lib/scatter';
+} from "react";
+import {
+  EmptyState,
+  Note,
+  type NotePosition,
+  type PublicNote,
+} from "@/entities/note";
+import { NoteForm, type SubmittedNote } from "@/features/submit-note";
+import "@/shared/styles/wall.css";
+import { clamp, hashStr, mulberry32 } from "@/shared/lib/scatter";
 
 const NOTE_W = 230;
 const NOTE_H = 150;
@@ -28,7 +33,7 @@ interface Pos {
 }
 
 interface DragSession {
-  kind: 'note' | 'new';
+  kind: "note" | "new";
   id: string;
   pointerStartX: number;
   pointerStartY: number;
@@ -56,10 +61,10 @@ export function Wall({ initialNotes }: WallProps) {
   const dropPosRef = useRef<Pos | null>(null);
   const suppressClickRef = useRef(false);
 
-  const idsKey = notes.map((n) => n.id).join(',');
+  const idsKey = notes.map((n) => n.id).join(",");
 
   function isMobile(): boolean {
-    return typeof window !== 'undefined' && window.innerWidth <= MOBILE_BP;
+    return typeof window !== "undefined" && window.innerWidth <= MOBILE_BP;
   }
 
   function setBlank(pos: Pos) {
@@ -111,7 +116,10 @@ export function Wall({ initialNotes }: WallProps) {
     const next: Record<string, NotePosition> = {};
     notes.forEach((note, index) => {
       const rng = mulberry32(hashStr(note.id));
-      const base = { x: PAD + rng() * (maxX - PAD), y: PAD + rng() * (maxY - PAD) };
+      const base = {
+        x: PAD + rng() * (maxX - PAD),
+        y: PAD + rng() * (maxY - PAD),
+      };
       const rotate = -6 + rng() * 12;
       const manual = manualRef.current[note.id];
       next[note.id] = {
@@ -132,11 +140,12 @@ export function Wall({ initialNotes }: WallProps) {
       if (!session) return;
       const dx = event.clientX - session.pointerStartX;
       const dy = event.clientY - session.pointerStartY;
-      if (Math.abs(dx) > DRAG_THRESHOLD || Math.abs(dy) > DRAG_THRESHOLD) session.moved = true;
+      if (Math.abs(dx) > DRAG_THRESHOLD || Math.abs(dy) > DRAG_THRESHOLD)
+        session.moved = true;
       const x = session.originX + dx;
       const y = session.originY + dy;
 
-      if (session.kind === 'new') {
+      if (session.kind === "new") {
         setBlank({ x, y });
         return;
       }
@@ -154,7 +163,7 @@ export function Wall({ initialNotes }: WallProps) {
       dragRef.current = null;
       setDraggingId(null);
 
-      if (session.kind === 'new') {
+      if (session.kind === "new") {
         if (session.moved) {
           dropPosRef.current = clampToCanvas(blankPosRef.current);
           suppressClickRef.current = true; // a click fires after the drag; ignore it
@@ -164,24 +173,27 @@ export function Wall({ initialNotes }: WallProps) {
       }
     };
 
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', end);
-    window.addEventListener('pointercancel', end);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
     return () => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', end);
-      window.removeEventListener('pointercancel', end);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function handleNotePointerDown(event: ReactPointerEvent<HTMLDivElement>, id: string) {
+  function handleNotePointerDown(
+    event: ReactPointerEvent<HTMLDivElement>,
+    id: string,
+  ) {
     if (isMobile()) return; // stacked layout, no drag
     const pos = positions[id];
     if (!pos) return;
     event.preventDefault();
     dragRef.current = {
-      kind: 'note',
+      kind: "note",
       id,
       pointerStartX: event.clientX,
       pointerStartY: event.clientY,
@@ -201,15 +213,15 @@ export function Wall({ initialNotes }: WallProps) {
     if (isMobile()) return; // tap is handled by the click fallback
     event.preventDefault();
     dragRef.current = {
-      kind: 'new',
-      id: '__new__',
+      kind: "new",
+      id: "__new__",
       pointerStartX: event.clientX,
       pointerStartY: event.clientY,
       originX: blankPosRef.current.x,
       originY: blankPosRef.current.y,
       moved: false,
     };
-    setDraggingId('__new__');
+    setDraggingId("__new__");
   }
 
   function handleBlankClick() {
@@ -222,7 +234,7 @@ export function Wall({ initialNotes }: WallProps) {
   }
 
   function handleBlankKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
-    if (event.key === 'Enter' || event.key === ' ') {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       dropPosRef.current = null;
       openDialog();
@@ -234,8 +246,9 @@ export function Wall({ initialNotes }: WallProps) {
   }
 
   function handleSubmitted(submitted: SubmittedNote) {
-    if (submitted.status === 'approved') {
-      if (dropPosRef.current) manualRef.current[submitted.noteId] = dropPosRef.current;
+    if (submitted.status === "approved") {
+      if (dropPosRef.current)
+        manualRef.current[submitted.noteId] = dropPosRef.current;
       const optimistic: PublicNote = {
         id: submitted.noteId,
         name: submitted.name,
@@ -251,7 +264,7 @@ export function Wall({ initialNotes }: WallProps) {
   const blankStyle = {
     left: `${blankPos.x}px`,
     top: `${blankPos.y}px`,
-    transform: 'rotate(-2deg)',
+    transform: "rotate(-2deg)",
     zIndex: 10001,
   };
 
@@ -263,7 +276,7 @@ export function Wall({ initialNotes }: WallProps) {
         style={canvasHeight ? { height: `${canvasHeight}px` } : undefined}
       >
         <div
-          className={`wall-note wall-note--new${draggingId === '__new__' ? ' is-dragging' : ''}`}
+          className={`wall-note wall-note--new${draggingId === "__new__" ? " is-dragging" : ""}`}
           style={blankStyle}
           role="button"
           tabIndex={0}
@@ -273,17 +286,18 @@ export function Wall({ initialNotes }: WallProps) {
           onKeyDown={handleBlankKeyDown}
         >
           <span className="wall-note--new__label">+ leave a note</span>
-          <span className="wall-note--new__hint">drag me onto the wall · or tap</span>
+          <span className="wall-note--new__hint">
+            drag me onto the wall · or tap
+          </span>
         </div>
 
         {notes.length === 0 && <EmptyState />}
 
-        {notes.map(
-          (note) => {
-            const position = positions[note.id];
+        {notes.map((note) => {
+          const position = positions[note.id];
 
-            return (
-              position && (
+          return (
+            position && (
               <Note
                 key={note.id}
                 note={note}
@@ -291,17 +305,25 @@ export function Wall({ initialNotes }: WallProps) {
                 dragging={draggingId === note.id}
                 onPointerDown={handleNotePointerDown}
               />
-              )
-            );
-          },
-        )}
+            )
+          );
+        })}
       </div>
 
-      <dialog ref={dialogRef} className="wall-dialog" onClick={handleDialogClick}>
+      <dialog
+        ref={dialogRef}
+        className="wall-dialog"
+        onClick={handleDialogClick}
+      >
         <div className="wall-dialog__panel">
           <div className="wall-dialog__head">
             <span className="wall-dialog__title">leave a note</span>
-            <button className="wall-dialog__close" type="button" aria-label="close" onClick={closeDialog}>
+            <button
+              className="wall-dialog__close"
+              type="button"
+              aria-label="close"
+              onClick={closeDialog}
+            >
               ×
             </button>
           </div>

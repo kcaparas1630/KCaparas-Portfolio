@@ -1,5 +1,5 @@
-import 'server-only';
-import { env } from '@/server/environment';
+import "server-only";
+import { env } from "@/server/environment";
 
 // Defense-in-depth: validation runs before any moderation call so we never
 // burn an Anthropic request on garbage, and never store raw HTML.
@@ -21,7 +21,7 @@ export function looksLikeInjection(input: string): boolean {
 // Collapse runs of whitespace and trim. We reject HTML outright rather than
 // stripping it, so sanitization here is just normalization.
 export function normalizeWhitespace(input: string): string {
-  return input.replace(/\s+/g, ' ').trim();
+  return input.replace(/\s+/g, " ").trim();
 }
 
 export interface ScreenResult {
@@ -32,10 +32,10 @@ export interface ScreenResult {
 // Runs after Zod parse, before moderation.
 export function screen(fields: { name: string; body: string }): ScreenResult {
   if (containsHtml(fields.name) || containsHtml(fields.body)) {
-    return { ok: false, reason: 'HTML is not allowed in a note.' };
+    return { ok: false, reason: "HTML is not allowed in a note." };
   }
   if (looksLikeInjection(fields.body) || looksLikeInjection(fields.name)) {
-    return { ok: false, reason: 'Submission rejected.' };
+    return { ok: false, reason: "Submission rejected." };
   }
   return { ok: true };
 }

@@ -66,7 +66,7 @@
 
 /* underline leaves to the right and enters from the left */
 .link::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   right: 0;
@@ -79,7 +79,7 @@
 }
 
 .link:hover::after,
-.link[aria-current='page']::after {
+.link[aria-current="page"]::after {
   scale: 1 1;
   transform-origin: left;
 }
@@ -88,7 +88,7 @@
   color: var(--color-accent);
 }
 
-.link[aria-current='page'] {
+.link[aria-current="page"] {
   color: var(--color-ink);
 }
 

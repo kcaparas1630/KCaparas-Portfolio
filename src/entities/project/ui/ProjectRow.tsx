@@ -1,6 +1,6 @@
-import { projectHref, projectTransitionName, statusLabel } from '../lib/format';
-import type { Project } from '../model/schema';
-import styles from './project-row.module.css';
+import { projectHref, projectTransitionName, statusLabel } from "../lib/format";
+import type { Project } from "../model/schema";
+import styles from "./project-row.module.css";
 
 interface Props {
   project: Project;
@@ -8,12 +8,16 @@ interface Props {
 
 export function ProjectRow({ project }: Props) {
   const { name, status, description, tags } = project.data;
-  const statusClass = status === 'live' ? `${styles.status} ${styles.live}` : styles.status;
+  const statusClass =
+    status === "live" ? `${styles.status} ${styles.live}` : styles.status;
 
   return (
     <a href={projectHref(project)} className={styles.row} data-reveal>
       <div className={styles.head}>
-        <h3 className={styles.name} style={{ viewTransitionName: projectTransitionName(project) }}>
+        <h3
+          className={styles.name}
+          style={{ viewTransitionName: projectTransitionName(project) }}
+        >
           {name}
         </h3>
         <span className={statusClass}>{statusLabel(status)}</span>

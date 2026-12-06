@@ -1,6 +1,11 @@
-import { formatStamp, formatTag, postHref, postTransitionName } from '../lib/format';
-import type { Post } from '../model/schema';
-import styles from './post-row.module.css';
+import {
+  formatStamp,
+  formatTag,
+  postHref,
+  postTransitionName,
+} from "../lib/format";
+import type { Post } from "../model/schema";
+import styles from "./post-row.module.css";
 
 interface Props {
   post: Post;
@@ -19,7 +24,10 @@ export function PostRow({ post, compact = false }: Props) {
         {readingTime && <span>{readingTime} min</span>}
       </div>
       <div className={styles.titleLine}>
-        <h3 className={styles.title} style={{ viewTransitionName: postTransitionName(post) }}>
+        <h3
+          className={styles.title}
+          style={{ viewTransitionName: postTransitionName(post) }}
+        >
           {title}
         </h3>
         <span className={styles.arrow} aria-hidden="true">

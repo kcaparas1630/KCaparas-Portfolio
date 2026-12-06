@@ -1,27 +1,27 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import '@/shared/styles/wall.css';
-import { LogoutButton } from '@/features/admin-auth';
-import { useModerationQueue, type ModerationQueue } from '@/entities/note';
-import { NoteActions } from '@/features/moderate-note';
+import { useState } from "react";
+import "@/shared/styles/wall.css";
+import { LogoutButton } from "@/features/admin-auth";
+import { useModerationQueue, type ModerationQueue } from "@/entities/note";
+import { NoteActions } from "@/features/moderate-note";
 
 const TABS: { key: ModerationQueue; label: string }[] = [
-  { key: 'pending', label: 'pending' },
-  { key: 'approved', label: 'approved' },
-  { key: 'rejected', label: 'rejected' },
+  { key: "pending", label: "pending" },
+  { key: "approved", label: "approved" },
+  { key: "rejected", label: "rejected" },
 ];
 
 export function AdminNotes() {
-  const [tab, setTab] = useState<ModerationQueue>('pending');
-  const [actionError, setActionError] = useState('');
+  const [tab, setTab] = useState<ModerationQueue>("pending");
+  const [actionError, setActionError] = useState("");
   const queue = useModerationQueue(tab);
 
   const notes = queue.data ?? [];
-  const error = actionError || queue.error?.message || '';
+  const error = actionError || queue.error?.message || "";
 
   function switchTab(next: ModerationQueue) {
-    setActionError('');
+    setActionError("");
     setTab(next);
   }
 
@@ -33,7 +33,7 @@ export function AdminNotes() {
             <button
               key={t.key}
               type="button"
-              className={`admin-tab${tab === t.key ? ' is-active' : ''}`}
+              className={`admin-tab${tab === t.key ? " is-active" : ""}`}
               role="tab"
               aria-selected={tab === t.key}
               onClick={() => switchTab(t.key)}
@@ -60,7 +60,7 @@ export function AdminNotes() {
           {notes.map((note) => (
             <li className="admin-row" key={note.id}>
               <div className="admin-row__meta">
-                <span className="admin-row__name">{note.name || 'anon'}</span>
+                <span className="admin-row__name">{note.name || "anon"}</span>
                 <span className="admin-row__topic">{note.topic}</span>
                 <span className="admin-row__id">{note.id}</span>
               </div>
@@ -68,10 +68,16 @@ export function AdminNotes() {
               {note.reason && (
                 <p className="admin-row__reason">
                   moderator: {note.reason}
-                  {typeof note.confidence === 'number' ? ` (${note.confidence.toFixed(2)})` : ''}
+                  {typeof note.confidence === "number"
+                    ? ` (${note.confidence.toFixed(2)})`
+                    : ""}
                 </p>
               )}
-              <NoteActions noteId={note.id} queue={tab} onError={setActionError} />
+              <NoteActions
+                noteId={note.id}
+                queue={tab}
+                onError={setActionError}
+              />
             </li>
           ))}
         </ul>

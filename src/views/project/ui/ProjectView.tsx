@@ -1,17 +1,24 @@
-import { projectTransitionName, statusLabel, type Project } from '@/entities/project';
-import { renderProject } from '@/server/content/projects';
-import styles from './project.module.css';
+import {
+  projectTransitionName,
+  statusLabel,
+  type Project,
+} from "@/entities/project";
+import { renderProject } from "@/server/content/projects";
+import styles from "./project.module.css";
 
 export async function ProjectView({ project }: { project: Project }) {
   const { name, status, description, tags, repo, demo } = project.data;
   const content = await renderProject(project);
-  const statusClass = [styles.status, styles[status]].filter(Boolean).join(' ');
+  const statusClass = [styles.status, styles[status]].filter(Boolean).join(" ");
 
   return (
     <article>
       <div className={styles.head}>
         <div className={styles.row}>
-          <h1 className={styles.name} style={{ viewTransitionName: projectTransitionName(project) }}>
+          <h1
+            className={styles.name}
+            style={{ viewTransitionName: projectTransitionName(project) }}
+          >
             {name}
           </h1>
           <span className={statusClass}>{statusLabel(status)}</span>

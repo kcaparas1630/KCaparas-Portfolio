@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { pageMetadata } from '@/shared/lib/page-metadata';
-import { getPostById, getPublishedPosts } from '@/server/content/posts';
-import { BlogPostView } from '@/views/blog-post';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { pageMetadata } from "@/shared/lib/page-metadata";
+import { getPostById, getPublishedPosts } from "@/server/content/posts";
+import { BlogPostView } from "@/views/blog-post";
 
 interface Props {
   params: Promise<{ slug: string }>;

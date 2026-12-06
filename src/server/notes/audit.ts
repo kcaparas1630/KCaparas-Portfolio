@@ -1,5 +1,5 @@
-import 'server-only';
-import { appendAudit } from './storage';
+import "server-only";
+import { appendAudit } from "./storage";
 
 export interface AuditEvent {
   actor: string; // "system" or "admin"
@@ -15,6 +15,9 @@ export async function audit(event: AuditEvent): Promise<void> {
   try {
     await appendAudit({ ts: new Date().toISOString(), ...event });
   } catch (err) {
-    console.error('[wall] audit append failed:', err instanceof Error ? err.message : err);
+    console.error(
+      "[wall] audit append failed:",
+      err instanceof Error ? err.message : err,
+    );
   }
 }

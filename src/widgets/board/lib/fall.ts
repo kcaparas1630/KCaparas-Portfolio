@@ -1,6 +1,6 @@
-import { clamp } from '@/shared/lib/scatter';
-import type { WordPoint } from '@/shared/lib/scene';
-import type { Placement } from './board-layout';
+import { clamp } from "@/shared/lib/scatter";
+import type { WordPoint } from "@/shared/lib/scene";
+import type { Placement } from "./board-layout";
 
 export interface Point {
   x: number;
@@ -36,8 +36,10 @@ export function noteFrame(
   end: Point,
   start: WordPoint | undefined,
 ): NoteFrame {
-  if (Math.abs(t - 1) < 0.001) return { transform: landedTransform(place), opacity: 1, flying: false };
-  if (t <= 0.001) return { transform: landedTransform(place), opacity: 0, flying: false };
+  if (Math.abs(t - 1) < 0.001)
+    return { transform: landedTransform(place), opacity: 1, flying: false };
+  if (t <= 0.001)
+    return { transform: landedTransform(place), opacity: 0, flying: false };
 
   let fromX = end.x;
   let fromY = end.y - DROP_HEIGHT;

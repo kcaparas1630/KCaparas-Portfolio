@@ -1,6 +1,12 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-export const ProjectStatusSchema = z.enum(['live', 'broken', 'wip', 'archived', 'job']);
+export const ProjectStatusSchema = z.enum([
+  "live",
+  "broken",
+  "wip",
+  "archived",
+  "job",
+]);
 export type ProjectStatus = z.infer<typeof ProjectStatusSchema>;
 
 export const ProjectFrontmatterSchema = z.object({

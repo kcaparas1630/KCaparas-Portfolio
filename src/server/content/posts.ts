@@ -1,12 +1,12 @@
-import 'server-only';
-import { eq } from 'drizzle-orm';
-import type { ReactNode } from 'react';
-import type { Post } from '@/entities/post/model/schema';
-import { db } from '@/server/database';
-import { content, type BlogMeta, type Content } from '@/server/database/schema';
-import { isProd } from '@/server/environment';
-import { getObjectText } from '@/server/object-storage';
-import { renderMdx } from './mdx';
+import "server-only";
+import { eq } from "drizzle-orm";
+import type { ReactNode } from "react";
+import type { Post } from "@/entities/post/model/schema";
+import { db } from "@/server/database";
+import { content, type BlogMeta, type Content } from "@/server/database/schema";
+import { isProd } from "@/server/environment";
+import { getObjectText } from "@/server/object-storage";
+import { renderMdx } from "./mdx";
 
 function toPost(row: Content): Post {
   const meta = row.meta as BlogMeta;
@@ -19,7 +19,7 @@ function toPost(row: Content): Post {
       tag: meta.tag,
       readingTime: meta.readingTime,
       excerpt: row.excerpt,
-      draft: row.status === 'draft',
+      draft: row.status === "draft",
     },
   };
 }
@@ -28,7 +28,10 @@ const isVisible = (post: Post): boolean => (isProd ? !post.data.draft : true);
 
 /** All visible posts, newest first. Drafts are hidden in production builds. */
 export async function getPublishedPosts(): Promise<Post[]> {
-  const rows = await db.select().from(content).where(eq(content.category, 'blog'));
+  const rows = await db
+    .select()
+    .from(content)
+    .where(eq(content.category, "blog"));
   return rows
     .map(toPost)
     .filter(isVisible)

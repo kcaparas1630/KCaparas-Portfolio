@@ -1,13 +1,17 @@
-import 'server-only';
-import { eq } from 'drizzle-orm';
-import type { ReactNode } from 'react';
-import { isJob } from '@/entities/project/lib/format';
-import type { Project } from '@/entities/project/model/schema';
-import { db } from '@/server/database';
-import { content, type Content, type ProjectMeta } from '@/server/database/schema';
-import { isProd } from '@/server/environment';
-import { getObjectText } from '@/server/object-storage';
-import { renderMdx } from './mdx';
+import "server-only";
+import { eq } from "drizzle-orm";
+import type { ReactNode } from "react";
+import { isJob } from "@/entities/project/lib/format";
+import type { Project } from "@/entities/project/model/schema";
+import { db } from "@/server/database";
+import {
+  content,
+  type Content,
+  type ProjectMeta,
+} from "@/server/database/schema";
+import { isProd } from "@/server/environment";
+import { getObjectText } from "@/server/object-storage";
+import { renderMdx } from "./mdx";
 
 function toProject(row: Content): Project {
   const meta = row.meta as ProjectMeta;
@@ -22,18 +26,23 @@ function toProject(row: Content): Project {
       repo: meta.repo,
       demo: meta.demo,
       date: row.publishedAt ?? undefined,
-      draft: row.status === 'draft',
+      draft: row.status === "draft",
     },
   };
 }
 
-const isVisible = (project: Project): boolean => (isProd ? !project.data.draft : true);
+const isVisible = (project: Project): boolean =>
+  isProd ? !project.data.draft : true;
 
-const shippedAt = (project: Project): number => project.data.date?.getTime() ?? 0;
+const shippedAt = (project: Project): number =>
+  project.data.date?.getTime() ?? 0;
 
 /** All visible projects, the day job first, then newest. Drafts are hidden in production builds. */
 export async function getProjects(): Promise<Project[]> {
-  const rows = await db.select().from(content).where(eq(content.category, 'project'));
+  const rows = await db
+    .select()
+    .from(content)
+    .where(eq(content.category, "project"));
   return rows
     .map(toProject)
     .filter(isVisible)
