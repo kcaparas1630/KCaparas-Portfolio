@@ -161,16 +161,24 @@ export function WorkbookMotion() {
           );
         }
 
-        gsap.from("#why [data-motion='body']", {
-          y: pixels("--distance-large"),
-          opacity: 0,
-          filter: `blur(${token("--blur-medium")})`,
-          clearProps: "filter",
-          duration: settle,
-          ease: "smoothOut",
-          stagger,
-          scrollTrigger: { trigger: "#why", start: "top 75%" },
-        });
+        for (const [index, item] of gsap.utils
+          .toArray<HTMLElement>("#why [data-motion='body']")
+          .entries()) {
+          gsap.fromTo(
+            item,
+            { y: pixels("--distance-large") * (2 + (index % 2)) },
+            {
+              y: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#why",
+                start: "top bottom",
+                end: "top 30%",
+                scrub: true,
+              },
+            },
+          );
+        }
 
         gsap.to("#why [data-motion='write']", {
           clipPath: WRITTEN_NOTE,
