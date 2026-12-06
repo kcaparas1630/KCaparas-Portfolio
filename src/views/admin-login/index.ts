@@ -1,1 +1,1 @@
-export { AdminLoginView } from './ui/AdminLoginView';
+export { AdminLoginView } from "./ui/admin-login-view";

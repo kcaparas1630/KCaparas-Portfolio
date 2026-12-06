@@ -79,7 +79,7 @@
   color: var(--color-ink-faint);
 }
 
-.wall-form__count[data-over='true'] {
+.wall-form__count[data-over="true"] {
   color: var(--color-accent);
 }
 
@@ -132,16 +132,16 @@
   border: 1px solid var(--color-line);
 }
 
-.wall-status[data-kind='ok'] {
+.wall-status[data-kind="ok"] {
   color: var(--color-good);
   border-color: color-mix(in srgb, var(--color-good) 40%, var(--color-line));
 }
 
-.wall-status[data-kind='pending'] {
+.wall-status[data-kind="pending"] {
   color: var(--color-ink-dim);
 }
 
-.wall-status[data-kind='error'] {
+.wall-status[data-kind="error"] {
   color: var(--color-accent);
   border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line));
 }
@@ -260,7 +260,7 @@
   color: var(--note-ink-faint);
 }
 
-[data-theme='dusk'] .wall-empty__note {
+[data-theme="dusk"] .wall-empty__note {
   border-radius: 6px;
   box-shadow: 0 0 0 3px var(--color-bg);
 }

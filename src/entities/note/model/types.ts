@@ -1,9 +1,9 @@
-export const TOPICS = ['feedback', 'idea', 'collab', 'hello'] as const;
+export const TOPICS = ["feedback", "idea", "collab", "hello"] as const;
 export type Topic = (typeof TOPICS)[number];
 
-export type NoteStatus = 'approved' | 'pending' | 'rejected' | 'deleted';
+export type NoteStatus = "approved" | "pending" | "rejected" | "deleted";
 
-export type ModerationVerdict = 'approve' | 'flag';
+export type ModerationVerdict = "approve" | "flag";
 
 export interface ModerationResult {
   verdict: ModerationVerdict;
@@ -17,21 +17,19 @@ export interface Submission {
   body: string;
 }
 
-// Full record as stored (Redis today, a Drizzle table later).
 export interface Note {
   id: string;
   name: string;
   topic: Topic;
   body: string;
-  createdAt: string; // ISO 8601
+  createdAt: string;
   status: NoteStatus;
-  verdict: string; // JSON string of the moderation result
+  verdict: string;
   confidence: number;
   reason: string;
   deletedAt?: string;
 }
 
-// What the public wall and client ever see — no moderation internals.
 export interface PublicNote {
   id: string;
   name: string;
@@ -50,5 +48,5 @@ export function toPublicNote(note: Note): PublicNote {
   };
 }
 
-export const MODERATION_QUEUES = ['pending', 'approved', 'rejected'] as const;
+export const MODERATION_QUEUES = ["pending", "approved", "rejected"] as const;
 export type ModerationQueue = (typeof MODERATION_QUEUES)[number];

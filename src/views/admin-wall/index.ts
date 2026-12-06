@@ -1,1 +1,1 @@
-export { AdminWallView } from './ui/AdminWallView';
+export { AdminWallView } from "./ui/admin-wall-view";

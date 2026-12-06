@@ -12,7 +12,7 @@
 }
 
 .label::after {
-  content: '';
+  content: "";
   flex: 1;
   height: 1px;
   background: var(--color-line);

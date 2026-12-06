@@ -1,1 +1,1 @@
-export { NoteActions } from './ui/NoteActions';
+export { NoteActions } from "./ui/note-actions";

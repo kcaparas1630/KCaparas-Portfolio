@@ -1,1 +1,1 @@
-export { ProjectView } from './ui/ProjectView';
+export { ProjectView } from "./ui/project-view";

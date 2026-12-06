@@ -43,13 +43,13 @@
   scale: 0.6;
 }
 
-:global([data-theme='dusk']) .sun {
+:global([data-theme="dusk"]) .sun {
   opacity: 0;
   rotate: 90deg;
   scale: 0.6;
 }
 
-:global([data-theme='dusk']) .moon {
+:global([data-theme="dusk"]) .moon {
   opacity: 1;
   rotate: 0deg;
   scale: 1;

@@ -1,1 +1,1 @@
-export { PostLayout } from './ui/PostLayout';
+export { PostLayout } from "./ui/post-layout";

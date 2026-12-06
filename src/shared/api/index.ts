@@ -1,1 +1,1 @@
-export { TRPCProvider, useTRPC, useTRPCClient } from './trpc/client';
+export { TRPCProvider, useTRPC, useTRPCClient } from "./trpc/client";

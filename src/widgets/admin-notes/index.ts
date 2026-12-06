@@ -1,1 +1,1 @@
-export { AdminNotes } from './ui/AdminNotes';
+export { AdminNotes } from "./ui/admin-notes";

@@ -1,2 +1,2 @@
-export { SectionLabel } from './SectionLabel';
-export { PageIntro } from './PageIntro';
+export { SectionLabel } from "./section-label";
+export { PageIntro } from "./page-intro";

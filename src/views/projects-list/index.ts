@@ -1,1 +1,1 @@
-export { ProjectsListView, WORK_LEDE } from './ui/ProjectsListView';
+export { ProjectsListView, WORK_LEDE } from "./ui/projects-list-view";
