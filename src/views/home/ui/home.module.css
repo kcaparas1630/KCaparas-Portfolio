@@ -1,3 +1,9 @@
+.ground {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #1c2b25;
+}
+
 .workbook {
   --color-line-yellow: #f5c400;
   --color-yellow-deep: #d9ad00;
@@ -13,8 +19,8 @@
   --mono: "Martian Mono", ui-monospace, monospace;
   --hand: "Caveat", cursive;
 
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  max-width: 1280px;
+  margin: 0 auto;
   padding: 20px;
   background: var(--color-line-yellow);
   color: var(--color-sign-ink);
@@ -81,13 +87,6 @@
   text-transform: uppercase;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
 .cta {
   display: inline-block;
   padding: 16px 24px;
@@ -106,6 +105,10 @@
   color: var(--color-sign-ink);
 }
 
+.spec dl {
+  margin: 8px 0 0;
+}
+
 .spec {
   margin: 0;
   padding: 14px;
@@ -113,7 +116,7 @@
   background: var(--color-panel-white);
 }
 
-.spec div {
+.spec dl div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -122,7 +125,7 @@
   font-size: 17px;
 }
 
-.spec div:last-child {
+.spec dl div:last-child {
   border-bottom: 0;
 }
 
@@ -182,6 +185,46 @@
   text-decoration: none;
 }
 
+.heroText {
+  position: relative;
+}
+
+.noteName {
+  top: 30px;
+  left: 560px;
+}
+
+.noteAction {
+  top: 300px;
+  left: 640px;
+}
+
+.arrow {
+  top: 250px;
+  left: 700px;
+  transform: scale(-1, -1);
+}
+
+.projectNote {
+  bottom: -46px;
+  left: -10px;
+}
+
+[data-flip] .projectNote {
+  right: 0;
+  left: auto;
+}
+
+.noteWhy {
+  right: 60px;
+  bottom: 24px;
+}
+
+.subline {
+  margin: 16px 0 24px;
+  font-size: 22px;
+}
+
 .back {
   max-width: 1240px;
   margin: 0 auto;
@@ -190,7 +233,7 @@
 }
 
 .ask {
-  margin: 0 0 24px;
+  margin: 0;
   font-family: var(--display);
   font-size: clamp(60px, 10vw, 132px);
   font-weight: 900;
@@ -219,7 +262,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(html:not(.no-js):not([data-motion="done"])) [data-motion] {
+  :global(html:not(.no-js):not([data-motion="done"]))
+    :is([data-motion="name"], [data-motion="lede"], [data-motion="rise"]) {
     opacity: 0;
     animation: reveal-without-script 0s 2s forwards;
   }

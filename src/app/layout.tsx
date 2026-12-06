@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SITE_URL } from "@/server/environment";
 import { pageMetadata } from "@/shared/lib/page-metadata";
-import { Footer } from "@/widgets/footer";
-import { Header } from "@/widgets/header";
 import { TrpcProvider } from "./providers/trpc-provider";
 import "./styles/fonts.css";
 import "./styles/global.css";
@@ -59,11 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <TrpcProvider>
-          <Header />
-          <main className="wrap">{children}</main>
-          <Footer />
-        </TrpcProvider>
+        <TrpcProvider>{children}</TrpcProvider>
       </body>
     </html>
   );

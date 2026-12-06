@@ -22,6 +22,10 @@ _Avoid_: Work item, portfolio item
 One sentence on the home page that says what a project is and what Kent did on it. Kent writes it.
 _Avoid_: Summary, blurb, tagline
 
+**Project type**:
+What a project is, in two or three words, shown above its name on the home page: component library, docs site, rendering engine, 3D map.
+_Avoid_: Project kind, project category
+
 **Featured project**:
 A project shown on the home page, at its featured position: bottega-ui first, then bottega-ui-site, Diplex and FireflyBC.
 _Avoid_: Highlighted project, pinned project

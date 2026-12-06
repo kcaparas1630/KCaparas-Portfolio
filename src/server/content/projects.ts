@@ -22,6 +22,7 @@ function toProject(row: Content): Project {
       status: meta.status,
       description: row.excerpt,
       tags: meta.tags,
+      projectType: meta.projectType,
       cardLine: meta.cardLine,
       featured: meta.featured,
       image: meta.image,

@@ -1,0 +1,29 @@
+.note {
+  position: absolute;
+  z-index: 2;
+  color: var(--color-signal-red);
+  font-family: var(--hand);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.arrow {
+  position: absolute;
+  overflow: visible;
+}
+
+.arrow path {
+  fill: none;
+  stroke: var(--color-signal-red);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+@media (max-width: 900px) {
+  .note,
+  .arrow {
+    display: none;
+  }
+}

@@ -13,6 +13,7 @@ export const ProjectFrontmatterSchema = z.object({
   name: z.string(),
   status: ProjectStatusSchema,
   description: z.string(),
+  projectType: z.string().optional(),
   cardLine: z.string().optional(),
   featured: z.number().int().positive().optional(),
   image: z.string().startsWith("/").optional(),

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { projectHref, projectTransitionName } from "../lib/format";
 import type { Project } from "../model/schema";
@@ -8,10 +7,11 @@ interface Properties {
   project: Project;
   number: number;
   facts?: ReactNode;
+  picture?: ReactNode;
 }
 
-export function ProjectEntry({ project, number, facts }: Properties) {
-  const { name, cardLine, description, image } = project.data;
+export function ProjectEntry({ project, number, facts, picture }: Properties) {
+  const { name, projectType, cardLine, description } = project.data;
 
   return (
     <article className={styles.entry} data-flip={number % 2 === 0 || undefined}>
@@ -19,11 +19,14 @@ export function ProjectEntry({ project, number, facts }: Properties) {
         {String(number).padStart(2, "0")}
       </span>
       <div className={styles.text}>
+        {projectType && <p className={styles.type}>{projectType}</p>}
         <h3
           className={styles.name}
           style={{ viewTransitionName: projectTransitionName(project) }}
         >
-          <span className={styles.highlight}>{name}</span>
+          <span className={styles.highlight} data-motion="highlight">
+            {name}
+          </span>
         </h3>
         <p className={styles.line}>{cardLine ?? description}</p>
         {facts}
@@ -31,17 +34,7 @@ export function ProjectEntry({ project, number, facts }: Properties) {
           See the build<span className="sr-only"> of {name}</span> →
         </a>
       </div>
-      {image && (
-        <figure className={styles.shot}>
-          <Image
-            src={image}
-            alt={`${name}, as built`}
-            width={1200}
-            height={750}
-            sizes="(max-width: 800px) 100vw, 400px"
-          />
-        </figure>
-      )}
+      {picture && <div className={styles.picture}>{picture}</div>}
     </article>
   );
 }

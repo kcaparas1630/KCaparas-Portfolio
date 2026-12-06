@@ -21,6 +21,7 @@ export interface BlogMeta {
 export interface ProjectMeta {
   status: ProjectStatus;
   tags: string[];
+  projectType?: string;
   cardLine?: string;
   featured?: number;
   image?: string;
