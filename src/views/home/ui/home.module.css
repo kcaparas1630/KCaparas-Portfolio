@@ -293,8 +293,3 @@
     opacity: 1;
   }
 }
-
-/* The pencil outline the Why headings are inked over. */
-.page [data-motion="ink"] {
-  -webkit-text-stroke: 1px var(--color-sign-ink);
-}

@@ -181,14 +181,14 @@ export async function HomeView() {
           <div className={styles.two}>
             <div>
               <p className={styles.kicker}>01</p>
-              <h3 className={styles.subheading} data-motion="ink">
+              <h3 className={styles.subheading} data-motion="body">
                 Sites that look right and load fast
               </h3>
               <p data-motion="body">Kent&apos;s words go here.</p>
             </div>
             <div>
               <p className={styles.kicker}>02</p>
-              <h3 className={styles.subheading} data-motion="ink">
+              <h3 className={styles.subheading} data-motion="body">
                 Handing manual work to AI
               </h3>
               <p data-motion="body">Kent&apos;s words go here.</p>

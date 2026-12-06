@@ -174,27 +174,7 @@ export function WorkbookMotion() {
           );
         }
 
-        for (const heading of gsap.utils.toArray<HTMLElement>(
-          "[data-motion='ink']",
-        )) {
-          gsap.fromTo(
-            heading,
-            { color: "transparent" },
-            {
-              color: "var(--color-sign-ink)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: heading,
-                start: "top 85%",
-                end: "top 45%",
-                scrub: true,
-                once: true,
-              },
-            },
-          );
-        }
-
-        gsap.from("[data-motion='body']", {
+        gsap.from("#why [data-motion='body']", {
           y: rise,
           opacity: 0,
           duration: settle,
