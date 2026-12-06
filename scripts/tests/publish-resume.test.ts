@@ -8,6 +8,15 @@ function fakeStorage() {
 
       return Promise.resolve();
     },
+    list: (prefix) =>
+      Promise.resolve(
+        [...objects.keys()].filter((key) => key.startsWith(prefix)),
+      ),
+    remove: (keys) => {
+      for (const key of keys) objects.delete(key);
+
+      return Promise.resolve();
+    },
   };
 
   return { objects, storage };
@@ -85,13 +94,35 @@ describe("publishing the résumé", () => {
     });
   });
 
+  it("removes every earlier render once the new one is current", async () => {
+    const { objects, storage } = fakeStorage();
+    const publish = (renderId: string) =>
+      publishResume({
+        document: docx,
+        render: () => Promise.resolve(diplexResponse(1)),
+        storage,
+        renderId,
+      });
+
+    await publish("old");
+    await publish("new");
+
+    expect([...objects.keys()].sort()).toEqual([
+      "resume/current.json",
+      "resume/new/page-1.webp",
+      "resume/new/resume.pdf",
+    ]);
+  });
+
   it("writes the current résumé last, after every file is stored", async () => {
     const order: string[] = [];
+    const fake = fakeStorage().storage;
     const storage: ResumeStorage = {
-      put: (key) => {
+      ...fake,
+      put: (key, body, contentType) => {
         order.push(key);
 
-        return Promise.resolve();
+        return fake.put(key, body, contentType);
       },
     };
 

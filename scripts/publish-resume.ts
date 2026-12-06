@@ -2,6 +2,8 @@ import { z } from "zod";
 
 export interface ResumeStorage {
   put: (key: string, body: Uint8Array, contentType: string) => Promise<void>;
+  list: (prefix: string) => Promise<string[]>;
+  remove: (keys: string[]) => Promise<void>;
 }
 
 interface PublishResumeInput {
@@ -85,4 +87,9 @@ export async function publishResume({
     new TextEncoder().encode(JSON.stringify({ pdf, pages })),
     "application/json",
   );
+
+  const earlier = (await storage.list("resume/")).filter(
+    (key) => key !== CURRENT_RESUME_KEY && !key.startsWith(`${folder}/`),
+  );
+  if (earlier.length > 0) await storage.remove(earlier);
 }

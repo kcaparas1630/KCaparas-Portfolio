@@ -1,5 +1,10 @@
 import { readFile } from "node:fs/promises";
-import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import {
+  DeleteObjectsCommand,
+  ListObjectsV2Command,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
 import { z } from "zod";
 import { publishResume } from "./publish-resume";
 
@@ -63,6 +68,32 @@ await publishResume({
           Key: key,
           Body: body,
           ContentType: contentType,
+        }),
+      );
+    },
+    list: async (prefix) => {
+      const keys: string[] = [];
+      let token: string | undefined;
+      do {
+        const page = await s3.send(
+          new ListObjectsV2Command({
+            Bucket: environment.AWS_S3_BUCKET,
+            Prefix: prefix,
+            ContinuationToken: token,
+          }),
+        );
+        for (const object of page.Contents ?? [])
+          if (object.Key) keys.push(object.Key);
+        token = page.NextContinuationToken;
+      } while (token);
+
+      return keys;
+    },
+    remove: async (keys) => {
+      await s3.send(
+        new DeleteObjectsCommand({
+          Bucket: environment.AWS_S3_BUCKET,
+          Delete: { Objects: keys.map((key) => ({ Key: key })) },
         }),
       );
     },
