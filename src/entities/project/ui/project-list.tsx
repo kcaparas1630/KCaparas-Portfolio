@@ -58,6 +58,11 @@ export function ProjectList({ projects, label, detail }: Properties) {
                     latestRelease={latestRelease}
                   />
                 )}
+                {detail === "full" && (
+                  <Link className={styles.build} href={projectHref(project)}>
+                    See the build<span className="sr-only"> of {name}</span> →
+                  </Link>
+                )}
               </>
             }
             value={
