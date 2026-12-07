@@ -31,22 +31,16 @@ export function WorkbookMotion() {
     let revert: (() => void) | undefined;
 
     void (async () => {
-      const [
-        { gsap },
-        { SplitText },
-        { CustomEase },
-        { ScrollTrigger },
-        { DrawSVGPlugin },
-      ] = await Promise.all([
-        import("gsap"),
-        import("gsap/SplitText"),
-        import("gsap/CustomEase"),
-        import("gsap/ScrollTrigger"),
-        import("gsap/DrawSVGPlugin"),
-      ]);
+      const [{ gsap }, { SplitText }, { CustomEase }, { ScrollTrigger }] =
+        await Promise.all([
+          import("gsap"),
+          import("gsap/SplitText"),
+          import("gsap/CustomEase"),
+          import("gsap/ScrollTrigger"),
+        ]);
       if (effect.cancelled) return;
 
-      gsap.registerPlugin(SplitText, CustomEase, ScrollTrigger, DrawSVGPlugin);
+      gsap.registerPlugin(SplitText, CustomEase, ScrollTrigger);
       CustomEase.create("bounce", `M0,0 C${bezier("--ease-bounce")} 1,1`);
       CustomEase.create(
         "smoothOut",
@@ -60,21 +54,7 @@ export function WorkbookMotion() {
       root.dataset.motion = "done";
 
       const context = gsap.context(() => {
-        gsap.set("[data-motion='write']", { clipPath: UNWRITTEN_NOTE });
-
-        gsap
-          .timeline({ defaults: { ease: "smoothOut", duration: settle } })
-          .to("#who [data-motion='write']", {
-            clipPath: WRITTEN_NOTE,
-            delay: Math.max(0, 1.1 - performance.now() / 1000),
-            ease: "none",
-            stagger: STAGGER_CAP_SECONDS,
-          })
-          .from(
-            "#who [data-motion='draw']",
-            { drawSVG: 0, duration: fast, stagger },
-            `-=${String(fast)}`,
-          );
+        gsap.set("#why [data-motion='write']", { clipPath: UNWRITTEN_NOTE });
 
         const timeline = document.querySelector<HTMLElement>(
           "[data-motion='timeline']",

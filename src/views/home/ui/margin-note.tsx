@@ -5,14 +5,30 @@ interface Properties {
   children: ReactNode;
   className?: string | undefined;
   tilt?: number;
+  writeAfter?: number | undefined;
 }
 
-export function MarginNote({ children, className, tilt = 0 }: Properties) {
+export function MarginNote({
+  children,
+  className,
+  tilt = 0,
+  writeAfter,
+}: Properties) {
   return (
     <span
-      className={[styles.note, className].filter(Boolean).join(" ")}
-      style={{ rotate: `${String(tilt)}deg` }}
-      data-motion="write"
+      className={[
+        styles.note,
+        writeAfter === undefined ? "" : styles.onLoad,
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      style={{
+        rotate: `${String(tilt)}deg`,
+        animationDelay:
+          writeAfter === undefined ? undefined : `${String(writeAfter)}ms`,
+      }}
+      data-motion={writeAfter === undefined ? "write" : undefined}
       aria-hidden="true"
     >
       {children}
@@ -29,8 +45,8 @@ export function MarginArrow({ className }: { className?: string | undefined }) {
       viewBox="0 0 120 60"
       aria-hidden="true"
     >
-      <path data-motion="draw" d="M110 8 C70 10,40 30,14 52" />
-      <path data-motion="draw" d="M14 52 l14 -2 M14 52 l3 -13" />
+      <path pathLength={1} d="M110 8 C70 10,40 30,14 52" />
+      <path pathLength={1} d="M14 52 l14 -2 M14 52 l3 -13" />
     </svg>
   );
 }

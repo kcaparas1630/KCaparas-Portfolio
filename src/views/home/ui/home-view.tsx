@@ -91,11 +91,19 @@ export async function HomeView() {
                   Re-ink this page with AI
                 </a>
               </div>
-              <MarginNote className={styles.noteName} tilt={-4}>
+              <MarginNote
+                className={styles.noteName}
+                tilt={-4}
+                writeAfter={1150}
+              >
                 150 / 900 / caps
                 <br />← one name, set huge
               </MarginNote>
-              <MarginNote className={styles.noteAction} tilt={3}>
+              <MarginNote
+                className={styles.noteAction}
+                tilt={3}
+                writeAfter={1450}
+              >
                 the one action ↙
                 <br />
                 always yellow on ink
