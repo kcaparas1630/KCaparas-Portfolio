@@ -36,10 +36,12 @@ export function SiteNav() {
     };
 
     measure();
-    addEventListener("resize", measure);
+
+    const resized = new ResizeObserver(measure);
+    for (const link of links.current.values()) resized.observe(link);
 
     return () => {
-      removeEventListener("resize", measure);
+      resized.disconnect();
     };
   }, [current]);
 
