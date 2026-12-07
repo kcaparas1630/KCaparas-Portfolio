@@ -11,6 +11,5 @@ export {
   isJob,
 } from "./lib/format";
 export { featuredProjects } from "./lib/featured";
-export { ProjectRow } from "./ui/project-row";
-export { ProjectEntry } from "./ui/project-entry";
+export { ProjectList } from "./ui/project-list";
 export { ProjectFacts } from "./ui/project-facts";

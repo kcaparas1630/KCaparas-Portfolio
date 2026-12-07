@@ -17,6 +17,15 @@
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-mono: "Martian Mono", ui-monospace, monospace;
+
+  --font-house: "Barlow", system-ui, sans-serif;
+  --color-line-yellow: #f5c400;
+  --color-yellow-deep: #d9ad00;
+  --color-sign-ink: #13261f;
+  --color-panel-white: #fdfdfb;
+  --color-stone-ground: #e6ece8;
+  --color-timetable-grey: #4f5d57;
+  --color-signal-red: #b5341f;
 }
 
 :root {

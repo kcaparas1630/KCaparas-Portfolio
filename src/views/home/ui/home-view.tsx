@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { featuredProjects } from "@/entities/project";
+import { featuredProjects, ProjectList } from "@/entities/project";
 import { getProjects } from "@/server/content/projects";
 import { getCurrentResume } from "@/server/resume";
 import { EMAIL_HREF } from "@/shared/lib/contact";
+import { List, ListRow } from "@/shared/ui";
 import { RESUME_HREF, RESUME_PDF_HREF } from "@/shared/lib/resume";
 import styles from "./home.module.css";
 import { MarginArrow, MarginNote } from "./margin-note";
-import { ProjectTimeline } from "./project-timeline";
 import { WorkbookMotion } from "./workbook-motion";
 
 const HEADLINE =
@@ -113,14 +113,16 @@ export async function HomeView() {
             </div>
             <div className={styles.spec}>
               <p className={styles.kicker}>Spec sheet</p>
-              <dl>
+              <List label="Spec sheet" empty="" className={styles.specList}>
                 {SPEC.map(({ label, value }) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
+                  <ListRow
+                    key={label}
+                    className={styles.specRow}
+                    title={<span className={styles.specLabel}>{label}</span>}
+                    value={value}
+                  />
                 ))}
-              </dl>
+              </List>
             </div>
           </div>
         </section>
@@ -136,7 +138,11 @@ export async function HomeView() {
           <h2 className={styles.heading} id="work-title">
             The work
           </h2>
-          <ProjectTimeline projects={projects} />
+          <ProjectList
+            projects={projects}
+            label="Featured projects, in priority order"
+            detail="full"
+          />
           {resume && (
             <p className={styles.resume}>
               Résumé, rendered by Diplex · <a href={RESUME_HREF}>View ↗</a> ·{" "}

@@ -1,4 +1,4 @@
-import { ProjectRow } from "@/entities/project";
+import { ProjectList } from "@/entities/project";
 import { getProjects } from "@/server/content/projects";
 import { PageIntro } from "@/shared/ui";
 
@@ -11,9 +11,7 @@ export async function ProjectsListView() {
   return (
     <>
       <PageIntro title="Work" lede={WORK_LEDE} />
-      {projects.map((project) => (
-        <ProjectRow key={project.id} project={project} />
-      ))}
+      <ProjectList projects={projects} label="Projects" detail="brief" />
     </>
   );
 }

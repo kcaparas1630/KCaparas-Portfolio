@@ -51,52 +51,17 @@ export function WorkbookMotion() {
       root.dataset.motion = "done";
 
       const context = gsap.context(() => {
-        const timeline = document.querySelector<HTMLElement>(
-          "[data-motion='timeline']",
-        );
-        if (timeline) {
-          gsap.fromTo(
-            timeline,
-            { "--drawn": 0 },
-            {
-              "--drawn": 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: timeline,
-                start: "top 60%",
-                end: "bottom 60%",
-                scrub: true,
-              },
-            },
-          );
-        }
-
-        for (const stop of gsap.utils.toArray<HTMLElement>(
-          "[data-motion='stop']",
-        )) {
-          const marker = stop.querySelector<HTMLElement>(
-            "[data-motion='marker']",
-          );
-          if (marker) marker.dataset.waiting = "";
-
-          ScrollTrigger.create({
-            trigger: stop,
-            start: "top 60%",
-            onToggle: (self) => {
-              if (marker)
-                marker.toggleAttribute("data-waiting", !self.isActive);
-            },
-            end: "max",
-          });
+        for (const row of gsap.utils.toArray<HTMLElement>("#work li")) {
+          if (row.parentElement?.closest("li")) continue;
 
           gsap.fromTo(
-            stop,
+            row,
             { y: pixels("--distance-large") * 2 },
             {
               y: 0,
               ease: "none",
               scrollTrigger: {
-                trigger: stop,
+                trigger: row,
                 start: "top bottom",
                 end: "top 60%",
                 scrub: true,

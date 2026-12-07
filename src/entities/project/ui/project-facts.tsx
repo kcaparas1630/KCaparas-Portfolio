@@ -1,4 +1,4 @@
-import styles from "./project-entry.module.css";
+import styles from "./project-facts.module.css";
 
 interface Properties {
   lastUpdated: Date;
