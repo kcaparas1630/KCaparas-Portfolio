@@ -1,7 +1,7 @@
 import styles from "./footer.module.css";
 import { EMAIL, EMAIL_HREF } from "@/shared/lib/contact";
 
-const GITHUB = "https://github.com/kent-caparas";
+const GITHUB = "https://github.com/kcaparas1630";
 
 export function Footer() {
   const year = new Date().getFullYear();

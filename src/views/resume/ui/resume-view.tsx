@@ -8,7 +8,7 @@ interface Properties {
 
 export function ResumeView({ pages }: Properties) {
   return (
-    <main className={styles.resume}>
+    <div className={styles.resume}>
       <h1 className="sr-only">Kent Caparas, résumé</h1>
       <a className={styles.download} href={RESUME_PDF_HREF}>
         Download the PDF ↓
@@ -26,6 +26,6 @@ export function ResumeView({ pages }: Properties) {
           priority={index === 0}
         />
       ))}
-    </main>
+    </div>
   );
 }

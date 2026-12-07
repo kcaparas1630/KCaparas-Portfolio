@@ -2,37 +2,21 @@
 @import "bottega-ui/styles.css";
 @source "../../../node_modules/bottega-ui/dist";
 
-/* Colors: Sanzo Wada, A Dictionary of Color Combinations (1930s), hex from
- * github.com/mattdesl/dictionary-of-colour-combinations. Ratios are against --color-bg. */
 @theme {
-  --color-bg: #bce4e5; /* Nile Blue, combination 306 */
-  --color-bg-soft: #ffffff;
-  --color-ink: #051230; /* Deep Indigo, 13.5:1 */
-  --color-ink-dim: #12354e; /* Dark Tyrian Blue, 9.3:1 */
-  --color-ink-faint: #4c656a; /* Dark Medici Blue, 10% darker to pass, 4.6:1 */
-  --color-accent: #005b8d; /* Helvetia Blue, 5.3:1 */
-  --color-accent-soft: #f48067; /* Grenadine Pink, combination 6, fills only */
-  --color-good: #1f6b45; /* Cobalt Green darkened to pass, 4.7:1 */
-  --color-line: #a5c8d1; /* Light Glaucous Blue */
-  --color-glow: 0, 91, 141; /* accent rgb for tints */
+  --color-bg: #fdfdfb;
+  --color-bg-soft: #e6ece8;
+  --color-ink: #13261f;
+  --color-ink-dim: #13261f;
+  --color-ink-faint: #4f5d57;
+  --color-accent: #b5341f;
+  --color-accent-soft: #f5c400;
+  --color-good: #1f6b45;
+  --color-line: #cfe0d8;
+  --color-glow: 181, 52, 31;
 
-  --font-display: "Basteleur", Georgia, serif;
-  --font-sans: "Karrik", Arial, sans-serif;
-  --font-mono: "Departure Mono", ui-monospace, monospace;
-}
-
-:root[data-theme="dusk"] {
-  --color-bg: #051230; /* Deep Indigo */
-  --color-bg-soft: #12354e; /* Dark Tyrian Blue */
-  --color-ink: #bce4e5; /* Nile Blue, 13.5:1 */
-  --color-ink-dim: #97acc8; /* Salvia Blue, 8.0:1 */
-  --color-ink-faint: #5a82b3; /* Olympic Blue, 4.7:1 */
-  --color-accent: #f48067; /* Grenadine Pink, 7.2:1 */
-  --color-accent-soft: #fdd4bd; /* Seashell Pink */
-  --color-good: #96d1aa; /* Cobalt Green */
-  --color-line: #34454c; /* Slate Color */
-  --color-glow: 244, 128, 103;
-  color-scheme: dark;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
 }
 
 :root {
@@ -70,7 +54,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: #1c2b25;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 15px;
