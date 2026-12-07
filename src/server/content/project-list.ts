@@ -13,7 +13,7 @@ export const PROJECTS: Project[] = [
       cardLine:
         "React components you install and upgrade, or eject one when you need its source.",
       role: [
-        "Built seven component families, from buttons to a stepper.",
+        "Designed and built accessible primitive components.",
         "Made any component ejectable with one shadcn command.",
         "Tested each one in a real browser for keyboard use and accessibility.",
       ],
@@ -55,9 +55,9 @@ export const PROJECTS: Project[] = [
       projectType: "rendering engine",
       cardLine: "Send it a DOCX or PDF, get back an image of every page.",
       role: [
-        "Wrote the engine in Python and FastAPI.",
-        "Ran a pool of LibreOffice converters and restarted any that hung.",
-        "Cut the container off from the network so documents can't fetch anything.",
+        "Built it so any app can show a Word or PDF file as page images with one HTTP call.",
+        "Used it to render the résumé on this site, so a new upload is ready without manual steps.",
+        "Made it safe for files from strangers: no network access, and a stuck conversion is killed and replaced.",
       ],
       featured: 3,
       lastUpdated: new Date("2026-11-12"),
@@ -72,13 +72,14 @@ export const PROJECTS: Project[] = [
       name: "FireflyBC",
       status: "wip",
       description:
-        "A 3D map of BC's active wildfires that you explore by flying a drone.",
+        "A 3D drone you fly over an interactive map of BC to see how far each wildfire has spread.",
       projectType: "3D map",
-      cardLine: "Fly a drone over BC and see the wildfires burning near you.",
+      cardLine:
+        "Fly a drone through BC's wildfires and see how far each one has spread.",
       role: [
+        "Built a 3D drone in Three.js that you fly over an interactive Mapbox map.",
         "Pulled live fire data from the BC Wildfire Service.",
-        "Put a Three.js drone inside a Mapbox map.",
-        "Made the drone follow the terrain so it clears the mountains.",
+        "Drew each fire's perimeter so you can see how far it has spread.",
       ],
       featured: 4,
       lastUpdated: new Date("2026-11-12"),
