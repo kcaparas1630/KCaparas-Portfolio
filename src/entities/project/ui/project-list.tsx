@@ -12,9 +12,15 @@ interface Properties {
 }
 
 export function ProjectList({ projects, label, detail }: Properties) {
+  const full = detail === "full";
+
   return (
-    <List label={label} empty="No projects yet." className={styles.list}>
-      {projects.map((project) => {
+    <List
+      label={label}
+      empty="No projects yet."
+      className={full ? styles.timeline : styles.list}
+    >
+      {projects.map((project, index) => {
         const {
           name,
           projectType,
@@ -29,20 +35,36 @@ export function ProjectList({ projects, label, detail }: Properties) {
         return (
           <ListRow
             key={project.id}
-            className={styles.row}
+            className={full ? styles.stop : styles.row}
             title={
-              <Link
-                className={styles.name}
-                href={projectHref(project)}
-                style={{ viewTransitionName: projectTransitionName(project) }}
-              >
-                {name}
-              </Link>
+              <>
+                {full && (
+                  <span
+                    className={styles.marker}
+                    data-motion="marker"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                )}
+                {full && projectType && (
+                  <span className={styles.type}>{projectType}</span>
+                )}
+                <Link
+                  className={styles.name}
+                  href={projectHref(project)}
+                  style={{ viewTransitionName: projectTransitionName(project) }}
+                >
+                  <span className={full ? styles.highlight : undefined}>
+                    {name}
+                  </span>
+                </Link>
+              </>
             }
             detail={
               <>
                 <span className={styles.line}>{cardLine ?? description}</span>
-                {detail === "full" && role && role.length > 0 && (
+                {full && role && role.length > 0 && (
                   <ul
                     className={styles.role}
                     aria-label={`What Kent did on ${name}`}
@@ -52,13 +74,13 @@ export function ProjectList({ projects, label, detail }: Properties) {
                     ))}
                   </ul>
                 )}
-                {detail === "full" && lastUpdated && (
+                {full && lastUpdated && (
                   <ProjectFacts
                     lastUpdated={lastUpdated}
                     latestRelease={latestRelease}
                   />
                 )}
-                {detail === "full" && (
+                {full && (
                   <Link className={styles.build} href={projectHref(project)}>
                     See the build<span className="sr-only"> of {name}</span> →
                   </Link>
@@ -66,11 +88,9 @@ export function ProjectList({ projects, label, detail }: Properties) {
               </>
             }
             value={
-              <span className={styles.value}>
-                {detail === "full"
-                  ? (projectType ?? statusLabel(status))
-                  : statusLabel(status)}
-              </span>
+              full ? undefined : (
+                <span className={styles.value}>{statusLabel(status)}</span>
+              )
             }
           />
         );
