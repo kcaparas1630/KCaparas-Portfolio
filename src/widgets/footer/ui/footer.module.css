@@ -1,19 +1,17 @@
 .footer {
-  margin-top: 120px;
-  border-top: 1px dashed var(--color-line);
+  padding: 18px 4px 0;
 }
 
 .inner {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 28px 24px 40px;
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 12px;
+  color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-ink-faint);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .links {
@@ -23,11 +21,10 @@
 }
 
 .link {
-  color: var(--color-ink-dim);
+  color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: var(--color-line);
-  text-underline-offset: 0.22em;
-  transition: color var(--dur-fast) var(--ease-out);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 
 .link:hover {

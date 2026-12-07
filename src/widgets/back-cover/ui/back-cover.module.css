@@ -1,0 +1,20 @@
+.back {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px 34px;
+  border: 3px solid var(--color-sign-ink);
+}
+
+.ask {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(60px, 10vw, 132px);
+  font-weight: 900;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.subline {
+  margin: 16px 0 24px;
+  font-size: 22px;
+}

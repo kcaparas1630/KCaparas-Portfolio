@@ -15,6 +15,13 @@
       "when": 1796585867675,
       "tag": "0001_remove_the_wall",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796613849713,
+      "tag": "0002_remove_the_project_category",
+      "breakpoints": true
     }
   ]
 }

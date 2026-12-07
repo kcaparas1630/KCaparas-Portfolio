@@ -1,0 +1,158 @@
+"use client";
+
+import { useEffect } from "react";
+
+const STAGGER_CAP_SECONDS = 0.3;
+
+function token(name: string): string {
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+}
+
+const seconds = (name: string) => Number.parseFloat(token(name)) / 1000;
+const pixels = (name: string) => Number.parseFloat(token(name));
+const bezier = (name: string) =>
+  token(name).replace(/^cubic-bezier\(|\)$/g, "");
+
+export function WorkbookMotion() {
+  useEffect(() => {
+    const root = document.documentElement;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.dataset.motion = "done";
+
+      return;
+    }
+
+    const effect = { cancelled: false };
+    let revert: (() => void) | undefined;
+
+    void (async () => {
+      const [{ gsap }, { SplitText }, { CustomEase }, { ScrollTrigger }] =
+        await Promise.all([
+          import("gsap"),
+          import("gsap/SplitText"),
+          import("gsap/CustomEase"),
+          import("gsap/ScrollTrigger"),
+        ]);
+      if (effect.cancelled) return;
+
+      gsap.registerPlugin(SplitText, CustomEase, ScrollTrigger);
+      CustomEase.create("bounce", `M0,0 C${bezier("--ease-bounce")} 1,1`);
+      CustomEase.create(
+        "smoothOut",
+        `M0,0 C${bezier("--ease-smooth-out")} 1,1`,
+      );
+
+      const settle = seconds("--duration-very-slow");
+      const fast = seconds("--duration-fast");
+      const stagger = seconds("--duration-stagger");
+
+      root.dataset.motion = "done";
+
+      const context = gsap.context(() => {
+        const timeline = document.querySelector<HTMLElement>("#work > ul");
+        if (timeline) {
+          gsap.fromTo(
+            timeline,
+            { "--drawn": 0 },
+            {
+              "--drawn": 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: timeline,
+                start: "top 60%",
+                end: "bottom 60%",
+                scrub: true,
+              },
+            },
+          );
+        }
+
+        for (const stop of gsap.utils.toArray<HTMLElement>("#work > ul > li")) {
+          const marker = stop.querySelector<HTMLElement>(
+            "[data-motion='marker']",
+          );
+          if (marker) marker.dataset.waiting = "";
+
+          ScrollTrigger.create({
+            trigger: stop,
+            start: "top 60%",
+            onEnter: () => marker?.removeAttribute("data-waiting"),
+            onLeaveBack: () => marker?.setAttribute("data-waiting", ""),
+          });
+
+          gsap.fromTo(
+            stop,
+            { y: pixels("--distance-large") * 2 },
+            {
+              y: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: stop,
+                start: "top bottom",
+                end: "top 60%",
+                scrub: true,
+              },
+            },
+          );
+        }
+
+        for (const [index, item] of gsap.utils
+          .toArray<HTMLElement>("#why [data-motion='body']")
+          .entries()) {
+          gsap.fromTo(
+            item,
+            { y: pixels("--distance-large") * (2 + (index % 2)) },
+            {
+              y: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#why",
+                start: "top bottom",
+                end: "top 30%",
+                scrub: true,
+              },
+            },
+          );
+        }
+
+        const ask = SplitText.create("[data-motion='ask']", {
+          type: "words,chars",
+        });
+
+        gsap
+          .timeline({
+            defaults: { ease: "smoothOut", duration: settle },
+            scrollTrigger: { trigger: "#hire", start: "top 75%" },
+          })
+          .from(ask.chars, {
+            yPercent: 110,
+            opacity: 0,
+            stagger: { amount: STAGGER_CAP_SECONDS },
+          })
+          .from(
+            "[data-motion='pop']",
+            {
+              scale: Number(token("--scale-large")),
+              opacity: 0,
+              duration: fast,
+              ease: "bounce",
+            },
+            `-=${String(stagger * 2)}`,
+          );
+      });
+
+      revert = () => {
+        context.revert();
+      };
+    })();
+
+    return () => {
+      effect.cancelled = true;
+      revert?.();
+    };
+  }, []);
+
+  return null;
+}

@@ -1,0 +1,31 @@
+## The problem
+
+I love building websites. One used to take me weeks. Then I built one with AI and it took less than an hour. It felt like magic.
+
+It kept feeling like magic until I noticed my site looked like everyone else's. The small pill above the headline, the two buttons side by side, the three cards with an icon in a rounded square. I've built that page before, and maybe so have you.
+
+That hour also skipped the hard parts: the keyboard, phones, every weird state of a form. At work I did those by hand on one project, and then again on the next.
+
+## What I built
+
+So I made my own component library. bottega-ui is a React package on npm. Right now it has buttons, fields, checkboxes, radio groups, switches, a select, a list, a stepper and a carousel. You install it, add one stylesheet import, and you get my updates by upgrading the package.
+
+The look is one thick line that carries every sequence, like the steps of a checkout. The idea comes from Bob Noorda's 1964 signs for the Milan Metro, where one coloured band runs through every station.
+
+Motion is built in. If you have reduced motion turned on, state changes just swap instantly.
+
+## The decisions
+
+- I ship it as a package you upgrade. With shadcn/ui you copy the source into your app, which means a design fix never reaches the apps already using it. I wanted one release to reach all of mine.
+- I didn't write the keyboard and screen-reader behaviour from scratch. Most components sit on Base UI for that. Apps never import Base UI directly, so I can swap it out later without breaking anyone.
+- Your app needs Tailwind CSS v4. All my apps already use it, and it means you can tweak a component with the classes you already write.
+- Imports only go one way: tokens, then behaviour, then the styled components. If something reaches backwards, the build fails.
+- Every component keeps a record of which WCAG criteria its tests check. The test says what it covers, and if the record and the tests don't match, the run fails.
+
+## What broke
+
+- My first accessibility records claimed too much. The carousel's record listed a AAA criterion because of how the scanner tags its rules. Seven keyboard tests said they checked focus order when all they did was Tab past a disabled control. I cut every record back to what its test really checks.
+- I don't have a test for a visible focus ring yet, so no component claims that one.
+- The stepper, carousel and list are built without Base UI, since it has no stepper or carousel. I still need to run those through a real screen reader.
+- I moved the docs site to its own repo and left its lint rules in this one. They kept checking a folder that wasn't there anymore. Meanwhile the site had copied one rule by hand, and the copy drifted. Now the rules are their own package and both repos install it.
+- Ejecting a single component into your app is only half done. The package has the entry points an ejected component needs, but the registry that makes it one command isn't published yet.

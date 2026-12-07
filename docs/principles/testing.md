@@ -33,12 +33,12 @@ Only rules that need a reviewer's judgment are written here.
 
 ## Fakes are only for what we do not own
 
-**We want**: a fake only for an outside service: Claude, Redis, S3.
+**We want**: a fake only for an outside service: Claude, S3.
 **We don't want**: a fake of our own code.
 **Checked by**: the review agent.
 
 ## Tests go where the rules are
 
 **We want**: tests for server rules, for pure logic in slices, and for our own tooling (lint rules, scripts).
-**We don't want**: tests for tRPC procedures that only pass through, or a coverage percentage as a goal.
+**We don't want**: tests for route handlers that only pass through, or a coverage percentage as a goal.
 **Checked by**: the review agent.

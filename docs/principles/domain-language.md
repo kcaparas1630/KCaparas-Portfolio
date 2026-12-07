@@ -1,5 +1,5 @@
 ---
-description: How things are named. Read before naming a type, function, file, table, column, screen label or tRPC procedure.
+description: How things are named. Read before naming a type, function, file, table, column, screen label or route.
 applies-to: everything
 ---
 

@@ -15,15 +15,43 @@ The kind of post: postmortem, teardown, patch notes or field notes.
 _Avoid_: Post kind
 
 **Project**:
-One thing Kent built or works on, with a project status, tags and optional repository and demo links. Its body is MDX kept in object storage.
+One thing Kent built or works on, with a project status and optional repository and demo links. Its fields are written in code and its write-up is an MDX file in the repository.
 _Avoid_: Work item, portfolio item
 
+**Card line**:
+One sentence on the home page that says what a project is and what Kent did on it. Kent writes it.
+_Avoid_: Summary, blurb, tagline
+
+**Project type**:
+What a project is, in two or three words, shown above its name on the home page: component library, docs site, rendering engine, 3D map.
+_Avoid_: Project kind, project category
+
+**Project role**:
+What Kent did on a project, as a few short bullet points under its card line on the home page. Kent writes them.
+_Avoid_: Responsibilities, contributions
+
+**Featured project**:
+A project shown on the home page, at its featured position: bottega-ui first, then bottega-ui-site, Diplex and FireflyBC.
+_Avoid_: Highlighted project, pinned project
+
+**Project facts**:
+Two facts Kent keeps on a featured project: when it was last updated and its latest release. Kent updates them by hand.
+_Avoid_: Repo stats
+
+**Résumé**:
+Kent's résumé as published: a PDF and one image per page, rendered by Diplex from the source document. Only the current one is served.
+_Avoid_: CV
+
+**Workbook**:
+The home page, laid out as a notebook of pages: who, work, why, AI and the back cover.
+_Avoid_: Landing page, hero page
+
 **Project status**:
-Where a project stands: live, broken, work in progress, archived or day job.
+Where a project stands: live, broken, work in progress or archived.
 _Avoid_: Project state
 
 **Content**:
-Posts and projects together, as stored: one row per slug and category (blog or project), pointing at its MDX body.
+Posts and projects together. Posts are stored one row per slug, pointing at an MDX body in object storage; projects live in the repository.
 _Avoid_: Document
 
 **Slug**:

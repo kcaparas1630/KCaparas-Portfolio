@@ -1,7 +1,7 @@
 import styles from "./footer.module.css";
+import { EMAIL, EMAIL_HREF } from "@/shared/lib/contact";
 
-const EMAIL = "kentcaparas12@gmail.com";
-const GITHUB = "https://github.com/kent-caparas";
+const GITHUB = "https://github.com/kcaparas1630";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -10,7 +10,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <span className={styles.links}>
-          <a className={styles.link} href={`mailto:${EMAIL}`}>
+          <a className={styles.link} href={EMAIL_HREF}>
             {EMAIL}
           </a>
           <a

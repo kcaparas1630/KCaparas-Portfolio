@@ -9,7 +9,7 @@ Only rules that need a reviewer's judgment are written here. Feature-Sliced Desi
 
 ## The client decides nothing the server owns
 
-**We want**: slices that fetch through tRPC, show what came back and send what the visitor did.
+**We want**: slices that show what the server returned and send what the visitor did.
 **We don't want**: a validation, rate-limit or visibility decision made again in the browser. The client shows what the server decided.
 **Checked by**: the review agent.
 

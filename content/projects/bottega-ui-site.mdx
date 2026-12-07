@@ -1,0 +1,26 @@
+## The problem
+
+If you're picking a component library, you want to see every component working before you install it. I wanted the same thing for myself: one page per component where I can look at every state and decide if it's good enough to release.
+
+## What I built
+
+A Next.js site with a page for each component, and every state on it is running live. The home page opens on a checkout built with bottega-ui. There's a switch that flips the same checkout to a default kit, so you can compare the two yourself.
+
+There's also a token editor. You change the colour, type, corners and motion, watch every component restyle, then copy the CSS.
+
+Every docs page has a plain-text copy, and the site has an llms.txt, so your coding agent can read the docs too.
+
+## The decisions
+
+- The site installs bottega-ui from npm and never touches its source. That way it only uses what a stranger can install.
+- It has its own repo, with the same rules as the package: lint rules, import boundaries and a browser test that runs an accessibility scan on every page.
+- Each component page says what's tested automatically, what was checked by hand, what was checked with a screen reader and what isn't tested yet.
+- The home page starts on the designed checkout, rendered on the server. The default one loads later, when the browser is idle or you go for the switch.
+- Scroll animation uses GSAP. It only loads when the first animation runs, never with reduced motion on, and it stays out of the package.
+
+## What broke
+
+- My first home page said accessibility was "proven". Automated scans only cover part of WCAG, so that was too much. Now it says "tested", and a browser test fails if any page uses the word "proven".
+- The first home page was also too long. It had a whole section explaining the problem, with three more example forms, when the switch at the top already made the point. I cut the section, and now a test fails if the page gets taller than a set height.
+- My file of copy rules broke its own rules. Its first heading was an "X, not Y" contrast, which is the first thing the file bans.
+- The stepper, carousel and list haven't had a screen-reader pass yet. Their pages say so.

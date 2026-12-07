@@ -6,17 +6,8 @@
   text-decoration: none;
 }
 
-.meta {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--color-ink-faint);
-}
-
 .titleLine {
+  margin-top: 6px;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -30,7 +21,7 @@
   font-weight: 650;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  transition: color var(--dur-fast) var(--ease-out);
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .arrow {
@@ -39,8 +30,8 @@
   opacity: 0;
   translate: -8px 0;
   transition:
-    opacity var(--dur-fast) var(--ease-out),
-    translate var(--dur-mid) var(--ease-out);
+    opacity var(--duration-fast) var(--ease-out),
+    translate var(--duration-slow) var(--ease-out);
 }
 
 .excerpt {

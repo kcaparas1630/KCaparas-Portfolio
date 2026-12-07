@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ThemeToggle } from "@/features/theme-toggle";
 import styles from "./header.module.css";
 
 interface NavLink {
@@ -42,7 +41,6 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <ThemeToggle />
       </div>
     </header>
   );

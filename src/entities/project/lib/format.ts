@@ -5,7 +5,6 @@ const STATUS_LABELS: Record<ProjectStatus, string> = {
   broken: "broken",
   wip: "wip",
   archived: "archived",
-  job: "day job",
 };
 
 export function statusLabel(status: ProjectStatus): string {
@@ -19,6 +18,3 @@ export function projectTransitionName(project: Pick<Project, "id">): string {
 export function projectHref(project: Pick<Project, "id">): string {
   return `/projects/${project.id}`;
 }
-
-export const isJob = (project: Project): boolean =>
-  project.data.status === "job";

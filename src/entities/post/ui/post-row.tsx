@@ -1,27 +1,15 @@
-import {
-  formatStamp,
-  formatTag,
-  postHref,
-  postTransitionName,
-} from "../lib/format";
+import Link from "next/link";
+import { postHref, postTransitionName } from "../lib/format";
 import type { Post } from "../model/schema";
+import { PostMeta } from "./post-meta";
 import styles from "./post-row.module.css";
 
-interface Properties {
-  post: Post;
-  compact?: boolean;
-}
-
-export function PostRow({ post, compact = false }: Properties) {
-  const { title, date, tag, readingTime, excerpt } = post.data;
+export function PostRow({ post }: { post: Post }) {
+  const { title, excerpt } = post.data;
 
   return (
-    <a href={postHref(post)} className={styles.row} data-reveal>
-      <div className={styles.meta}>
-        <time dateTime={date.toISOString()}>{formatStamp(date)}</time>
-        <span>{formatTag(tag)}</span>
-        {readingTime && <span>{readingTime} min</span>}
-      </div>
+    <Link href={postHref(post)} className={styles.row} data-reveal>
+      <PostMeta post={post} />
       <div className={styles.titleLine}>
         <h3
           className={styles.title}
@@ -33,7 +21,7 @@ export function PostRow({ post, compact = false }: Properties) {
           →
         </span>
       </div>
-      {!compact && <p className={styles.excerpt}>{excerpt}</p>}
-    </a>
+      <p className={styles.excerpt}>{excerpt}</p>
+    </Link>
   );
 }

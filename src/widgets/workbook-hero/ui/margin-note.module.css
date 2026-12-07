@@ -1,0 +1,64 @@
+.note {
+  position: absolute;
+  z-index: 2;
+  color: var(--color-signal-red);
+  font-family: var(--font-hand);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.arrow {
+  position: absolute;
+  overflow: visible;
+}
+
+.arrow path {
+  fill: none;
+  stroke: var(--color-signal-red);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .onLoad {
+    animation: write var(--duration-very-slow) linear both;
+  }
+
+  .arrow path {
+    stroke-dasharray: 1;
+    animation: draw var(--duration-fast) var(--ease-smooth-out) 1950ms both;
+  }
+
+  .arrow path + path {
+    animation-delay: 2150ms;
+  }
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .note,
+  .arrow {
+    display: none;
+  }
+}

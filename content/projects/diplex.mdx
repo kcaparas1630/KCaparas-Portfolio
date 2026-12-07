@@ -1,0 +1,26 @@
+## The problem
+
+Showing a Word file or a PDF inside a web app is more work than it should be. To turn Word into PDF you need LibreOffice, the right fonts, and somewhere safe to open files from strangers. I kept rewriting that same code on every project.
+
+## What I built
+
+Diplex is an open-source engine that runs as one Docker image. You send it a DOCX or PDF over HTTP, and it sends back an image of every page, plus the page sizes. If it's a DOCX, it converts it to PDF first and gives you that PDF too. It doesn't store anything. Your app keeps the results.
+
+I use it for the résumé on this site. I run one command with the Word file, and the page images and the PDF end up in storage.
+
+I built it with AI coding agents. Every decision was written down as a record first, and the agents wrote the code from those records.
+
+## The decisions
+
+- I cut the scope after testing. My first design promised page images, a description of what's in the document, and export back to Word. Then I ran 214 real documents through a proof of concept. Rendering worked on every single one. Heading detection only worked on 45% of the Word files, and PDF to Word dropped and clipped words. So Diplex only renders.
+- I cut the SDK too. The plan had a TypeScript SDK, a storage package and a hosted service, and about 27 of my 75 open issues were storage work. Now it's one HTTP endpoint you can call from any language.
+- LibreOffice stays running in a pool. Starting a fresh one for every file is the safest way, but it costs about 5.5 seconds per document when a normal conversion takes 0.15. So each instance gets replaced after 50 conversions or any failure, and there's a setting if you want a fresh one every time.
+- The container can't reach the internet. A Word file can link to images outside, and I don't want LibreOffice fetching them. CI checks this on every pull request. The engine also refuses Word files with macros and guards against zip bombs.
+- I don't promise the pages match Word exactly. The image ships free fonts with the same widths as Calibri, Cambria, Arial and Times New Roman, so line breaks hold for the common cases.
+
+## What broke
+
+- When a conversion timed out, LibreOffice stayed alive in the background and kept holding its port. Now the engine kills that instance and everything it started.
+- The health check could go quiet when the engine was busy. It was waiting in the same line as the conversions, so a busy engine could look dead. Now it answers on its own.
+- CI failed five times in a row with "Address already in use". The tests were picking ports from a range that Linux also hands out to outgoing connections.
+- I haven't compared Diplex's pages against Word's yet. Until I measure it, I can't tell you how close they are.

@@ -1,39 +1,33 @@
-import { PostRow } from "@/entities/post";
-import { ProjectRow } from "@/entities/project";
-import { getRecentPosts } from "@/server/content/posts";
-import { getRecentProjects } from "@/server/content/projects";
-import { Hero } from "@/widgets/hero";
+import { featuredProjects } from "@/entities/project";
+import { getProjects } from "@/server/content/projects";
+import { getCurrentResume } from "@/server/resume";
+import { Workbook } from "@/shared/ui";
+import { BackCover } from "@/widgets/back-cover";
+import { ProjectTimeline } from "@/widgets/project-timeline";
+import { RestyleTeaser } from "@/widgets/restyle-teaser";
+import { WorkbookHero } from "@/widgets/workbook-hero";
+import { Why } from "@/widgets/why";
+import { WorkbookMotion } from "./workbook-motion";
 
 export async function HomeView() {
-  const [projects, posts] = await Promise.all([
-    getRecentProjects(3),
-    getRecentPosts(3),
+  const [projects, resume] = await Promise.all([
+    getProjects(),
+    getCurrentResume(),
   ]);
 
   return (
-    <>
-      <Hero
-        looseWords={[
-          ...projects.map(({ id, data }) => ({
-            id,
-            word: data.name.toLowerCase(),
-          })),
-          ...posts.map(({ id, data }) => ({
-            id,
-            word: data.title.toLowerCase(),
-          })),
-        ]}
-      />
-      <section aria-label="Work">
-        {projects.map((project) => (
-          <ProjectRow key={project.id} project={project} />
-        ))}
-      </section>
-      <section aria-label="Writing">
-        {posts.map((post) => (
-          <PostRow key={post.id} post={post} />
-        ))}
-      </section>
-    </>
+    <main>
+      <Workbook>
+        <WorkbookMotion />
+        <WorkbookHero />
+        <ProjectTimeline
+          projects={featuredProjects(projects)}
+          hasResume={resume !== undefined}
+        />
+        <Why />
+        <RestyleTeaser />
+        <BackCover />
+      </Workbook>
+    </main>
   );
 }

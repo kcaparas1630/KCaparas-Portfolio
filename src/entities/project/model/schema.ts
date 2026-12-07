@@ -5,7 +5,6 @@ export const ProjectStatusSchema = z.enum([
   "broken",
   "wip",
   "archived",
-  "job",
 ]);
 export type ProjectStatus = z.infer<typeof ProjectStatusSchema>;
 
@@ -13,7 +12,12 @@ export const ProjectFrontmatterSchema = z.object({
   name: z.string(),
   status: ProjectStatusSchema,
   description: z.string(),
-  tags: z.array(z.string()),
+  projectType: z.string().optional(),
+  cardLine: z.string().optional(),
+  featured: z.number().int().positive().optional(),
+  role: z.array(z.string()).optional(),
+  lastUpdated: z.coerce.date().optional(),
+  latestRelease: z.string().optional(),
   repo: z.url().optional(),
   demo: z.url().optional(),
   date: z.coerce.date().optional(),
@@ -25,5 +29,4 @@ export type ProjectFrontmatter = z.output<typeof ProjectFrontmatterSchema>;
 export interface Project {
   id: string;
   data: ProjectFrontmatter;
-  s3Key: string;
 }

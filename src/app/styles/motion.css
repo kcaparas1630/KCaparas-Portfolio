@@ -31,17 +31,6 @@
   }
 }
 
-/* the theme toggle drives its own circular reveal */
-:root.theme-switching * {
-  view-transition-name: none !important;
-}
-
-:root.theme-switching::view-transition-old(root),
-:root.theme-switching::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     [data-reveal] {

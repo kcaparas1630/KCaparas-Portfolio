@@ -8,21 +8,13 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import type { PostTag } from "@/entities/post/model/schema";
-import type { ProjectStatus } from "@/entities/project/model/schema";
 
-export const contentCategory = pgEnum("content_category", ["blog", "project"]);
+export const contentCategory = pgEnum("content_category", ["blog"]);
 export const contentStatus = pgEnum("content_status", ["draft", "published"]);
 
 export interface BlogMeta {
   tag: PostTag;
   readingTime?: number;
-}
-
-export interface ProjectMeta {
-  status: ProjectStatus;
-  tags: string[];
-  repo?: string;
-  demo?: string;
 }
 
 export const content = pgTable(
@@ -36,7 +28,7 @@ export const content = pgTable(
     status: contentStatus("status").notNull().default("draft"),
     publishedAt: timestamp("published_at", { withTimezone: true }),
     s3Key: text("s3_key").notNull(),
-    meta: jsonb("meta").$type<BlogMeta | ProjectMeta>().notNull(),
+    meta: jsonb("meta").$type<BlogMeta>().notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

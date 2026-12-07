@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SITE_URL } from "@/server/environment";
 import { pageMetadata } from "@/shared/lib/page-metadata";
-import { Footer } from "@/widgets/footer";
-import { Header } from "@/widgets/header";
-import { TrpcProvider } from "./providers/trpc-provider";
-import "./styles/fonts.css";
+import "@fontsource/barlow/400.css";
+import "@fontsource/barlow/600.css";
+import "@fontsource/barlow-condensed/800.css";
+import "@fontsource/barlow-condensed/900.css";
+import "@fontsource/martian-mono/400.css";
+import "@fontsource/caveat/700.css";
 import "./styles/global.css";
 import "./styles/motion.css";
 
@@ -15,12 +17,9 @@ export const metadata: Metadata = {
   alternates: undefined,
 };
 
-const THEME_SCRIPT = `(() => {
+const MARK_SCRIPT_RUNNING = `(() => {
   const root = document.documentElement;
   root.classList.remove('no-js');
-  try {
-    if (localStorage.getItem('theme') === 'dusk') root.setAttribute('data-theme', 'dusk');
-  } catch (_) {}
 })();`;
 
 const SPECULATION_RULES = JSON.stringify({
@@ -38,33 +37,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="no-js" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: MARK_SCRIPT_RUNNING }} />
         <script
           type="speculationrules"
           dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }}
         />
-        <link
-          rel="preload"
-          href="/fonts/basteleur/Basteleur-Bold.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/karrik/Karrik-Regular.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
       </head>
-      <body>
-        <TrpcProvider>
-          <Header />
-          <main className="wrap">{children}</main>
-          <Footer />
-        </TrpcProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

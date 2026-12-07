@@ -1,6 +1,7 @@
 import "server-only";
 import {
   GetObjectCommand,
+  NoSuchKey,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
@@ -40,4 +41,24 @@ export async function getObjectText(key: string): Promise<string> {
   if (!object.Body) throw new Error(`S3 object has no body: ${key}`);
 
   return object.Body.transformToString("utf-8");
+}
+
+export async function findObjectText(key: string): Promise<string | undefined> {
+  try {
+    return await getObjectText(key);
+  } catch (error) {
+    if (error instanceof NoSuchKey) return undefined;
+    throw error;
+  }
+}
+
+export async function getObjectBytes(
+  key: string,
+): Promise<Uint8Array<ArrayBuffer>> {
+  const object = await s3.send(
+    new GetObjectCommand({ Bucket: environment.AWS_S3_BUCKET, Key: key }),
+  );
+  if (!object.Body) throw new Error(`S3 object has no body: ${key}`);
+
+  return new Uint8Array(await object.Body.transformToByteArray());
 }

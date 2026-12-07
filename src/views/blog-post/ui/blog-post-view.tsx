@@ -1,9 +1,7 @@
 import type { Post } from "@/entities/post";
 import { renderPost } from "@/server/content/posts";
-import { PostLayout } from "@/widgets/post-layout";
+import { PostBody } from "@/widgets/post-body";
 
 export async function BlogPostView({ post }: { post: Post }) {
-  const content = await renderPost(post);
-
-  return <PostLayout post={post}>{content}</PostLayout>;
+  return <PostBody post={post}>{await renderPost(post)}</PostBody>;
 }
