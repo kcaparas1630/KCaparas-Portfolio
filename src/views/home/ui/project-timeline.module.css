@@ -1,15 +1,3 @@
-.list {
-  margin-top: 32px;
-  border-top-color: var(--color-sign-ink);
-}
-
-.row {
-  align-items: start;
-  gap: 24px;
-  padding: 28px 4px;
-  border-bottom-color: var(--color-sign-ink);
-}
-
 .timeline {
   --drawn: 1;
   --marker: 56px;
@@ -159,14 +147,6 @@
 
 .build:hover {
   border-bottom-color: var(--color-signal-red);
-}
-
-.value {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 @media (max-width: 700px) {

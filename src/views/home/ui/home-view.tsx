@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { featuredProjects, ProjectList } from "@/entities/project";
+import { featuredProjects } from "@/entities/project";
 import { getProjects } from "@/server/content/projects";
 import { getCurrentResume } from "@/server/resume";
 import { EMAIL_HREF } from "@/shared/lib/contact";
@@ -7,6 +7,7 @@ import { List, ListRow } from "@/shared/ui";
 import { RESUME_HREF, RESUME_PDF_HREF } from "@/shared/lib/resume";
 import styles from "./home.module.css";
 import { MarginArrow, MarginNote } from "./margin-note";
+import { ProjectTimeline } from "./project-timeline";
 import { WorkbookMotion } from "./workbook-motion";
 
 const HEADLINE =
@@ -138,11 +139,7 @@ export async function HomeView() {
           <h2 className={styles.heading} id="work-title">
             The work
           </h2>
-          <ProjectList
-            projects={projects}
-            label="Featured projects, in priority order"
-            detail="full"
-          />
+          <ProjectTimeline projects={projects} />
           {resume && (
             <p className={styles.resume}>
               Résumé, rendered by Diplex · <a href={RESUME_HREF}>View ↗</a> ·{" "}

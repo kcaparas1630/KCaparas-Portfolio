@@ -1,0 +1,45 @@
+.list {
+  margin-top: 32px;
+  border-top-color: var(--color-sign-ink);
+}
+
+.row {
+  align-items: start;
+  gap: 24px;
+  padding: 28px 4px;
+  border-bottom-color: var(--color-sign-ink);
+}
+
+.name {
+  color: var(--color-sign-ink);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 60px);
+  font-weight: 900;
+  line-height: 0.9;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.line {
+  display: block;
+  max-width: 52ch;
+  margin-top: 8px;
+  color: var(--color-sign-ink);
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.name:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-signal-red);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
