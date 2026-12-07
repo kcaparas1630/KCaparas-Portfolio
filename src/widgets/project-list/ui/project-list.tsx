@@ -24,7 +24,10 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                 href={projectHref(project)}
                 style={{ viewTransitionName: projectTransitionName(project) }}
               >
-                {name}
+                <span className={styles.highlight}>{name}</span>
+                <span className={styles.arrow} aria-hidden="true">
+                  →
+                </span>
               </Link>
             }
             detail={
