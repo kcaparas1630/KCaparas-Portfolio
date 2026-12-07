@@ -19,14 +19,3 @@
   flex-wrap: wrap;
   gap: 18px;
 }
-
-.link {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-}
-
-.link:hover {
-  color: var(--color-accent);
-}

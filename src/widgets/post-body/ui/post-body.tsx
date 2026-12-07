@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { PostMeta, postTransitionName, type Post } from "@/entities/post";
+import { TextLink } from "@/shared/ui";
 import styles from "./post-body.module.css";
 
 interface Properties {
@@ -24,7 +24,7 @@ export function PostBody({ post, children }: Properties) {
       <div className={styles.prose}>{children}</div>
 
       <p className={styles.back}>
-        <Link href="/blog">← All writing</Link>
+        <TextLink href="/blog">← All writing</TextLink>
       </p>
     </article>
   );

@@ -1,0 +1,41 @@
+.text {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration-color: currentColor;
+}
+
+.text:hover {
+  text-decoration-color: var(--color-signal-red);
+}
+
+.button {
+  min-height: 0;
+  border: 3px solid var(--color-sign-ink);
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.ink {
+  background: var(--color-sign-ink);
+  color: var(--color-line-yellow);
+}
+
+.ink:hover {
+  background: var(--color-line-yellow);
+  color: var(--color-sign-ink);
+}
+
+.quiet {
+  background: var(--color-panel-white);
+  color: var(--color-sign-ink);
+}
+
+.quiet:hover {
+  background: var(--color-line-yellow);
+}

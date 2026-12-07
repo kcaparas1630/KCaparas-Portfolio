@@ -6,6 +6,7 @@ import { BackCover } from "@/widgets/back-cover";
 import { ProjectTimeline } from "@/widgets/project-timeline";
 import { RestyleTeaser } from "@/widgets/restyle-teaser";
 import { WorkbookHero } from "@/widgets/workbook-hero";
+import { WorkbookNav } from "@/widgets/workbook-nav";
 import { Why } from "@/widgets/why";
 import { WorkbookMotion } from "./workbook-motion";
 
@@ -19,6 +20,7 @@ export async function HomeView() {
     <main>
       <Workbook>
         <WorkbookMotion />
+        <WorkbookNav />
         <WorkbookHero />
         <ProjectTimeline
           projects={featuredProjects(projects)}

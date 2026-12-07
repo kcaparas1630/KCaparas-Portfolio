@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { EMAIL_HREF } from "@/shared/lib/contact";
+import { ButtonLink } from "@/shared/ui";
 import styles from "./email-kent-button.module.css";
 
 export function EmailKentButton({
@@ -10,8 +11,8 @@ export function EmailKentButton({
   "data-motion"?: string;
 }) {
   return (
-    <a className={styles.button} href={EMAIL_HREF} {...rest}>
+    <ButtonLink className={styles.button} href={EMAIL_HREF} {...rest}>
       {children}
-    </a>
+    </ButtonLink>
   );
 }

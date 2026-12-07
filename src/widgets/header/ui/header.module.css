@@ -31,7 +31,10 @@
 }
 
 .link {
+  min-height: 0;
   padding: 8px 12px;
+  border-radius: 0;
+  background: transparent;
   border: 2px solid var(--color-ink);
   color: var(--color-ink);
   font-family: var(--font-mono);

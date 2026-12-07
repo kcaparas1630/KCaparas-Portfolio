@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Button } from "@/shared/ui";
 import styles from "./header.module.css";
 
 interface NavLink {
@@ -31,14 +32,14 @@ export function Header() {
         </Link>
         <nav className={styles.nav} aria-label="Main">
           {LINKS.map((link) => (
-            <a
+            <Button
               key={link.href}
               className={styles.link}
-              href={link.href}
+              render={<Link href={link.href} />}
               aria-current={isCurrent(link.href) ? "page" : undefined}
             >
               {link.label}
-            </a>
+            </Button>
           ))}
         </nav>
       </div>
