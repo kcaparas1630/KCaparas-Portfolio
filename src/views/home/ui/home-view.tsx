@@ -163,9 +163,9 @@ export async function HomeView() {
               </h3>
               <p data-motion="body">
                 I&apos;ve been in awe of good-looking, fast websites since high
-                school, so I went after building them. AI made it feel like
-                magic, but the sites it made all looked the same. So I made a
-                design system that&apos;s designed, not defaulted:{" "}
+                school, so I learned to build them. AI made building them feel
+                like magic, but the sites it made all looked the same. So I made
+                my own design system:{" "}
                 <Link href="/projects/bottega-ui">bottega-ui</Link>.
               </p>
             </div>
@@ -175,12 +175,12 @@ export async function HomeView() {
                 Handing manual work to AI
               </h3>
               <p data-motion="body">
-                Too many ideas, only one body. AI is great at taking simple
-                manual work off my hands, so I can focus somewhere else. At
-                Trelent, I helped embed AI in a family law app that turns
-                financial statements into court-ready forms. Now I&apos;m
-                automating our household bookkeeping and pantry inventory, so I
-                don&apos;t have to think about them.
+                Too many ideas, only one body. AI takes manual work off my hands
+                so I can focus somewhere else. At Trelent, I built the step
+                where lawyers check every value the AI pulled from a
+                client&apos;s financial statements before it goes on a court
+                form. Now I&apos;m automating our household bookkeeping and
+                pantry inventory.
               </p>
             </div>
           </div>
