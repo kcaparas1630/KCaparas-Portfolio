@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
       role: [
         "Built it so any app can show a Word or PDF file as page images with one HTTP call.",
         "Used it to render the résumé on this site, so a new upload is ready without manual steps.",
-        "Made it safe for files from strangers: no network access, and a stuck conversion is killed and replaced.",
+        "Locked it off from the internet, so a document can't secretly load anything from outside.",
       ],
       featured: 3,
       lastUpdated: new Date("2026-11-12"),
