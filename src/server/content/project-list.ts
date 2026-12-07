@@ -3,6 +3,26 @@ import type { Project } from "@/entities/project/model/schema";
 
 export const PROJECTS: Project[] = [
   {
+    id: "trelent",
+    data: {
+      name: "Trelent",
+      status: "archived",
+      description:
+        "A family law app that turns a client's financial documents into court-ready forms.",
+      projectType: "client work",
+      cardLine:
+        "A family law app that turns a client's financial documents into court-ready forms.",
+      role: [
+        "Built the court forms from the form package's React components.",
+        "Built the step where lawyers check every value the AI pulled out.",
+        "Built the client portal: upload by secure link, no account needed.",
+      ],
+      featured: 1,
+      lastUpdated: new Date("2026-10-26"),
+      draft: false,
+    },
+  },
+  {
     id: "bottega-ui",
     data: {
       name: "bottega-ui",
@@ -17,7 +37,7 @@ export const PROJECTS: Project[] = [
         "Designed and built accessible primitive components.",
         "Tested each in a real browser and logged which WCAG rules it covers.",
       ],
-      featured: 1,
+      featured: 2,
       lastUpdated: new Date("2026-12-06"),
       repo: "https://github.com/kcaparas1630/bottega-ui",
       draft: false,
@@ -38,7 +58,7 @@ export const PROJECTS: Project[] = [
         "Gave every component a page showing each state and what's tested.",
         "Added a token editor: restyle every component, then copy the CSS.",
       ],
-      featured: 2,
+      featured: 3,
       lastUpdated: new Date("2026-12-05"),
       repo: "https://github.com/kcaparas1630/bottega-ui-site",
       draft: false,
@@ -59,7 +79,7 @@ export const PROJECTS: Project[] = [
         "It renders my résumé here: one command turns a Word file into pages.",
         "Cut it off from the internet, so a file can't pull anything in.",
       ],
-      featured: 3,
+      featured: 4,
       lastUpdated: new Date("2026-11-12"),
       repo: "https://github.com/kcaparas1630/Diplex",
       draft: false,
@@ -80,7 +100,6 @@ export const PROJECTS: Project[] = [
         "Live fires from the BC Wildfire Service, with burned areas drawn in.",
         "Search a town and the drone flies itself there, over the mountains.",
       ],
-      featured: 4,
       lastUpdated: new Date("2026-11-12"),
       repo: "https://github.com/kcaparas1630/FireflyBC",
       draft: false,

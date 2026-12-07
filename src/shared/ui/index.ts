@@ -1,4 +1,5 @@
-export { List, ListRow } from "./list";
+export { Button, List, ListRow } from "./bottega";
+export { ButtonLink, TextLink } from "./links";
 export { PageIntro } from "./page-intro";
 export { Heading, Kicker } from "./type";
 export { Workbook, WorkbookPage } from "./workbook";

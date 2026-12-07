@@ -31,7 +31,7 @@ What Kent did on a project, as a few short bullet points under its card line on 
 _Avoid_: Responsibilities, contributions
 
 **Featured project**:
-A project shown on the home page, at its featured position: bottega-ui first, then bottega-ui-site, Diplex and FireflyBC.
+A project shown on the home page, at its featured position: Trelent first, then bottega-ui, bottega-ui-site and Diplex.
 _Avoid_: Highlighted project, pinned project
 
 **Project facts**:

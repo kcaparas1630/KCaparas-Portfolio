@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Kicker, WorkbookPage } from "@/shared/ui";
+import { Kicker, TextLink, WorkbookPage } from "@/shared/ui";
 import styles from "./why.module.css";
 
 export function Why() {
@@ -23,7 +22,11 @@ export function Why() {
             I&apos;ve been in awe of good-looking, fast websites since high
             school, so I learned to build them. AI made building them feel like
             magic, but the sites it made all looked the same. So I made my own
-            design system: <Link href="/projects/bottega-ui">bottega-ui</Link>.
+            design system:{" "}
+            <TextLink className={styles.link} href="/projects/bottega-ui">
+              bottega-ui
+            </TextLink>
+            .
           </p>
         </div>
         <div className={styles.row}>

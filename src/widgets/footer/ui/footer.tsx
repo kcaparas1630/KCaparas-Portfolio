@@ -1,5 +1,6 @@
-import styles from "./footer.module.css";
 import { EMAIL, EMAIL_HREF } from "@/shared/lib/contact";
+import { TextLink } from "@/shared/ui";
+import styles from "./footer.module.css";
 
 const GITHUB = "https://github.com/kcaparas1630";
 
@@ -10,20 +11,13 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <span className={styles.links}>
-          <a className={styles.link} href={EMAIL_HREF}>
-            {EMAIL}
-          </a>
-          <a
-            className={styles.link}
-            href={GITHUB}
-            rel="me noopener"
-            target="_blank"
-          >
+          <TextLink href={EMAIL_HREF}>{EMAIL}</TextLink>
+          <TextLink href={GITHUB} external>
             github
-          </a>
-          <a className={styles.link} href="/rss.xml">
+          </TextLink>
+          <TextLink href="/rss.xml" native>
             rss
-          </a>
+          </TextLink>
         </span>
         <span>© {year} kent caparas</span>
       </div>

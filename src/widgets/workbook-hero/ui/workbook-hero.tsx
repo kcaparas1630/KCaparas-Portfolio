@@ -1,5 +1,5 @@
 import { EmailKentButton } from "@/features/contact-kent";
-import { Kicker, List, ListRow, WorkbookPage } from "@/shared/ui";
+import { ButtonLink, Kicker, List, ListRow, WorkbookPage } from "@/shared/ui";
 import { MarginArrow, MarginNote } from "./margin-note";
 import { SplitName } from "./split-name";
 import styles from "./workbook-hero.module.css";
@@ -34,9 +34,9 @@ export function WorkbookHero() {
             <EmailKentButton>
               If you&apos;re hiring, let&apos;s talk →
             </EmailKentButton>
-            <a className={styles.ghost} href="#ai">
+            <ButtonLink className={styles.ghost} href="#ai" quiet>
               Re-ink this page with AI
-            </a>
+            </ButtonLink>
           </div>
           <MarginNote className={styles.noteName} tilt={-4} writeAfter={1150}>
             150 / 900 / caps

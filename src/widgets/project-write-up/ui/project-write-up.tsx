@@ -1,10 +1,10 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   projectTransitionName,
   statusLabel,
   type Project,
 } from "@/entities/project";
+import { TextLink } from "@/shared/ui";
 import styles from "./project-write-up.module.css";
 
 interface Properties {
@@ -36,14 +36,14 @@ export function ProjectWriteUp({ project, children }: Properties) {
         <p className={styles.desc}>{description}</p>
         <div className={styles.links}>
           {demo && (
-            <a href={demo} rel="noopener" target="_blank">
+            <TextLink href={demo} external>
               visit →
-            </a>
+            </TextLink>
           )}
           {repo && (
-            <a href={repo} rel="noopener" target="_blank">
+            <TextLink href={repo} external>
               source →
-            </a>
+            </TextLink>
           )}
         </div>
       </div>
@@ -51,7 +51,7 @@ export function ProjectWriteUp({ project, children }: Properties) {
       <div className={styles.prose}>{children}</div>
 
       <p className={styles.back}>
-        <Link href="/projects">← All work</Link>
+        <TextLink href="/projects">← All work</TextLink>
       </p>
     </article>
   );

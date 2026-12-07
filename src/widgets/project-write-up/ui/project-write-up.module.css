@@ -54,15 +54,6 @@
   font-family: var(--font-mono);
   font-size: 11px;
 }
-.links a {
-  color: var(--color-accent);
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-line);
-}
-.links a:hover {
-  border-bottom-color: var(--color-accent);
-}
-
 .prose {
   max-width: 68ch;
   font-family: var(--font-sans);
@@ -78,12 +69,17 @@
   margin-top: 0;
 }
 .prose p,
-.prose ul {
+.prose ul,
+.prose ol {
   margin: 0 0 20px;
 }
-.prose ul {
+.prose ul,
+.prose ol {
   padding-left: 1.2em;
   list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
 }
 .prose li::marker {
   color: var(--color-accent);
@@ -106,13 +102,4 @@
   margin-top: 56px;
   font-family: var(--font-mono);
   font-size: 11px;
-}
-.back a {
-  color: var(--color-ink-dim);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-.back a:hover {
-  color: var(--color-accent);
-  border-bottom-color: var(--color-accent);
 }

@@ -1,0 +1,25 @@
+## The problem
+
+At Trelent I worked on a family law app that turns a client's financial statements into court-ready forms.
+
+Each side in a family law case has to disclose their finances to the court. So there are a lot of pay stubs, tax documents and statements, and every number has to end up in the right field on the form.
+
+## What I built
+
+I worked on it for most of my ten months there, with a small team. I built three things:
+
+1. The court forms. I built how each form looks from the primitive React components in the form package, then connected it to the host app.
+2. The disclosure step. It's a step-through review, so the lawyer goes through the values the AI pulled out one at a time and checks each one against the source document.
+3. The client portal, where the client uploads their documents.
+
+## The decisions
+
+One of the decisions I made with the engineering manager was about how the app's data gets into the form. We wrote down exactly what data the form needs, and added one step that matches the app's data to it. So every value ends up in the right field.
+
+## What broke
+
+What broke was the connection between the app and the forms. The data comes from different places in the app, and it has to reach the right fields on the form. The decision above came out of this.
+
+The first pay stub review was also confusing, mostly the labels on the extracted fields, so I kept working on that flow.
+
+This one is client work, so the code and the product belong to Trelent. No repo or screenshots for this one.

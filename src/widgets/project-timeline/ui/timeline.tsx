@@ -5,7 +5,7 @@ import {
   projectTransitionName,
   type Project,
 } from "@/entities/project";
-import { List, ListRow } from "@/shared/ui";
+import { List, ListRow, TextLink } from "@/shared/ui";
 import styles from "./timeline.module.css";
 
 export function Timeline({ projects }: { projects: Project[] }) {
@@ -70,9 +70,9 @@ export function Timeline({ projects }: { projects: Project[] }) {
                     latestRelease={latestRelease}
                   />
                 )}
-                <Link className={styles.build} href={projectHref(project)}>
+                <TextLink className={styles.build} href={projectHref(project)}>
                   See the build<span className="sr-only"> of {name}</span> →
-                </Link>
+                </TextLink>
               </>
             }
           />
