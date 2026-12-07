@@ -79,7 +79,7 @@ export const PROJECTS: Project[] = [
       role: [
         "Built a 3D drone in Three.js that you fly over an interactive Mapbox map.",
         "Pulled live fire data from the BC Wildfire Service.",
-        "Drew each fire's perimeter so you can see how far it has spread.",
+        "Designed the map tools: search for a place and the drone flies there on its own, clearing the mountains.",
       ],
       featured: 4,
       lastUpdated: new Date("2026-11-12"),
