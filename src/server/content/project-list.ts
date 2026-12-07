@@ -8,7 +8,7 @@ export const PROJECTS: Project[] = [
       name: "bottega-ui",
       status: "wip",
       description:
-        "My React component library, with its own look, motion and accessibility tests.",
+        "A React component library I designed and published to npm, so my apps stop looking like a default kit.",
       projectType: "component library",
       cardLine:
         "A React component library I designed and published to npm, so my apps stop looking like a default kit.",
@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
       name: "bottega-ui-site",
       status: "wip",
       description:
-        "The docs and catalogue site for bottega-ui, built with its own components.",
+        "Docs for bottega-ui, with every component running live on the page.",
       projectType: "docs site",
       cardLine:
         "Docs for bottega-ui, with every component running live on the page.",
@@ -52,7 +52,7 @@ export const PROJECTS: Project[] = [
       name: "Diplex",
       status: "wip",
       description:
-        "An open-source engine that turns a DOCX or PDF into page images. It renders my résumé.",
+        "Send it a Word or PDF file and get back an image of every page.",
       projectType: "rendering engine",
       cardLine:
         "Send it a Word or PDF file and get back an image of every page.",
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
       name: "FireflyBC",
       status: "wip",
       description:
-        "A 3D drone you fly over an interactive map of BC to see how far each wildfire has spread.",
+        "Fly a drone over BC's wildfires and see how far each one has spread.",
       projectType: "3D map",
       cardLine:
         "Fly a drone over BC's wildfires and see how far each one has spread.",

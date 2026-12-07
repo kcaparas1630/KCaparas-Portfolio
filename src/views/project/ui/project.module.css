@@ -40,9 +40,11 @@
 }
 
 .desc {
-  margin-top: 12px;
+  max-width: 40ch;
+  margin-top: 16px;
   color: var(--color-ink-dim);
-  font-size: 16px;
+  font-size: 22px;
+  line-height: 1.4;
 }
 
 .tags {
@@ -72,10 +74,18 @@
 }
 
 .prose {
+  max-width: 68ch;
   font-family: var(--font-sans);
   font-size: 19px;
   line-height: 1.7;
   color: var(--color-ink);
+}
+.prose h2 {
+  margin: 56px 0 16px;
+  font-size: clamp(32px, 4vw, 44px);
+}
+.prose h2:first-child {
+  margin-top: 0;
 }
 .prose p,
 .prose ul {
@@ -89,7 +99,7 @@
   color: var(--color-accent);
 }
 .prose li + li {
-  margin-top: 8px;
+  margin-top: 14px;
 }
 .prose a {
   color: var(--color-accent);

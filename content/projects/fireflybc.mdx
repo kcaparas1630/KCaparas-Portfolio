@@ -1,1 +1,27 @@
-Kent's write-up goes here.
+## The problem
+
+I wanted to see BC's wildfires the way you'd see them from the air. Where each one is, how big it is, and what the land around it looks like.
+
+## What I built
+
+A browser app where you fly a 3D drone over a map of British Columbia. The fires are live from the BC Wildfire Service. Each one is drawn as a scorched area the size of the real fire, with a flame on top that you can click for details.
+
+You fly with the keyboard, or with on-screen sticks if you're on a phone. Search for a place and the drone flies there by itself. If you touch the controls it pauses, and a Resume button plans the rest of the trip from wherever you ended up.
+
+It's a proof of concept, and I built it with AI coding agents. Every decision was written down as a record first, and the agents built from those.
+
+## The decisions
+
+- There's no backend. Everything runs in the browser as a static site, so I have no server to pay for or secure. The Mapbox token is public by design and locked to the site's address.
+- The fire data comes from the BC Wildfire Service's ArcGIS feed. They have another public feed, but it sends no CORS header, so a browser can't read it.
+- The drone is a Three.js model drawn inside the Mapbox map as a custom layer. That way mountains hide it when it flies behind them, and its altitude is in real metres.
+- No offline mode. I wanted one, but the way I read Mapbox's terms, a browser app can't cache map tiles. So you can install it to your home screen, but it still needs a connection.
+- The app limits its own Mapbox requests per minute and per day. It's on the free tier, and there's no server in between to do the counting.
+
+## What broke
+
+- My first auto-route flew a straight line and adjusted its height as it went. The climbs were abrupt and the drone went straight over mountains. Now it plans the whole trip first: a curved path with a climb, a cruise and a descent.
+- The first fire markers were coloured pillars. You could see where a fire was, but nothing about its size. I had ruled out drawing the fire perimeters because I thought the data would be heavy. Turns out it's about 100 KB.
+- The camera was bouncing by up to 64 metres and throwing the drone off screen. A map boundary setting made Mapbox keep resetting the camera's height. I removed the setting and it stopped.
+- The propellers flew apart. The drone model shares one set of points between the three parts of each propeller, and the loader was moving those points three times.
+- Space is the climb key, so a keyboard user couldn't press a focused button with it. Now Space goes to the button if you tabbed to it.
