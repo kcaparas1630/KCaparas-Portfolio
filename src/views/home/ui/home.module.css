@@ -185,20 +185,31 @@
 
 .two {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 96px;
+  gap: 64px;
   margin-top: 20px;
   padding-bottom: 24px;
   font-size: 19px;
 }
 
-.two p:not(.kicker) {
-  max-width: 40ch;
-  margin: 0;
+.two > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: 64px;
+  align-items: start;
 }
 
-.two > div:nth-child(2) {
-  margin-top: 160px;
+.two .kicker {
+  grid-column: 1 / -1;
+}
+
+.two .subheading {
+  margin: 8px 0 0;
+  text-wrap: balance;
+}
+
+.two p:not(.kicker) {
+  max-width: 44ch;
+  margin: 14px 0 0;
 }
 
 .two a {
@@ -273,8 +284,7 @@
     border-left-width: 8px;
   }
 
-  .hero,
-  .two {
+  .hero {
     grid-template-columns: 1fr;
   }
 
@@ -282,8 +292,8 @@
     gap: 48px;
   }
 
-  .two > div:nth-child(2) {
-    margin-top: 0;
+  .two > div {
+    grid-template-columns: 1fr;
   }
 
   .tab {
