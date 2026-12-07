@@ -9,7 +9,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type { PostTag } from "@/entities/post/model/schema";
 
-export const contentCategory = pgEnum("content_category", ["blog", "project"]);
+export const contentCategory = pgEnum("content_category", ["blog"]);
 export const contentStatus = pgEnum("content_status", ["draft", "published"]);
 
 export interface BlogMeta {
