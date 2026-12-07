@@ -5,7 +5,6 @@ export const ProjectStatusSchema = z.enum([
   "broken",
   "wip",
   "archived",
-  "job",
 ]);
 export type ProjectStatus = z.infer<typeof ProjectStatusSchema>;
 
@@ -19,7 +18,6 @@ export const ProjectFrontmatterSchema = z.object({
   role: z.array(z.string()).optional(),
   lastUpdated: z.coerce.date().optional(),
   latestRelease: z.string().optional(),
-  tags: z.array(z.string()),
   repo: z.url().optional(),
   demo: z.url().optional(),
   date: z.coerce.date().optional(),

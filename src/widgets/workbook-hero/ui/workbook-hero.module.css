@@ -1,0 +1,153 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 40px;
+  align-items: start;
+}
+
+.text {
+  position: relative;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(76px, 11vw, 150px);
+  font-weight: 900;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.char {
+  display: inline-block;
+}
+
+.lede {
+  max-width: 22ch;
+  margin: 20px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.ghost {
+  display: inline-block;
+  padding: 13px 20px;
+  border: 3px solid var(--color-sign-ink);
+  background: var(--color-panel-white);
+  color: var(--color-sign-ink);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.ghost:hover {
+  background: var(--color-line-yellow);
+}
+
+.noteName {
+  top: 30px;
+  left: 560px;
+}
+
+.noteAction {
+  top: 330px;
+  left: 600px;
+}
+
+.arrow {
+  top: 340px;
+  left: 430px;
+}
+
+.spec {
+  margin: 0;
+  padding: 14px;
+  border: 3px solid var(--color-sign-ink);
+  background: var(--color-panel-white);
+}
+
+.specList {
+  margin-top: 8px;
+  border-top-color: var(--color-sign-ink);
+}
+
+.specRow {
+  min-height: 0;
+  padding: 10px 0;
+  border-bottom-color: var(--color-line);
+}
+
+.specRow:last-child {
+  border-bottom: 0;
+}
+
+.specLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .char {
+    animation-name: char-rise;
+    animation-duration: var(--duration-fast);
+    animation-timing-function: var(--ease-smooth-out);
+    animation-fill-mode: both;
+  }
+
+  .lede {
+    animation: soft-rise var(--duration-very-slow) var(--ease-smooth-out) 400ms
+      both;
+  }
+
+  .actions,
+  .spec {
+    animation: rise var(--duration-very-slow) var(--ease-smooth-out) 650ms both;
+  }
+
+  .spec {
+    animation-delay: 690ms;
+  }
+}
+
+@keyframes char-rise {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-medium));
+    filter: blur(var(--blur-medium));
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-medium));
+  }
+}

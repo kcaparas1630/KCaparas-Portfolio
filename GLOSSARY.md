@@ -15,7 +15,7 @@ The kind of post: postmortem, teardown, patch notes or field notes.
 _Avoid_: Post kind
 
 **Project**:
-One thing Kent built or works on, with a project status, tags and optional repository and demo links. Its fields are written in code and its write-up is an MDX file in the repository.
+One thing Kent built or works on, with a project status and optional repository and demo links. Its fields are written in code and its write-up is an MDX file in the repository.
 _Avoid_: Work item, portfolio item
 
 **Card line**:
@@ -47,7 +47,7 @@ The home page, laid out as a notebook of pages: who, work, why, AI and the back 
 _Avoid_: Landing page, hero page
 
 **Project status**:
-Where a project stands: live, broken, work in progress, archived or day job.
+Where a project stands: live, broken, work in progress or archived.
 _Avoid_: Project state
 
 **Content**:

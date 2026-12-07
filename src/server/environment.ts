@@ -2,18 +2,13 @@ import "server-only";
 import { z } from "zod";
 
 const schema = z.object({
-  ANTHROPIC_API_KEY: z.string(),
   DATABASE_URL: z.url(),
-  RATE_LIMIT_SALT: z.string().optional(),
 
   AWS_REGION: z.string(),
   AWS_S3_BUCKET: z.string(),
   AWS_ACCESS_KEY_ID: z.string(),
   AWS_SECRET_ACCESS_KEY: z.string(),
   S3_ENDPOINT: z.url().optional(),
-
-  UPSTASH_REDIS_REST_URL: z.url().optional(),
-  UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
 });
 
 const provided = Object.fromEntries(

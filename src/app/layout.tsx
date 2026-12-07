@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SITE_URL } from "@/server/environment";
 import { pageMetadata } from "@/shared/lib/page-metadata";
-import { TrpcProvider } from "./providers/trpc-provider";
 import "@fontsource/barlow/400.css";
 import "@fontsource/barlow/600.css";
 import "@fontsource/barlow-condensed/800.css";
@@ -44,9 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }}
         />
       </head>
-      <body>
-        <TrpcProvider>{children}</TrpcProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

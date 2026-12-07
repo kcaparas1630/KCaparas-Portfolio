@@ -1,0 +1,49 @@
+.workbook {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--color-line-yellow);
+  color: var(--color-sign-ink);
+  font-family: var(--font-house);
+}
+
+.page {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto 20px;
+  padding: 48px 48px 40px;
+  border-left: 14px solid var(--color-stone-ground);
+  background-color: var(--color-panel-white);
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tab {
+  position: absolute;
+  top: 0;
+  right: 48px;
+  padding: 6px 12px;
+  background: var(--color-sign-ink);
+  color: var(--color-line-yellow);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .workbook {
+    padding: 10px;
+  }
+
+  .page {
+    padding: 36px 16px 28px;
+    border-left-width: 8px;
+  }
+
+  .tab {
+    right: 16px;
+  }
+}

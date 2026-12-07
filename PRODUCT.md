@@ -36,7 +36,7 @@ The résumé carries work history, education and dates. The site does not repeat
 
 ## Capabilities and Constraints
 
-Stack: kept as it is. Next.js, bun, bottega-ui for components, S3 object storage, Redis for rate limiting.
+Stack: Next.js, bun, bottega-ui for components, S3 object storage. Restyle adds its rate limiter when it is built.
 
 The whole portfolio is built with bottega-ui: every control and component a visitor sees comes from the package, themed through its tokens with the portfolio's own visual identity. A component bottega-ui does not have yet is added to bottega-ui (its second tranche is in progress), not built locally in the portfolio. The site may claim it is built with bottega-ui only for the parts that are.
 
@@ -56,7 +56,7 @@ Agent-readable portfolio: an llms.txt and a small read-only MCP server expose pr
 
 Blog: kept, and hidden until the first post is published. Planned posts: how Kent structures his software factory (his package of rule sets, pre-commit hooks and CI hooks), and how the restyle feature was built and kept in bounds. The post tags postmortem, teardown, patch notes and field notes stay until real posts show whether they fit.
 
-Removed: the wall and everything behind it (notes, moderation, admin sign-in, Slack alerts). Only the Redis rate limiter survives, for restyle.
+Removed: the wall and everything behind it (notes, moderation, admin sign-in, Slack alerts). The unused Redis rate limiter went too; Restyle brings its own.
 
 ## Evidence on Hand
 
