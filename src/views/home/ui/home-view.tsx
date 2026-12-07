@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { featuredProjects } from "@/entities/project";
 import { getProjects } from "@/server/content/projects";
 import { getCurrentResume } from "@/server/resume";
@@ -160,19 +161,29 @@ export async function HomeView() {
               <h3 className={styles.subheading} data-motion="body">
                 Sites that look right and load fast
               </h3>
-              <p data-motion="body">Kent&apos;s words go here.</p>
+              <p data-motion="body">
+                I&apos;ve been in awe of good-looking, fast websites since high
+                school, so I went after building them. AI made it feel like
+                magic, but the sites it made all looked the same. So I made a
+                design system that&apos;s designed, not defaulted:{" "}
+                <Link href="/projects/bottega-ui">bottega-ui</Link>.
+              </p>
             </div>
             <div>
               <p className={styles.kicker}>02</p>
               <h3 className={styles.subheading} data-motion="body">
                 Handing manual work to AI
               </h3>
-              <p data-motion="body">Kent&apos;s words go here.</p>
+              <p data-motion="body">
+                Too many ideas, only one body. AI is great at taking simple
+                manual work off my hands, so I can focus somewhere else. At
+                Trelent, I helped embed AI in a family law app that turns
+                financial statements into court-ready forms. Now I&apos;m
+                automating our household bookkeeping and pantry inventory, so I
+                don&apos;t have to think about them.
+              </p>
             </div>
           </div>
-          <MarginNote className={styles.noteWhy} tilt={-3}>
-            your words, not mine ✎
-          </MarginNote>
         </section>
 
         <section

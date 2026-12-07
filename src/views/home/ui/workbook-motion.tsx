@@ -15,9 +15,6 @@ const pixels = (name: string) => Number.parseFloat(token(name));
 const bezier = (name: string) =>
   token(name).replace(/^cubic-bezier\(|\)$/g, "");
 
-const UNWRITTEN_NOTE = "inset(0 100% 0 0)";
-const WRITTEN_NOTE = "inset(0 0% 0 0)";
-
 export function WorkbookMotion() {
   useEffect(() => {
     const root = document.documentElement;
@@ -54,8 +51,6 @@ export function WorkbookMotion() {
       root.dataset.motion = "done";
 
       const context = gsap.context(() => {
-        gsap.set("#why [data-motion='write']", { clipPath: UNWRITTEN_NOTE });
-
         const timeline = document.querySelector<HTMLElement>(
           "[data-motion='timeline']",
         );
@@ -128,13 +123,6 @@ export function WorkbookMotion() {
             },
           );
         }
-
-        gsap.to("#why [data-motion='write']", {
-          clipPath: WRITTEN_NOTE,
-          duration: settle,
-          ease: "none",
-          scrollTrigger: { trigger: "#why", start: "top 45%" },
-        });
 
         const ask = SplitText.create("[data-motion='ask']", {
           type: "words,chars",
