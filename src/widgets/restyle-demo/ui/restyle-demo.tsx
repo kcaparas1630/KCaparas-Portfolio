@@ -98,7 +98,7 @@ export function RestyleDemo() {
         tokens={tokens}
         theme={passed?.theme}
         caption="Live tokens in the demo"
-        houseName="The page's theme"
+        defaultThemeName="The page's theme"
       />
     </section>
   );

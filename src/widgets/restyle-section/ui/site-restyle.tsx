@@ -44,7 +44,7 @@ export function SiteRestyle() {
           tokens={tokens}
           theme={theme}
           caption="Live tokens"
-          houseName="Kent's design"
+          defaultThemeName="Kent's design"
         />
       </div>
     </div>

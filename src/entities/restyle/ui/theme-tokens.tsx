@@ -17,16 +17,21 @@ interface Properties {
   tokens: LiveTokens;
   theme: Theme | undefined;
   caption: string;
-  houseName: string;
+  defaultThemeName: string;
 }
 
-export function ThemeTokens({ tokens, theme, caption, houseName }: Properties) {
+export function ThemeTokens({
+  tokens,
+  theme,
+  caption,
+  defaultThemeName,
+}: Properties) {
   return (
     <Table
       caption={caption}
       description={
         theme === undefined
-          ? `${houseName}, read from the page.`
+          ? `${defaultThemeName}, read from the page.`
           : "The restyle, read from the page."
       }
       columns={columns}
