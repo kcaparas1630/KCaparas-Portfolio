@@ -124,3 +124,10 @@
     border-left-color: var(--color-sign-ink);
   }
 }
+
+.detail {
+  display: block;
+  color: var(--color-timetable-grey);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}

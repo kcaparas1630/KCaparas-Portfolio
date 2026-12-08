@@ -1,7 +1,8 @@
-import type { ThemeRefusal } from "bottega-ui/tokens";
 import {
+  refusalInPlainWords,
   restyleLimit,
   restyleOutcomeNames,
+  suggestionsFor,
   type RestyleAnswer,
 } from "@/entities/restyle";
 import styles from "./restyle-answer-note.module.css";
@@ -36,20 +37,6 @@ function retryTime(retryAt: string): string {
     hour: "numeric",
     minute: "2-digit",
   });
-}
-
-function refusalHint(refusals: ThemeRefusal[]): string {
-  const reasons = refusals.map(({ reason }) => reason).join(" ");
-
-  if (reasons.includes(" reads at ")) {
-    return "Ask for more difference between the light and dark colours, or name the colours you want.";
-  }
-
-  if (reasons.includes("font families")) {
-    return "This site offers Barlow, Barlow Condensed and Martian Mono. Name one of them, or leave the typeface out.";
-  }
-
-  return "Describe the look another way.";
 }
 
 function NoteMessage({ answer }: { answer: RestyleAnswer }) {
@@ -101,28 +88,35 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     }
 
     case "refused": {
+      const suggestions = suggestionsFor(answer.refusals);
+
       return (
         <>
-          <p>
-            {answer.refusals.some(({ reason }) => reason.includes(" reads at "))
-              ? "Some words would be too faint to read, so the server would not apply this theme:"
-              : "The server would not apply this theme:"}
-          </p>
+          <p>The server would not apply this theme, so nothing changed.</p>
           <ul className={styles.refusals}>
-            {answer.refusals.map(({ field, reason }) => (
-              <li key={`${field} ${reason}`}>
-                {!reason.startsWith(`${field} `) && (
-                  <>
-                    <code className={styles.field}>
-                      {field || "theme"}
-                    </code>{" "}
-                  </>
-                )}
-                {reason}
-              </li>
-            ))}
+            {answer.refusals.map((refusal) => {
+              const { problem, detail } = refusalInPlainWords(refusal);
+
+              return (
+                <li key={`${refusal.field} ${refusal.reason}`}>
+                  {problem}
+                  <span className={styles.detail}>{detail}</span>
+                </li>
+              );
+            })}
           </ul>
-          <p>Nothing changed. {refusalHint(answer.refusals)}</p>
+          {suggestions.length === 1 ? (
+            <p>{suggestions[0]}</p>
+          ) : (
+            <>
+              <p>To get a theme through:</p>
+              <ul className={styles.refusals}>
+                {suggestions.map((suggestion) => (
+                  <li key={suggestion}>{suggestion}</li>
+                ))}
+              </ul>
+            </>
+          )}
         </>
       );
     }

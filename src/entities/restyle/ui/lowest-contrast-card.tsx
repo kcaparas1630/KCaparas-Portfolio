@@ -34,7 +34,7 @@ export function LowestContrastCard({ tokens, within = "site" }: Properties) {
         )}
       </p>
       {lowest !== undefined && (
-        <p className={styles.verdict} data-passes={passes ? "" : undefined}>
+        <p className={styles.passMark} data-passes={passes ? "" : undefined}>
           {passes ? "Readable: words need 4.5:1" : "Below the 4.5:1 words need"}
         </p>
       )}
