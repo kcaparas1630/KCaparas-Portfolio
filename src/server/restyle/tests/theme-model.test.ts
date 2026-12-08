@@ -332,6 +332,63 @@ describe("asking the model for a theme", () => {
     expect(answer.kind === "fixed" && answer.fixes).toEqual([]);
   });
 
+  it("lists every colour Claude could not make the one colour asked for the whole site, in place of nudges to those colours", async () => {
+    const claude = fakeClaude(() =>
+      Promise.resolve(
+        answerWith([
+          themeToolCall({
+            text: { colour: "#1f3d0c", mutedColour: "#2e4a00" },
+            background: { page: "#a3e635", panel: "#c8f56a" },
+            border: { colour: "#1f3d0c" },
+            colours: { primary: "#a3e635", error: "#a10000" },
+            changedFromTheAsk: [
+              { field: "text.colour", asked: "#a3e635" },
+              { field: "text.mutedColour", asked: "#a3e635" },
+              { field: "border.colour", asked: "#a3e635" },
+              { field: "colours.error", asked: "#a3e635" },
+            ],
+          }),
+        ]),
+      ),
+    );
+
+    const answer = await askForTheme(claude, "everything lime green");
+
+    expect(answer.kind).toBe("fixed");
+    expect(
+      answer.kind === "fixed" &&
+        answer.changesFromTheAsk?.map(({ field, from }) => [field, from]),
+    ).toEqual([
+      ["text.colour", "#a3e635"],
+      ["text.mutedColour", "#a3e635"],
+      ["border.colour", "#a3e635"],
+      ["colours.error", "#a3e635"],
+    ]);
+    expect(answer.kind === "fixed" && answer.fixes).toEqual([]);
+  });
+
+  it("shows the colour the page wears for a change from the ask, after the site nudged it", async () => {
+    const claude = fakeClaude(() =>
+      Promise.resolve(
+        answerWith([
+          themeToolCall({
+            text: { mutedColour: "#777777" },
+            changedFromTheAsk: [
+              { field: "text.mutedColour", asked: "#aaaaaa" },
+            ],
+          }),
+        ]),
+      ),
+    );
+
+    const answer = await askForTheme(claude, "pale grey notes");
+
+    expect(answer.kind === "fixed" && answer.changesFromTheAsk).toEqual([
+      { field: "text.mutedColour", from: "#aaaaaa", to: "#696969" },
+    ]);
+    expect(answer.kind === "fixed" && answer.fixes).toEqual([]);
+  });
+
   it("drops a reported change whose asked colour would have read fine, or that names no colour field", async () => {
     const theme = {
       text: { colour: "#1f3d0c" },
