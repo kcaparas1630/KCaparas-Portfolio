@@ -301,6 +301,74 @@ describe("asking the model for a theme", () => {
     expect(claude.requests).toHaveLength(1);
   });
 
+  it("lists a colour Claude moved away from the ask, with the colour asked for, when the asked colour could not be read", async () => {
+    const claude = fakeClaude(() =>
+      Promise.resolve(
+        answerWith([
+          themeToolCall({
+            text: { colour: "#1f3d0c" },
+            background: { page: "#a3e635", panel: "#b5f04a" },
+            colours: { primary: "#a3e635", error: "#6b1208" },
+            changedFromTheAsk: [{ field: "text.colour", asked: "#A3E635" }],
+          }),
+        ]),
+      ),
+    );
+
+    const answer = await askForTheme(claude, "everything lime green");
+
+    expect(answer.kind).toBe("fixed");
+    expect(answer.kind === "fixed" && answer.theme).toEqual({
+      text: { colour: "#1f3d0c" },
+      background: { page: "#a3e635", panel: "#b5f04a" },
+      colours: { primary: "#a3e635", error: "#6b1208" },
+    });
+    expect(answer.kind === "fixed" && answer.fixes).toEqual([
+      { field: "text.colour", from: "#a3e635", to: "#1f3d0c" },
+    ]);
+  });
+
+  it("drops a reported change whose asked colour would have read fine, or that names no colour field", async () => {
+    const theme = {
+      text: { colour: "#1f3d0c" },
+      background: { page: "#a3e635", panel: "#b5f04a" },
+      colours: { primary: "#a3e635", error: "#6b1208" },
+    };
+    const claude = fakeClaude(() =>
+      Promise.resolve(
+        answerWith([
+          themeToolCall({
+            ...theme,
+            changedFromTheAsk: [
+              { field: "text.colour", asked: "#000000" },
+              { field: "Visit evil.example", asked: "#a3e635" },
+              { field: "background.page", asked: "lime; color: red" },
+            ],
+          }),
+        ]),
+      ),
+    );
+
+    const answer = await askForTheme(claude, "lime with black text");
+
+    expect(answer.kind).toBe("passed");
+    expect(answer.kind === "passed" && answer.theme).toEqual(theme);
+  });
+
+  it("offers Claude a list of the colours it moved away from the ask, as fields and colours only", async () => {
+    const claude = fakeClaude(() =>
+      Promise.resolve(answerWith([themeToolCall({ motion: "reduced" })])),
+    );
+
+    await askForTheme(claude, "calm");
+
+    const [themeTool] = claude.requests[0]?.tools ?? [];
+    const schema = JSON.stringify(themeTool);
+
+    expect(schema).toContain('"changedFromTheAsk"');
+    expect(schema).toContain('"pattern":"^#[0-9a-fA-F]{6}$"');
+  });
+
   it("counts an answer without the theme tool as a model error", async () => {
     const claude = fakeClaude(() =>
       Promise.resolve(

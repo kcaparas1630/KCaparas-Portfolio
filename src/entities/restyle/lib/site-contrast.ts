@@ -230,7 +230,7 @@ export function fixColoursForSite(
   return { theme: fixed, fixes };
 }
 
-const colourFields = [
+export const colourFields = [
   "text.colour",
   "text.mutedColour",
   "background.page",
@@ -240,9 +240,15 @@ const colourFields = [
   "colours.error",
 ] as const;
 
-function colourField(
+export type ColourField = (typeof colourFields)[number];
+
+export function isColourField(field: string): field is ColourField {
+  return colourFields.some((name) => name === field);
+}
+
+export function colourField(
   theme: Theme,
-  field: (typeof colourFields)[number],
+  field: ColourField,
 ): string | undefined {
   switch (field) {
     case "background.page": {
@@ -276,4 +282,36 @@ export function changesFrom(asked: Theme, applied: Theme): ThemeFix[] {
 
     return [{ field, from: from ?? "the default", to }];
   });
+}
+
+export function withColourField(
+  theme: Theme,
+  field: ColourField,
+  colour: string,
+): Theme {
+  switch (field) {
+    case "background.page": {
+      return { ...theme, background: { ...theme.background, page: colour } };
+    }
+
+    case "background.panel": {
+      return { ...theme, background: { ...theme.background, panel: colour } };
+    }
+
+    case "border.colour": {
+      return { ...theme, border: { ...theme.border, colour } };
+    }
+
+    case "colours.primary": {
+      return { ...theme, colours: { ...theme.colours, primary: colour } };
+    }
+
+    default: {
+      return withWordColour(theme, field, colour);
+    }
+  }
+}
+
+export function everyWordReads(theme: Theme): boolean {
+  return fixColoursForSite(theme, { everyColour: true }).fixes.length === 0;
 }
