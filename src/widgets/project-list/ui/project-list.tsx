@@ -1,11 +1,10 @@
-import Link from "next/link";
 import {
   projectHref,
   projectTransitionName,
   statusLabel,
   type Project,
 } from "@/entities/project";
-import { List, ListRow } from "@/shared/ui";
+import { List, ListRow, SiteLink } from "@/shared/ui";
 import styles from "./project-list.module.css";
 
 export function ProjectList({ projects }: { projects: Project[] }) {
@@ -19,7 +18,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             key={project.id}
             className={styles.row}
             title={
-              <Link
+              <SiteLink
                 className={styles.name}
                 href={projectHref(project)}
                 style={{ viewTransitionName: projectTransitionName(project) }}
@@ -28,7 +27,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                 <span className={styles.arrow} aria-hidden="true">
                   →
                 </span>
-              </Link>
+              </SiteLink>
             }
             detail={
               <span className={styles.line}>{cardLine ?? description}</span>

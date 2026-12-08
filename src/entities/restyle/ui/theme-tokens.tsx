@@ -1,0 +1,70 @@
+import type { Theme } from "bottega-ui/tokens";
+import { Table, TableBody, TableRow } from "@/shared/ui";
+import { themeTokens, type LiveTokens } from "../model/use-live-tokens";
+import styles from "./theme-tokens.module.css";
+
+const columns = [
+  { id: "field", label: "Theme field" },
+  { id: "variable", label: "bottega-ui token" },
+  { id: "value", label: "Value now" },
+];
+
+function firstFamily(stack: string): string {
+  return (stack.split(",")[0] ?? stack).replaceAll('"', "").trim();
+}
+
+interface Properties {
+  tokens: LiveTokens;
+  theme: Theme | undefined;
+  caption: string;
+  houseName: string;
+}
+
+export function ThemeTokens({ tokens, theme, caption, houseName }: Properties) {
+  return (
+    <Table
+      caption={caption}
+      description={
+        theme === undefined
+          ? `${houseName}, read from the page.`
+          : "The restyle, read from the page."
+      }
+      columns={columns}
+    >
+      <TableBody>
+        {themeTokens.map(({ field, variable, kind }) => {
+          const value = tokens[variable] ?? "";
+
+          return (
+            <TableRow
+              key={field}
+              cells={{
+                field: <span className={styles.field}>{field}</span>,
+                variable: <span className={styles.variable}>{variable}</span>,
+                value: (
+                  <span className={styles.value}>
+                    {kind === "colour" && value !== "" && (
+                      <span
+                        className={styles.swatch}
+                        style={{ background: value }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    {kind === "font" ? firstFamily(value) : value}
+                  </span>
+                ),
+              }}
+            />
+          );
+        })}
+        <TableRow
+          cells={{
+            field: <span className={styles.field}>motion</span>,
+            variable: <span className={styles.variable}>--motion-*</span>,
+            value: theme?.motion ?? "default",
+          }}
+        />
+      </TableBody>
+    </Table>
+  );
+}

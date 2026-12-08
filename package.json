@@ -85,7 +85,7 @@
       "<rootDir>/scripts"
     ],
     "transform": {
-      "^.+\\.(t|j)sx?$|\\.mjs$": [
+      "^.+\\.m?(t|j)sx?$": [
         "@swc/jest",
         {
           "jsc": {

@@ -1,0 +1,27 @@
+.field {
+  font-weight: 700;
+}
+
+.variable {
+  color: var(--color-timetable-grey);
+  font-size: 14px;
+  font-variant-ligatures: none;
+  font-feature-settings:
+    "liga" 0,
+    "calt" 0;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2px solid var(--color-sign-ink);
+  border-radius: var(--radius-tag);
+}

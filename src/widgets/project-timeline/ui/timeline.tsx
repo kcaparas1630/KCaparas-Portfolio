@@ -1,11 +1,10 @@
-import Link from "next/link";
 import {
   ProjectFacts,
   projectHref,
   projectTransitionName,
   type Project,
 } from "@/entities/project";
-import { List, ListRow, TextLink } from "@/shared/ui";
+import { List, ListRow, SiteLink, TextLink } from "@/shared/ui";
 import styles from "./timeline.module.css";
 
 export function Timeline({ projects }: { projects: Project[] }) {
@@ -42,13 +41,13 @@ export function Timeline({ projects }: { projects: Project[] }) {
                 {projectType && (
                   <span className={styles.type}>{projectType}</span>
                 )}
-                <Link
+                <SiteLink
                   className={styles.name}
                   href={projectHref(project)}
                   style={{ viewTransitionName: projectTransitionName(project) }}
                 >
                   <span className={styles.highlight}>{name}</span>
-                </Link>
+                </SiteLink>
               </>
             }
             detail={
