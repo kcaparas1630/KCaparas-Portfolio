@@ -1,20 +1,17 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { themeHref } from "@/entities/restyle";
+import { useReplaceTheme } from "@/entities/restyle";
 import { Button } from "@/shared/ui";
 
 export function ResetThemeButton({ className }: { className?: string }) {
-  const router = useRouter();
+  const replaceTheme = useReplaceTheme();
 
   return (
     <Button
       className={className}
       variant="quiet"
       onClick={() => {
-        router.replace(themeHref(globalThis.location.href, undefined), {
-          scroll: false,
-        });
+        replaceTheme(undefined);
       }}
     >
       Back to Kent&apos;s design

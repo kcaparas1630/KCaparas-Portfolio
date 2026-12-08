@@ -1,13 +1,12 @@
 import { restyleLimit, type RestyleAnswer } from "@/entities/restyle";
 import styles from "./restyle-answer-note.module.css";
 
-type NoteState = RestyleAnswer["kind"] | "fixed" | "idle" | "working";
+type NoteState = RestyleAnswer["kind"] | "idle" | "working";
 
 const stateNames: Record<NoteState, string> = {
   idle: "Ready",
   working: "Working",
   passed: "Passed",
-  fixed: "Fixed for contrast",
   refused: "Refused",
   "model error": "Model error",
   "prompt empty": "Empty",
@@ -35,8 +34,7 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     case "passed": {
       return (
         <p>
-          The server checked the theme against bottega-ui&apos;s schema and for
-          contrast, and it is applied.
+          The theme passed bottega-ui&apos;s theme schema, and it is applied.
         </p>
       );
     }
@@ -83,8 +81,8 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     case "limited": {
       return (
         <p>
-          You have used today&apos;s restyles, or the site has. Try again at{" "}
-          {retryTime(answer.retryAt)}.
+          You have used today&apos;s restyles, or the site has. The prompt opens
+          again at {retryTime(answer.retryAt)}.
         </p>
       );
     }

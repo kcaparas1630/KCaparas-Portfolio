@@ -14,8 +14,8 @@ export function TextContrast({ tokens }: { tokens: LiveTokens }) {
         {ratio === undefined ? "–" : `${ratio.toFixed(2)} : 1`}
       </span>
       <span>
-        Contrast of text.colour on background.page. WCAG asks for at least
-        4.5:1; the server checks it before a restyle is applied.
+        Contrast of text.colour on background.page, shown for reference only.
+        WCAG asks for at least 4.5:1. The server does not check it.
       </span>
     </p>
   );

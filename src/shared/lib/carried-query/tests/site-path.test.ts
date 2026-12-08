@@ -1,4 +1,4 @@
-import { withCarriedQuery } from "../carried-query";
+import { isSitePath, withCarriedQuery } from "../site-path";
 
 describe("an internal link carrying the page's query forward", () => {
   it("adds the carried query to a link to another page", () => {
@@ -25,5 +25,23 @@ describe("an internal link carrying the page's query forward", () => {
     expect(withCarriedQuery("//elsewhere.example/", "theme=abc")).toBe(
       "//elsewhere.example/",
     );
+  });
+});
+
+describe("a link to a page on this site", () => {
+  it("is a path that starts with one slash", () => {
+    expect(isSitePath("/projects/bottega-ui")).toBe(true);
+  });
+
+  it("is not a link that starts with two slashes", () => {
+    expect(isSitePath("//elsewhere.example/")).toBe(false);
+  });
+
+  it("is not a link with its own scheme", () => {
+    expect(isSitePath("https://github.com/")).toBe(false);
+  });
+
+  it("is not an anchor on the same page", () => {
+    expect(isSitePath("#ai")).toBe(false);
   });
 });

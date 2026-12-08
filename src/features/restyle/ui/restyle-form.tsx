@@ -1,8 +1,17 @@
 "use client";
 
-import type { Theme } from "bottega-ui/tokens";
-import { useId, useState, useTransition, type SubmitEvent } from "react";
-import { restyleLimit, type RestyleAnswer } from "@/entities/restyle";
+import {
+  useEffect,
+  useId,
+  useState,
+  useTransition,
+  type SubmitEvent,
+} from "react";
+import {
+  restyleLimit,
+  type PassedRestyleAnswer,
+  type RestyleAnswer,
+} from "@/entities/restyle";
 import { restyle } from "@/server/restyle/actions";
 import { Button, Field, Textarea } from "@/shared/ui";
 import { RestyleAnswerNote } from "./restyle-answer-note";
@@ -17,7 +26,7 @@ function charactersLeft(length: number, limit: number) {
 }
 
 interface Properties {
-  onPassed: (theme: Theme) => void;
+  onPassed: (answer: PassedRestyleAnswer) => void;
   label?: string;
 }
 
@@ -29,6 +38,23 @@ export function RestyleForm({
   const [answer, setAnswer] = useState<RestyleAnswer | undefined>();
   const [working, startWorking] = useTransition();
   const noteId = useId();
+  const limited = answer?.kind === "limited";
+  const retryAt = answer?.kind === "limited" ? answer.retryAt : undefined;
+
+  useEffect(() => {
+    if (retryAt === undefined) return;
+
+    const timer = setTimeout(
+      () => {
+        setAnswer(undefined);
+      },
+      Math.max(0, Date.parse(retryAt) - Date.now()),
+    );
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [retryAt]);
 
   function sendPrompt(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,7 +62,7 @@ export function RestyleForm({
       const received = await restyle(prompt);
 
       setAnswer(received);
-      if (received.kind === "passed") onPassed(received.theme);
+      if (received.kind === "passed") onPassed(received);
     });
   }
 
@@ -58,6 +84,7 @@ export function RestyleForm({
             setPrompt(event.currentTarget.value);
           }}
           placeholder="a night train timetable, dark and calm"
+          disabled={limited}
           aria-describedby={noteId}
         />
       </Field>
@@ -66,6 +93,7 @@ export function RestyleForm({
         type="submit"
         variant="primary"
         loading={working}
+        disabled={limited}
         forward
       >
         Restyle

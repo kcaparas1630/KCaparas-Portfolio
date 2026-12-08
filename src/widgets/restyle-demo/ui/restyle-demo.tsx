@@ -1,12 +1,13 @@
 "use client";
 
-import type { Theme } from "bottega-ui/tokens";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  applyThemeVariables,
+  removeMotionVariables,
   TextContrast,
-  ThemeTokens,
+  LiveTokensTable,
   useLiveTokens,
-  visitorThemeVariables,
+  type PassedRestyleAnswer,
 } from "@/entities/restyle";
 import { RestyleForm } from "@/features/restyle";
 import { usePrefersReducedMotion } from "@/shared/lib/reduced-motion";
@@ -22,33 +23,25 @@ import {
 import styles from "./restyle-demo.module.css";
 
 export function RestyleDemo() {
-  const [theme, setTheme] = useState<Theme | undefined>();
+  const [passed, setPassed] = useState<PassedRestyleAnswer | undefined>();
   const prefersReducedMotion = usePrefersReducedMotion();
   const demo = useRef<HTMLDivElement>(null);
   const demoScope = useCallback(() => demo.current, []);
   const tokens = useLiveTokens(demoScope);
-  const variables = useMemo(
-    () =>
-      theme === undefined
-        ? undefined
-        : visitorThemeVariables(theme, { prefersReducedMotion }),
-    [theme, prefersReducedMotion],
-  );
+  const variables = useMemo(() => {
+    if (passed === undefined) return undefined;
+
+    return prefersReducedMotion
+      ? removeMotionVariables(passed.variables)
+      : passed.variables;
+  }, [passed, prefersReducedMotion]);
 
   useEffect(() => {
     const element = demo.current;
 
     if (element === null || variables === undefined) return;
 
-    const names = Object.keys(variables);
-
-    for (const [name, setting] of Object.entries(variables)) {
-      element.style.setProperty(name, setting);
-    }
-
-    return () => {
-      for (const name of names) element.style.removeProperty(name);
-    };
+    return applyThemeVariables(element, variables);
   }, [variables]);
 
   return (
@@ -64,16 +57,16 @@ export function RestyleDemo() {
       <div className={styles.workspace}>
         <RestyleForm
           label="Describe a look for these components"
-          onPassed={setTheme}
+          onPassed={setPassed}
         />
         <div className={styles.side}>
           <TextContrast tokens={tokens} />
-          {theme !== undefined && (
+          {passed !== undefined && (
             <Button
               className={styles.reset}
               variant="quiet"
               onClick={() => {
-                setTheme(undefined);
+                setPassed(undefined);
               }}
             >
               Reset the demo
@@ -101,11 +94,11 @@ export function RestyleDemo() {
           <ListRow title="Canada Line" detail="Platform 2" value="09:20" />
         </List>
       </div>
-      <ThemeTokens
+      <LiveTokensTable
         tokens={tokens}
-        theme={theme}
+        theme={passed?.theme}
         caption="Live tokens in the demo"
-        houseName="The page's theme"
+        defaultThemeName="The page's theme"
       />
     </section>
   );

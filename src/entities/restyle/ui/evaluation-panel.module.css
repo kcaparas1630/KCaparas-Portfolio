@@ -21,6 +21,15 @@
   align-items: start;
 }
 
+.unread {
+  max-width: 64ch;
+  margin: 0;
+  padding: 16px 18px;
+  border: 3px dashed var(--color-timetable-grey);
+  background: var(--color-panel-white);
+  font-size: 17px;
+}
+
 .limits {
   max-width: 64ch;
   margin: 0;

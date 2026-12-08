@@ -2,22 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 
-const thisSite = "https://this.site";
-
-export function withCarriedQuery(href: string, query: string): string {
-  if (query === "" || !href.startsWith("/") || href.startsWith("//")) {
-    return href;
-  }
-
-  const url = new URL(href, thisSite);
-
-  for (const [name, value] of new URLSearchParams(query)) {
-    url.searchParams.set(name, value);
-  }
-
-  return `${url.pathname}${url.search}${url.hash}`;
-}
-
 let carried = "";
 const listeners = new Set<() => void>();
 

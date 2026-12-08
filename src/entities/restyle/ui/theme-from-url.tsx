@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { carryQuery } from "@/shared/lib/carried-query";
 import { usePrefersReducedMotion } from "@/shared/lib/reduced-motion";
+import { applyThemeVariables } from "../lib/apply-theme-variables";
 import { decodeTheme, themeParameter } from "../lib/theme-in-url";
 import { visitorThemeVariables } from "../lib/visitor-theme-variables";
 
@@ -24,18 +25,9 @@ export function ThemeFromUrl() {
       return;
     }
 
-    const { style } = document.documentElement;
-    const names = Object.keys(variables);
-
-    for (const [name, setting] of Object.entries(variables)) {
-      style.setProperty(name, setting);
-    }
-
     carryQuery(new URLSearchParams({ [themeParameter]: value }).toString());
 
-    return () => {
-      for (const name of names) style.removeProperty(name);
-    };
+    return applyThemeVariables(document.documentElement, variables);
   }, [value, prefersReducedMotion]);
 
   return null;

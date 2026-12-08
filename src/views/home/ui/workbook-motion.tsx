@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { durationInSeconds } from "../lib/duration-in-seconds";
 
 const STAGGER_CAP_SECONDS = 0.3;
 
@@ -10,7 +11,7 @@ function token(name: string): string {
     .trim();
 }
 
-const seconds = (name: string) => Number.parseFloat(token(name)) / 1000;
+const seconds = (name: string) => durationInSeconds(token(name));
 const pixels = (name: string) => Number.parseFloat(token(name));
 const bezier = (name: string) =>
   token(name).replace(/^cubic-bezier\(|\)$/g, "");
