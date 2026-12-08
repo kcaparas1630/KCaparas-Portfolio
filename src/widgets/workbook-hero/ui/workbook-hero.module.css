@@ -99,18 +99,17 @@
   .char {
     animation-name: char-rise;
     animation-duration: var(--duration-fast);
-    animation-timing-function: var(--ease-smooth-out);
+    animation-timing-function: var(--ease-settle);
     animation-fill-mode: both;
   }
 
   .lede {
-    animation: soft-rise var(--duration-very-slow) var(--ease-smooth-out) 400ms
-      both;
+    animation: soft-rise var(--duration-very-slow) var(--ease-settle) 400ms both;
   }
 
   .actions,
   .spec {
-    animation: rise var(--duration-very-slow) var(--ease-smooth-out) 650ms both;
+    animation: rise var(--duration-very-slow) var(--ease-settle) 650ms both;
   }
 
   .spec {

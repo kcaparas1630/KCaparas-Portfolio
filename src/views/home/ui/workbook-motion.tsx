@@ -38,11 +38,8 @@ export function WorkbookMotion() {
       if (effect.cancelled) return;
 
       gsap.registerPlugin(SplitText, CustomEase, ScrollTrigger);
-      CustomEase.create("bounce", `M0,0 C${bezier("--ease-bounce")} 1,1`);
-      CustomEase.create(
-        "smoothOut",
-        `M0,0 C${bezier("--ease-smooth-out")} 1,1`,
-      );
+      CustomEase.create("bounce", `M0,0 C${bezier("--ease-arrive")} 1,1`);
+      CustomEase.create("smoothOut", `M0,0 C${bezier("--ease-settle")} 1,1`);
 
       const settle = seconds("--duration-very-slow");
       const fast = seconds("--duration-fast");

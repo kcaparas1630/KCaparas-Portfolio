@@ -43,7 +43,7 @@
       var(--color-line-yellow)
     )
     no-repeat 0 78% / 0% 30%;
-  transition: background-size var(--duration-slow) var(--ease-smooth-out);
+  transition: background-size var(--duration-slow) var(--ease-settle);
 }
 
 .arrow {
@@ -53,8 +53,8 @@
   opacity: 0;
   translate: calc(var(--distance-base) * -1) 0;
   transition:
-    opacity var(--duration-fast) var(--ease-smooth-out),
-    translate var(--duration-fast) var(--ease-smooth-out);
+    opacity var(--duration-fast) var(--ease-settle),
+    translate var(--duration-fast) var(--ease-settle);
 }
 
 .row:hover .highlight,
@@ -70,7 +70,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .row {
-    animation: rise var(--duration-very-slow) var(--ease-smooth-out) 120ms both;
+    animation: rise var(--duration-very-slow) var(--ease-settle) 120ms both;
   }
 
   .row:nth-child(2) {

@@ -1,7 +1,7 @@
 .meta {
   display: flex;
   gap: 16px;
-  color: var(--color-ink-faint);
+  color: var(--color-timetable-grey);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.04em;

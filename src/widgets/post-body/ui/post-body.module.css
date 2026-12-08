@@ -19,10 +19,10 @@
 }
 
 .prose {
-  font-family: var(--font-sans);
+  font-family: var(--font-house);
   font-size: 19px;
   line-height: 1.7;
-  color: var(--color-ink);
+  color: var(--color-sign-ink);
 }
 
 .prose p {
@@ -46,18 +46,18 @@
 }
 
 .prose a {
-  color: var(--color-accent);
+  color: var(--color-signal-red);
   text-decoration: none;
   border-bottom: 1px solid var(--color-line);
 }
 
 .prose a:hover {
-  border-bottom-color: var(--color-accent);
+  border-bottom-color: var(--color-signal-red);
 }
 
 .prose em {
   font-style: italic;
-  color: var(--color-accent);
+  color: var(--color-signal-red);
 }
 
 .prose strong {
@@ -79,7 +79,7 @@
 }
 
 .prose li::marker {
-  color: var(--color-accent);
+  color: var(--color-signal-red);
 }
 
 .prose li {
@@ -89,15 +89,15 @@
 .prose blockquote {
   margin: 24px 0;
   padding-left: 20px;
-  border-left: 2px solid var(--color-accent);
-  color: var(--color-ink-dim);
+  border-left: 2px solid var(--color-signal-red);
+  color: var(--color-sign-ink);
   font-style: italic;
 }
 
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.82em;
-  background: var(--color-bg-soft);
+  background: var(--color-stone-ground);
   padding: 0.15em 0.4em;
   border-radius: 3px;
 }
@@ -106,7 +106,7 @@
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.5;
-  background: var(--color-bg-soft);
+  background: var(--color-stone-ground);
   border: 1px solid var(--color-line);
   border-radius: 4px;
   padding: 16px 18px;
