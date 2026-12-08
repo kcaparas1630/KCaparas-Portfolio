@@ -14,11 +14,11 @@ function focusMain() {
   main.focus({ preventScroll: true });
 }
 
-function useRestyleSectionInView(): boolean {
+function useRestyleWorkspaceInView(): boolean {
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const section = document.getElementById("ai");
+    const section = document.getElementById("restyle-workspace");
 
     if (section === null) return;
 
@@ -38,7 +38,7 @@ function useRestyleSectionInView(): boolean {
 
 export function RestyleNotice() {
   const theme = useThemeInUrl();
-  const sectionInView = useRestyleSectionInView();
+  const workspaceInView = useRestyleWorkspaceInView();
 
   if (theme === undefined) return null;
 
@@ -46,8 +46,8 @@ export function RestyleNotice() {
     <aside
       className={styles.notice}
       aria-label="Restyle"
-      data-hidden={sectionInView ? "" : undefined}
-      inert={sectionInView}
+      data-hidden={workspaceInView ? "" : undefined}
+      inert={workspaceInView}
     >
       <p className={styles.text}>
         This site is restyled

@@ -34,7 +34,7 @@ export function WorkbookHero() {
             <EmailKentButton>
               If you&apos;re hiring, let&apos;s talk →
             </EmailKentButton>
-            <ButtonLink className={styles.ghost} href="#ai" quiet>
+            <ButtonLink className={styles.ghost} href="/restyle" quiet>
               Restyle this site with AI
             </ButtonLink>
           </div>

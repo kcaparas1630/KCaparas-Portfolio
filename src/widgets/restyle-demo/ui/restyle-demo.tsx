@@ -60,9 +60,9 @@ export function RestyleDemo() {
         Restyle the components
       </h2>
       <p className={styles.intro}>
-        The same restyle as the home page, here only on the bottega-ui
+        The same restyle as the restyle page, here only on the bottega-ui
         components below. It counts toward the same daily limits and the same{" "}
-        <TextLink href="/#evaluation">evaluation panel</TextLink>. A demo
+        <TextLink href="/restyle#evaluation">evaluation panel</TextLink>. A demo
         restyle stays on this page and is not saved in the address.
       </p>
       <div className={styles.workspace}>

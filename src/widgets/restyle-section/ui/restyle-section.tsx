@@ -1,16 +1,7 @@
-import { EvaluationPanel, type RestyleEvaluation } from "@/entities/restyle";
-import { Heading, TextLink, WorkbookPage } from "@/shared/ui";
+import { ButtonLink, Heading, WorkbookPage } from "@/shared/ui";
 import styles from "./restyle-section.module.css";
-import { SiteRestyle } from "./site-restyle";
 
-const restyleCode =
-  "https://github.com/kcaparas1630/KCaparas-Portfolio/tree/main/src/server/restyle";
-
-export function RestyleSection({
-  evaluation,
-}: {
-  evaluation: RestyleEvaluation | undefined;
-}) {
+export function RestyleSection() {
   return (
     <WorkbookPage
       id="ai"
@@ -22,19 +13,12 @@ export function RestyleSection({
       <p className={styles.intro}>
         Describe a look and Claude picks this site&apos;s colours, body
         typeface, control corners and motion. The server checks every value for
-        readable contrast before the page changes, and the words and code stay
-        as they are.
+        readable contrast before the page changes, and counts every try in
+        public.
       </p>
-      <p className={styles.source}>
-        Claude Haiku 5.5 answers through one tool built from bottega-ui&apos;s
-        theme schema.{" "}
-        <TextLink href={restyleCode} external>
-          Read the server code
-        </TextLink>
-        .
-      </p>
-      <SiteRestyle />
-      <EvaluationPanel evaluation={evaluation} />
+      <ButtonLink className={styles.go} href="/restyle">
+        Try a restyle →
+      </ButtonLink>
     </WorkbookPage>
   );
 }

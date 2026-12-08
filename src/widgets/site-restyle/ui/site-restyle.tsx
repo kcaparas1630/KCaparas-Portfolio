@@ -13,7 +13,7 @@ import { ResetThemeButton } from "@/features/reset-theme";
 import { RestyleForm } from "@/features/restyle";
 import { ShareThemeButton } from "@/features/share-theme";
 import { Accordion, AccordionItem } from "@/shared/ui";
-import styles from "./restyle-section.module.css";
+import styles from "./site-restyle.module.css";
 
 const wholeSite = () => document.documentElement;
 
@@ -24,7 +24,7 @@ export function SiteRestyle() {
   const formArea = useRef<HTMLDivElement>(null);
 
   return (
-    <div className={styles.workspace}>
+    <div className={styles.workspace} id="restyle-workspace">
       <div ref={formArea}>
         <RestyleForm
           label="Describe a look for this site"

@@ -1,60 +1,10 @@
 .intro {
   max-width: 58ch;
-  margin: 18px 0 10px;
+  margin: 18px 0 28px;
   font-size: 19px;
   text-wrap: pretty;
 }
 
-.source {
-  max-width: 64ch;
-  margin: 0 0 32px;
-  color: var(--color-timetable-grey);
-  font-size: 15px;
-  text-wrap: pretty;
-}
-
-.workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: 32px 40px;
-  align-items: start;
-  margin-bottom: 40px;
-}
-
-.side {
-  display: grid;
-  gap: 16px;
-  min-width: 0;
-}
-
-.tokens {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-
-.applied {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: 16px;
-}
-
-@media (max-width: 900px) {
-  .workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .actions {
-    order: -1;
-  }
-}
-
-.tokens .tokenPanel {
-  max-width: none;
+.go {
+  display: inline-flex;
 }
