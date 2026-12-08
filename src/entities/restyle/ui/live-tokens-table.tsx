@@ -5,7 +5,7 @@ import styles from "./live-tokens-table.module.css";
 
 const columns = [
   { id: "field", label: "Theme field" },
-  { id: "variable", label: "bottega-ui token" },
+  { id: "variable", label: "Site variable" },
   { id: "value", label: "Value now" },
 ];
 
@@ -32,7 +32,7 @@ export function LiveTokensTable({
       description={
         theme === undefined
           ? `${defaultThemeName}, read from the page.`
-          : "The restyle, read from the page. Token names come from Kent's design; the values are the restyle's."
+          : "The restyle, read from the page. The variable names come from Kent's design; the values are the restyle's."
       }
       columns={columns}
     >

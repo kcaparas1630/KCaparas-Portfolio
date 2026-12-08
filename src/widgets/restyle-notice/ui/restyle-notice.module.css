@@ -70,3 +70,9 @@
     font-size: 15px;
   }
 }
+
+@media (pointer: coarse) {
+  .reset {
+    min-height: 44px;
+  }
+}

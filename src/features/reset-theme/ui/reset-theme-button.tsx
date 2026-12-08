@@ -1,6 +1,7 @@
 "use client";
 
 import { themeParameter, useChangeTheme } from "@/entities/restyle";
+import { announce } from "@/shared/lib/announce";
 import { Button } from "@/shared/ui";
 
 const framesToWait = 120;
@@ -35,7 +36,10 @@ export function ResetThemeButton({ className, onReset }: Properties) {
       variant="quiet"
       onClick={() => {
         changeTheme(undefined);
-        if (onReset !== undefined) afterThemeLeavesAddress(onReset);
+        afterThemeLeavesAddress(() => {
+          onReset?.();
+          announce("Back to Kent's design.");
+        });
       }}
     >
       Back to Kent&apos;s design

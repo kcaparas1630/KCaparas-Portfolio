@@ -11,6 +11,7 @@ import {
   type AppliedRestyleAnswer,
 } from "@/entities/restyle";
 import { RestyleForm } from "@/features/restyle";
+import { announce } from "@/shared/lib/announce";
 import { usePrefersReducedMotion } from "@/shared/lib/reduced-motion";
 import {
   Accordion,
@@ -68,7 +69,15 @@ export function RestyleDemo() {
         <div ref={formArea}>
           <RestyleForm
             label="Describe a look for these components"
-            onApplied={setApplied}
+            onApplied={(answer) => {
+              setApplied(answer);
+              if (globalThis.matchMedia("(max-width: 900px)").matches) {
+                demo.current?.scrollIntoView({
+                  behavior: prefersReducedMotion ? "auto" : "smooth",
+                  block: "start",
+                });
+              }
+            }}
           />
         </div>
         <div className={styles.side}>
@@ -80,6 +89,7 @@ export function RestyleDemo() {
               onClick={() => {
                 setApplied(undefined);
                 formArea.current?.querySelector("textarea")?.focus();
+                announce("The demo is back to the page's theme.");
               }}
             >
               Reset the demo

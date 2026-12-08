@@ -20,9 +20,10 @@ export function RestyleSection({
     >
       <Heading id="ai-title">Restyle this site</Heading>
       <p className={styles.intro}>
-        Describe a look and Claude picks this site&apos;s colours, typeface,
-        corners and motion. The server checks every value for readable contrast
-        before the page changes, and the words and code stay as they are.
+        Describe a look and Claude picks this site&apos;s colours, body
+        typeface, control corners and motion. The server checks every value for
+        readable contrast before the page changes, and the words and code stay
+        as they are.
       </p>
       <p className={styles.source}>
         Claude Haiku 5.5 answers through one tool built from bottega-ui&apos;s

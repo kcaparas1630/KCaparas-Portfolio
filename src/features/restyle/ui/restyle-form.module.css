@@ -12,6 +12,7 @@
 }
 
 .examplesLabel {
+  flex-basis: 100%;
   color: var(--color-timetable-grey);
   font-size: 14px;
 }
@@ -34,7 +35,14 @@
 }
 
 .left {
-  color: var(--color-timetable-grey);
-  font-size: 14px;
+  color: var(--color-sign-ink);
+  font-size: 15px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .example {
+    min-height: 44px;
+  }
 }

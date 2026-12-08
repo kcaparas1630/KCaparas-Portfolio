@@ -18,28 +18,29 @@ export function LowestContrastCard({ tokens, within = "site" }: Properties) {
     tokens,
     within === "site" ? pairsOnTheSite : pairsInTheComponents,
   );
-
-  if (lowest === undefined) {
-    return (
-      <p className={styles.card}>
-        <span className={styles.ratio}>–</span>
-        <span>The lowest contrast shows here once the colours load.</span>
-      </p>
-    );
-  }
-
-  const passes = lowest.ratio >= contrastWordsNeed;
+  const passes = lowest !== undefined && lowest.ratio >= contrastWordsNeed;
 
   return (
-    <p className={styles.card}>
-      <span className={styles.ratio}>{lowest.ratio.toFixed(2)}:1</span>
-      <span className={styles.verdict} data-passes={passes ? "" : undefined}>
-        {passes ? "Readable: words need 4.5:1" : "Below the 4.5:1 words need"}
-      </span>
-      <span>
-        The lowest contrast here now, {lowest.pair}. The server refuses or fixes
-        a theme with any pair below 4.5:1.
-      </span>
-    </p>
+    <div className={styles.card}>
+      <p className={styles.label}>
+        Lowest contrast {within === "site" ? "on this site" : "in the demo"}
+      </p>
+      <p className={styles.reading}>
+        <span className={styles.ratio}>
+          {lowest === undefined ? "–" : `${lowest.ratio.toFixed(2)}:1`}
+        </span>
+        {lowest !== undefined && (
+          <span className={styles.pair}>{lowest.pair}</span>
+        )}
+      </p>
+      {lowest !== undefined && (
+        <p className={styles.verdict} data-passes={passes ? "" : undefined}>
+          {passes ? "Readable: words need 4.5:1" : "Below the 4.5:1 words need"}
+        </p>
+      )}
+      <p className={styles.note}>
+        The server refuses or fixes a theme with any pair below 4.5:1.
+      </p>
+    </div>
   );
 }

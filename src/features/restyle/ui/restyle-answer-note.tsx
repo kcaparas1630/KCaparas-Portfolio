@@ -103,7 +103,11 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     case "refused": {
       return (
         <>
-          <p>The server would not apply this theme:</p>
+          <p>
+            {answer.refusals.some(({ reason }) => reason.includes(" reads at "))
+              ? "Some words would be too faint to read, so the server would not apply this theme:"
+              : "The server would not apply this theme:"}
+          </p>
           <ul className={styles.refusals}>
             {answer.refusals.map(({ field, reason }) => (
               <li key={`${field} ${reason}`}>
@@ -195,8 +199,8 @@ export function RestyleAnswerNote({ answer, working }: Properties) {
       <div className={styles.message}>
         {state === "idle" && (
           <p>
-            Your prompt goes to Claude. The server checks the theme it sends
-            back before the page changes.
+            Each try uses one of today&apos;s restyles, whatever comes back.
+            Only the look changes: never a word, a link or a line of code.
           </p>
         )}
         {state === "working" && <p>Asking Claude for a theme…</p>}

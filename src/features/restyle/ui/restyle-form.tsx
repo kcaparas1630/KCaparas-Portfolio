@@ -29,6 +29,8 @@ const examplePrompts = [
 function charactersLeft(length: number, limit: number) {
   const left = limit - length;
 
+  if (length === 0) return "";
+
   return left < 0
     ? `${String(-left)} over the limit of ${String(limit)}`
     : `${String(left)} of ${String(limit)} characters left`;
@@ -162,7 +164,7 @@ export function RestyleForm({
           disabled={shut}
         />
       </Field>
-      {!shut && (
+      {!shut && prompt === "" && (
         <div
           className={styles.examples}
           role="group"
