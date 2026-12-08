@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useThemeInUrl } from "@/entities/restyle";
 import { ResetThemeButton } from "@/features/reset-theme";
@@ -15,12 +16,17 @@ function focusMain() {
 }
 
 function useRestyleWorkspaceInView(): boolean {
+  const pathname = usePathname();
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const section = document.getElementById("restyle-workspace");
 
-    if (section === null) return;
+    if (section === null) {
+      setInView(false);
+
+      return;
+    }
 
     const observer = new IntersectionObserver(([entry]) => {
       setInView(entry?.isIntersecting ?? false);
@@ -31,7 +37,7 @@ function useRestyleWorkspaceInView(): boolean {
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return inView;
 }
