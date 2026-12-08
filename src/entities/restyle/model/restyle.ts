@@ -25,11 +25,13 @@ export type RestyleAnswer =
   | { kind: "passed"; theme: Theme; variables: Record<`--${string}`, string> }
   | { kind: "refused"; refusals: ThemeRefusal[] }
   | { kind: "model error" }
+  | { kind: "prompt empty" }
   | { kind: "prompt too long"; promptLength: number }
   | { kind: "limited"; retryAt: string }
   | { kind: "unavailable" };
 
 export interface RefusalCount {
+  field: string;
   reason: string;
   count: number;
 }

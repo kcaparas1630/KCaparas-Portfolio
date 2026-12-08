@@ -36,8 +36,16 @@ describe("the evaluation panel", () => {
     );
 
     expect(evaluation.refusals).toEqual([
-      { reason: "text.colour must be a colour written as #rrggbb", count: 5 },
-      { reason: "border.radius must be a whole number from 0 to 12", count: 1 },
+      {
+        field: "text.colour",
+        reason: "must be a colour written as #rrggbb",
+        count: 5,
+      },
+      {
+        field: "border.radius",
+        reason: "must be a whole number from 0 to 12",
+        count: 1,
+      },
     ]);
   });
 
@@ -50,7 +58,11 @@ describe("the evaluation panel", () => {
       ],
     );
 
-    expect(evaluation.refusals.map((refusal) => refusal.reason)).toEqual([
+    expect(
+      evaluation.refusals.map(
+        (refusal) => `${refusal.field} ${refusal.reason}`,
+      ),
+    ).toEqual([
       "border.radius must be a whole number",
       "motion must be default or reduced",
     ]);

@@ -29,14 +29,13 @@ export function buildRestyleEvaluation(
       "model error": countOf("model error"),
     },
     refusals: refusalCounts
-      .map(({ field, reason, count }) => ({
-        reason: `${field} ${reason}`,
-        count,
-      }))
+      .map(({ field, reason, count }) => ({ field, reason, count }))
       .toSorted(
         (first, second) =>
           second.count - first.count ||
-          first.reason.localeCompare(second.reason),
+          `${first.field} ${first.reason}`.localeCompare(
+            `${second.field} ${second.reason}`,
+          ),
       ),
   };
 }

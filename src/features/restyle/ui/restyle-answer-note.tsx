@@ -10,6 +10,7 @@ const stateNames: Record<NoteState, string> = {
   fixed: "Fixed for contrast",
   refused: "Refused",
   "model error": "Model error",
+  "prompt empty": "Empty",
   "prompt too long": "Too long",
   limited: "Limit reached",
   unavailable: "Switched off",
@@ -64,6 +65,10 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
           put it another way.
         </p>
       );
+    }
+
+    case "prompt empty": {
+      return <p>Describe a look first. Nothing was sent to the model.</p>;
     }
 
     case "prompt too long": {
