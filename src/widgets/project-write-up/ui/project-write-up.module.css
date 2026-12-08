@@ -26,23 +26,23 @@
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-ink-faint);
+  color: var(--color-timetable-grey);
   white-space: nowrap;
 }
 .live {
   color: var(--color-good);
 }
 .broken {
-  color: var(--color-accent);
+  color: var(--color-signal-red);
 }
 .wip {
-  color: var(--color-ink-dim);
+  color: var(--color-sign-ink);
 }
 
 .desc {
   max-width: 40ch;
   margin-top: 16px;
-  color: var(--color-ink-dim);
+  color: var(--color-sign-ink);
   font-size: 22px;
   line-height: 1.4;
 }
@@ -56,10 +56,10 @@
 }
 .prose {
   max-width: 68ch;
-  font-family: var(--font-sans);
+  font-family: var(--font-house);
   font-size: 19px;
   line-height: 1.7;
-  color: var(--color-ink);
+  color: var(--color-sign-ink);
 }
 .prose h2 {
   margin: 56px 0 16px;
@@ -82,18 +82,18 @@
   list-style: decimal;
 }
 .prose li::marker {
-  color: var(--color-accent);
+  color: var(--color-signal-red);
 }
 .prose li + li {
   margin-top: 14px;
 }
 .prose a {
-  color: var(--color-accent);
+  color: var(--color-signal-red);
 }
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.8em;
-  background: var(--color-bg-soft);
+  background: var(--color-stone-ground);
   padding: 0.15em 0.4em;
   border-radius: 4px;
 }
