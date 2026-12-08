@@ -1,15 +1,19 @@
 import { Table, TableBody, TableRow } from "@/shared/ui";
 import {
   restyleLimit,
-  restyleOutcomes,
   type RestyleEvaluation,
   type RestyleOutcome,
 } from "../model/restyle";
 import styles from "./evaluation-panel.module.css";
 
-const outcomeNames: Record<RestyleOutcome, string> = {
-  passed: "Passed the schema and contrast checks",
-  fixed: "Fixed by the server to reach contrast",
+const shownOutcomes = [
+  "passed",
+  "refused",
+  "model error",
+] as const satisfies readonly RestyleOutcome[];
+
+const outcomeNames: Record<(typeof shownOutcomes)[number], string> = {
+  passed: "Passed bottega-ui's theme schema",
   refused: "Refused",
   "model error": "The model gave no usable answer",
 };
@@ -29,7 +33,7 @@ export function EvaluationPanel({
 }: {
   evaluation: RestyleEvaluation;
 }) {
-  const total = restyleOutcomes.reduce(
+  const total = shownOutcomes.reduce(
     (sum, outcome) => sum + evaluation.counts[outcome],
     0,
   );
@@ -46,7 +50,7 @@ export function EvaluationPanel({
           columns={outcomeColumns}
         >
           <TableBody>
-            {restyleOutcomes.map((outcome) => (
+            {shownOutcomes.map((outcome) => (
               <TableRow
                 key={outcome}
                 cells={{
