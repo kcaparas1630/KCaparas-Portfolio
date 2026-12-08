@@ -1,0 +1,19 @@
+.contrast {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 16px 18px;
+  border: 3px solid var(--color-sign-ink);
+  background: var(--color-panel-white);
+  color: var(--color-timetable-grey);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.ratio {
+  color: var(--color-sign-ink);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}

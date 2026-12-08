@@ -1,3 +1,12 @@
 "use client";
 
-export { Button, List, ListRow } from "bottega-ui";
+export {
+  Button,
+  Field,
+  List,
+  ListRow,
+  Table,
+  TableBody,
+  TableRow,
+  Textarea,
+} from "bottega-ui";

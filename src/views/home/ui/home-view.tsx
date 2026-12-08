@@ -1,19 +1,21 @@
 import { featuredProjects } from "@/entities/project";
 import { getProjects } from "@/server/content/projects";
+import { getRestyleEvaluation } from "@/server/restyle";
 import { getCurrentResume } from "@/server/resume";
 import { Workbook } from "@/shared/ui";
 import { BackCover } from "@/widgets/back-cover";
 import { ProjectTimeline } from "@/widgets/project-timeline";
-import { RestyleTeaser } from "@/widgets/restyle-teaser";
+import { RestyleSection } from "@/widgets/restyle-section";
 import { SiteNav } from "@/widgets/site-nav";
 import { WorkbookHero } from "@/widgets/workbook-hero";
 import { Why } from "@/widgets/why";
 import { WorkbookMotion } from "./workbook-motion";
 
 export async function HomeView() {
-  const [projects, resume] = await Promise.all([
+  const [projects, resume, evaluation] = await Promise.all([
     getProjects(),
     getCurrentResume(),
+    getRestyleEvaluation(),
   ]);
 
   return (
@@ -27,7 +29,7 @@ export async function HomeView() {
           hasResume={resume !== undefined}
         />
         <Why />
-        <RestyleTeaser />
+        <RestyleSection evaluation={evaluation} />
         <BackCover />
       </Workbook>
     </main>
