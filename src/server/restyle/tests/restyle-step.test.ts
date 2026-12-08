@@ -1,0 +1,111 @@
+import { decideRestyleStep } from "../restyle-step";
+import type { ModelAnswer } from "../theme-model";
+
+const secrets = { apiKey: "test-key", salt: "daily-salt" };
+
+describe("the order of a restyle", () => {
+  it("answers unavailable before checking the prompt when the model key or salt is missing", () => {
+    expect(
+      decideRestyleStep({
+        stage: "asked",
+        secrets: undefined,
+        prompt: "",
+      }),
+    ).toEqual({ kind: "answer", answer: { kind: "unavailable" } });
+  });
+
+  it("answers an empty prompt before reserving a restyle", () => {
+    expect(
+      decideRestyleStep({ stage: "asked", secrets, prompt: "  " }),
+    ).toEqual({ kind: "answer", answer: { kind: "prompt empty" } });
+  });
+
+  it("answers a prompt that is too long before reserving a restyle", () => {
+    expect(
+      decideRestyleStep({
+        stage: "asked",
+        secrets,
+        prompt: "c".repeat(201),
+      }),
+    ).toEqual({
+      kind: "answer",
+      answer: { kind: "prompt too long", promptLength: 200 },
+    });
+  });
+
+  it("reserves a restyle for an accepted prompt, without the spaces around it", () => {
+    expect(
+      decideRestyleStep({
+        stage: "asked",
+        secrets,
+        prompt: " sunset colours ",
+      }),
+    ).toEqual({
+      kind: "reserve",
+      secrets,
+      prompt: "sunset colours",
+    });
+  });
+
+  it("answers limited without asking the model when the restyle limit refused the reservation", () => {
+    expect(
+      decideRestyleStep({
+        stage: "reserved",
+        secrets,
+        prompt: "sunset colours",
+        reservation: { kind: "limited", retryAt: "2026-12-09T00:00:00.000Z" },
+      }),
+    ).toEqual({
+      kind: "answer",
+      answer: { kind: "limited", retryAt: "2026-12-09T00:00:00.000Z" },
+    });
+  });
+
+  it("answers unavailable without asking the model when the restyle could not be reserved", () => {
+    expect(
+      decideRestyleStep({
+        stage: "reserved",
+        secrets,
+        prompt: "sunset colours",
+        reservation: { kind: "not stored" },
+      }),
+    ).toEqual({ kind: "answer", answer: { kind: "unavailable" } });
+  });
+
+  it("asks the model only once the restyle limit has reserved a restyle", () => {
+    expect(
+      decideRestyleStep({
+        stage: "reserved",
+        secrets,
+        prompt: "sunset colours",
+        reservation: { kind: "reserved", restyleId: "restyle-1" },
+      }),
+    ).toEqual({
+      kind: "ask the model",
+      secrets,
+      prompt: "sunset colours",
+      restyleId: "restyle-1",
+    });
+  });
+
+  it("records the model's restyle outcome on the reserved restyle once the model answers", () => {
+    const answer: ModelAnswer = {
+      kind: "refused",
+      refusals: [{ field: "text.colour", reason: "must be #rrggbb" }],
+    };
+
+    expect(
+      decideRestyleStep({ stage: "answered", restyleId: "restyle-1", answer }),
+    ).toEqual({ kind: "record the outcome", restyleId: "restyle-1", answer });
+  });
+
+  it("gives the visitor the model's answer even when its restyle outcome could not be recorded, since the reservation already counted it", () => {
+    expect(
+      decideRestyleStep({
+        stage: "recorded",
+        stored: false,
+        answer: { kind: "model error" },
+      }),
+    ).toEqual({ kind: "answer", answer: { kind: "model error" } });
+  });
+});

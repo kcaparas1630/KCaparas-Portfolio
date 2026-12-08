@@ -1,57 +1,75 @@
 import "server-only";
-import { count, desc, gte, sql } from "drizzle-orm";
+import { count, desc, eq, gte, sql } from "drizzle-orm";
 import { database } from "@/server/database";
 import { restyle, restyleRefusal } from "@/server/database/schema";
+import { decideRestyleLimit, startOfUtcDay } from "./restyle-limit";
+import type { RestyleReservation } from "./restyle-step";
 import type { ModelAnswer } from "./theme-model";
 import type { OutcomeCount, RefusalReasonCount } from "./restyle-evaluation";
 
-export interface RestyleCounts {
-  visitorRestylesToday: number;
-  siteRestylesToday: number;
+const restyleLimitLock = 7_301_964;
+
+type ReservedOrLimited = Exclude<RestyleReservation, { kind: "not stored" }>;
+
+export async function reserveRestyle(
+  visitor: string,
+  now: Date,
+): Promise<ReservedOrLimited> {
+  return database.transaction(async (transaction) => {
+    await transaction.execute(
+      sql`select pg_advisory_xact_lock(${restyleLimitLock}::bigint)`,
+    );
+
+    const [counts] = await transaction
+      .select({
+        siteRestylesToday: count(),
+        visitorRestylesToday:
+          sql<number>`count(*) filter (where ${restyle.visitor} = ${visitor})`.mapWith(
+            Number,
+          ),
+      })
+      .from(restyle)
+      .where(gte(restyle.createdAt, startOfUtcDay(now)));
+    const limit = decideRestyleLimit({
+      visitorRestylesToday: counts?.visitorRestylesToday ?? 0,
+      siteRestylesToday: counts?.siteRestylesToday ?? 0,
+      now,
+    });
+
+    if (limit.kind === "limited") {
+      return limit;
+    }
+
+    const [row] = await transaction
+      .insert(restyle)
+      .values({ visitor, outcome: "model error" })
+      .returning({ id: restyle.id });
+
+    if (row === undefined) {
+      throw new Error("the reserved restyle was not returned");
+    }
+
+    return { kind: "reserved", restyleId: row.id };
+  });
 }
 
-export async function countRestylesSince(
-  visitor: string,
-  since: Date,
-): Promise<RestyleCounts> {
-  const [row] = await database
-    .select({
-      siteRestylesToday: count(),
-      visitorRestylesToday:
-        sql<number>`count(*) filter (where ${restyle.visitor} = ${visitor})`.mapWith(
-          Number,
-        ),
-    })
-    .from(restyle)
-    .where(gte(restyle.createdAt, since));
-
-  return {
-    visitorRestylesToday: row?.visitorRestylesToday ?? 0,
-    siteRestylesToday: row?.siteRestylesToday ?? 0,
-  };
-}
-
-export async function recordRestyle(
-  visitor: string,
+export async function recordRestyleOutcome(
+  restyleId: string,
   answer: ModelAnswer,
 ): Promise<void> {
   await database.transaction(async (transaction) => {
-    const [row] = await transaction
-      .insert(restyle)
-      .values({ visitor, outcome: answer.kind })
-      .returning({ id: restyle.id });
+    await transaction
+      .update(restyle)
+      .set({ outcome: answer.kind })
+      .where(eq(restyle.id, restyleId));
 
-    if (
-      row === undefined ||
-      answer.kind !== "refused" ||
-      answer.refusals.length === 0
-    ) {
+    if (answer.kind !== "refused" || answer.refusals.length === 0) {
       return;
     }
 
     await transaction.insert(restyleRefusal).values(
       answer.refusals.map(({ field, reason }) => ({
-        restyleId: row.id,
+        restyleId,
         field,
         reason,
       })),

@@ -4,46 +4,108 @@ import Anthropic from "@anthropic-ai/sdk";
 import { headers } from "next/headers";
 import type { RestyleAnswer } from "@/entities/restyle/model/restyle";
 import { environment } from "@/server/environment";
-import { checkPrompt } from "./prompt";
-import { decideRestyleLimit, startOfUtcDay } from "./restyle-limit";
-import { countRestylesSince, recordRestyle } from "./restyle-record";
+import { recordRestyleOutcome, reserveRestyle } from "./restyle-record";
+import {
+  decideRestyleStep,
+  type RestyleProgress,
+  type RestyleReservation,
+} from "./restyle-step";
 import { askForTheme } from "./theme-model";
 import { hashVisitor, readVisitorAddress } from "./visitor";
 
-export async function restyle(prompt: string): Promise<RestyleAnswer> {
-  const { ANTHROPIC_API_KEY: apiKey, RESTYLE_SALT: salt } = environment;
+function describeError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
 
-  if (apiKey === undefined || salt === undefined) {
-    return { kind: "unavailable" };
-  }
-
-  const checked = checkPrompt(prompt);
-
-  if (checked.kind !== "accepted") {
-    return checked;
-  }
-
+async function reserveRestyleForVisitor(
+  salt: string,
+): Promise<RestyleReservation> {
   const now = new Date();
-  const visitor = hashVisitor({
-    salt,
-    now,
-    address: readVisitorAddress(await headers()),
-  });
-  const limit = decideRestyleLimit({
-    ...(await countRestylesSince(visitor, startOfUtcDay(now))),
-    now,
-  });
 
-  if (limit.kind === "limited") {
-    return limit;
+  try {
+    const visitor = hashVisitor({
+      salt,
+      now,
+      address: readVisitorAddress(await headers()),
+    });
+
+    return await reserveRestyle(visitor, now);
+  } catch (error) {
+    console.error(
+      `restyle: could not reserve a restyle: ${describeError(error)}`,
+    );
+
+    return { kind: "not stored" };
   }
+}
 
-  const answer = await askForTheme(
-    new Anthropic({ apiKey, timeout: 20_000, maxRetries: 1 }),
-    checked.prompt,
-  );
+async function recordOutcome(
+  ...outcome: Parameters<typeof recordRestyleOutcome>
+): Promise<boolean> {
+  try {
+    await recordRestyleOutcome(...outcome);
 
-  await recordRestyle(visitor, answer);
+    return true;
+  } catch (error) {
+    console.error(
+      `restyle: could not record a restyle outcome: ${describeError(error)}`,
+    );
 
-  return answer;
+    return false;
+  }
+}
+
+export async function restyle(prompt: unknown): Promise<RestyleAnswer> {
+  const { ANTHROPIC_API_KEY: apiKey, RESTYLE_SALT: salt } = environment;
+  let progress: RestyleProgress = {
+    stage: "asked",
+    secrets:
+      apiKey === undefined || salt === undefined ? undefined : { apiKey, salt },
+    prompt,
+  };
+
+  for (;;) {
+    const step = decideRestyleStep(progress);
+
+    switch (step.kind) {
+      case "answer": {
+        return step.answer;
+      }
+
+      case "reserve": {
+        progress = {
+          stage: "reserved",
+          secrets: step.secrets,
+          prompt: step.prompt,
+          reservation: await reserveRestyleForVisitor(step.secrets.salt),
+        };
+        break;
+      }
+
+      case "ask the model": {
+        progress = {
+          stage: "answered",
+          restyleId: step.restyleId,
+          answer: await askForTheme(
+            new Anthropic({
+              apiKey: step.secrets.apiKey,
+              timeout: 20_000,
+              maxRetries: 1,
+            }),
+            step.prompt,
+          ),
+        };
+        break;
+      }
+
+      case "record the outcome": {
+        progress = {
+          stage: "recorded",
+          stored: await recordOutcome(step.restyleId, step.answer),
+          answer: step.answer,
+        };
+        break;
+      }
+    }
+  }
 }
