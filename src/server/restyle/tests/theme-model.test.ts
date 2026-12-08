@@ -129,6 +129,25 @@ describe("asking the model for a theme", () => {
     });
   });
 
+  it("refuses a theme bottega-ui passes when it breaks a colour pair this site uses", async () => {
+    const claude = fakeClaude(() =>
+      Promise.resolve(
+        answerWith([themeToolCall({ colours: { primary: "#2a3a33" } })]),
+      ),
+    );
+
+    expect(await askForTheme(claude, "deep forest buttons")).toEqual({
+      kind: "refused",
+      refusals: [
+        {
+          field: "colours.primary",
+          reason:
+            "colours.primary #2a3a33 reads at 1.32:1 against text.colour #13261f, and this site's navigation, page tabs and ink buttons need 4.5:1",
+        },
+      ],
+    });
+  });
+
   it("counts an answer without the theme tool as a model error", async () => {
     const claude = fakeClaude(() =>
       Promise.resolve(

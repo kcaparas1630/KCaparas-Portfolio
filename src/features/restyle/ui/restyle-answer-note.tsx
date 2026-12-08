@@ -1,20 +1,28 @@
-import { restyleLimit, type RestyleAnswer } from "@/entities/restyle";
+import type { ThemeRefusal } from "bottega-ui/tokens";
+import {
+  restyleLimit,
+  restyleOutcomeNames,
+  type RestyleAnswer,
+} from "@/entities/restyle";
 import styles from "./restyle-answer-note.module.css";
 
 type NoteState = RestyleAnswer["kind"] | "idle" | "working";
 
 const stateNames: Record<NoteState, string> = {
+  ...restyleOutcomeNames,
   idle: "Ready",
   working: "Working",
-  passed: "Passed",
-  fixed: "Fixed for contrast",
-  refused: "Refused",
-  "model error": "Model error",
   "prompt empty": "Empty",
   "prompt too long": "Too long",
   limited: "Limit reached",
   unavailable: "Switched off",
 };
+
+const countWords = ["no", "one", "two", "three", "four", "five", "six"];
+
+function counted(count: number, one: string, many: string): string {
+  return `${countWords[count] ?? String(count)} ${count === 1 ? one : many}`;
+}
 
 function retryTime(retryAt: string): string {
   const at = new Date(retryAt);
@@ -30,13 +38,27 @@ function retryTime(retryAt: string): string {
   });
 }
 
+function refusalHint(refusals: ThemeRefusal[]): string {
+  const reasons = refusals.map(({ reason }) => reason).join(" ");
+
+  if (reasons.includes(" reads at ")) {
+    return "Ask for more difference between the light and dark colours, or name the colours you want.";
+  }
+
+  if (reasons.includes("font families")) {
+    return "This site offers Barlow, Barlow Condensed and Martian Mono. Name one of them, or leave the typeface out.";
+  }
+
+  return "Describe the look another way.";
+}
+
 function NoteMessage({ answer }: { answer: RestyleAnswer }) {
   switch (answer.kind) {
     case "passed": {
       return (
         <p>
-          The theme passed bottega-ui&apos;s theme schema and its contrast
-          check, and it is applied.
+          The theme passed bottega-ui&apos;s schema and every contrast check,
+          and the page now wears it.
         </p>
       );
     }
@@ -45,12 +67,9 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
       return (
         <>
           <p>
-            The theme passed bottega-ui&apos;s theme schema, but{" "}
-            {answer.fixes.length === 1
-              ? "one colour read"
-              : `${String(answer.fixes.length)} colours read`}{" "}
-            a little under the 4.5:1 contrast words need. bottega-ui moved{" "}
-            {answer.fixes.length === 1 ? "it" : "them"} just far enough:
+            Claude&apos;s theme was close. bottega-ui nudged{" "}
+            {counted(answer.fixes.length, "colour", "colours")} until words read
+            at 4.5:1:
           </p>
           <ul className={styles.fixes}>
             {answer.fixes.map(({ field, from, to }) => (
@@ -76,10 +95,7 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
               </li>
             ))}
           </ul>
-          <p>
-            The rest is as Claude sent it, and the theme is applied with{" "}
-            {answer.fixes.length === 1 ? "this change" : "these changes"}.
-          </p>
+          <p>Everything else is as Claude sent it.</p>
         </>
       );
     }
@@ -102,7 +118,7 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
               </li>
             ))}
           </ul>
-          <p>Nothing changed. Try another prompt.</p>
+          <p>Nothing changed. {refusalHint(answer.refusals)}</p>
         </>
       );
     }
@@ -110,30 +126,35 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     case "model error": {
       return (
         <p>
-          The model did not give a usable answer. Nothing changed. Try again, or
-          put it another way.
+          Claude did not send a usable theme. Nothing changed. Try again, or
+          describe the look another way.
         </p>
       );
     }
 
     case "prompt empty": {
-      return <p>Describe a look first. Nothing was sent to the model.</p>;
+      return <p>Describe a look first. Nothing was sent to Claude.</p>;
     }
 
     case "prompt too long": {
       return (
         <p>
           Your prompt has {answer.promptLength} characters. The limit is{" "}
-          {restyleLimit.promptLength}. Nothing was sent to the model.
+          {restyleLimit.promptLength}. Nothing was sent to Claude.
         </p>
       );
     }
 
     case "limited": {
-      return (
+      return answer.limitHit === "visitor" ? (
         <p>
-          You have used today&apos;s restyles, or the site has. The prompt opens
-          again at {retryTime(answer.retryAt)}.
+          You have used your {restyleLimit.perVisitorPerDay} restyles for today.
+          The prompt opens again at {retryTime(answer.retryAt)}.
+        </p>
+      ) : (
+        <p>
+          The site has had its {restyleLimit.siteWidePerDay} restyles for today.
+          The prompt opens again at {retryTime(answer.retryAt)}.
         </p>
       );
     }
@@ -145,22 +166,21 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
 }
 
 interface Properties {
-  id: string;
   answer: RestyleAnswer | undefined;
   working: boolean;
 }
 
-export function RestyleAnswerNote({ id, answer, working }: Properties) {
+export function RestyleAnswerNote({ answer, working }: Properties) {
   const state: NoteState = working ? "working" : (answer?.kind ?? "idle");
 
   return (
-    <div className={styles.note} id={id} data-state={state} role="status">
+    <div className={styles.note} data-state={state} role="status">
       <span className={styles.state}>{stateNames[state]}</span>
       <div className={styles.message}>
         {state === "idle" && (
           <p>
-            Your prompt goes to Claude. The server checks what comes back before
-            anything changes.
+            Your prompt goes to Claude. The server checks the theme it sends
+            back before the page changes.
           </p>
         )}
         {state === "working" && <p>Asking Claude for a theme…</p>}

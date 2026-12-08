@@ -2,7 +2,11 @@ import "server-only";
 import { count, desc, eq, gte, sql } from "drizzle-orm";
 import { database } from "@/server/database";
 import { restyle, restyleRefusal } from "@/server/database/schema";
-import { decideRestyleLimit, startOfUtcDay } from "./restyle-limit";
+import {
+  decideRestyleLimit,
+  startOfUtcDay,
+  type RestyleLimitDecision,
+} from "./restyle-limit";
 import type { RestyleReservation } from "./restyle-step";
 import type { ModelAnswer } from "./theme-model";
 import type { OutcomeCount, RefusalReasonCount } from "./restyle-evaluation";
@@ -10,6 +14,36 @@ import type { OutcomeCount, RefusalReasonCount } from "./restyle-evaluation";
 const restyleLimitLock = 7_301_964;
 
 type ReservedOrLimited = Exclude<RestyleReservation, { kind: "not stored" }>;
+
+async function restylesToday(
+  reader: Pick<typeof database, "select">,
+  visitor: string,
+  now: Date,
+): Promise<RestyleLimitDecision> {
+  const [counts] = await reader
+    .select({
+      siteRestylesToday: count(),
+      visitorRestylesToday:
+        sql<number>`count(*) filter (where ${restyle.visitor} = ${visitor})`.mapWith(
+          Number,
+        ),
+    })
+    .from(restyle)
+    .where(gte(restyle.createdAt, startOfUtcDay(now)));
+
+  return decideRestyleLimit({
+    visitorRestylesToday: counts?.visitorRestylesToday ?? 0,
+    siteRestylesToday: counts?.siteRestylesToday ?? 0,
+    now,
+  });
+}
+
+export async function readRestyleLimit(
+  visitor: string,
+  now: Date,
+): Promise<RestyleLimitDecision> {
+  return restylesToday(database, visitor, now);
+}
 
 export async function reserveRestyle(
   visitor: string,
@@ -20,21 +54,7 @@ export async function reserveRestyle(
       sql`select pg_advisory_xact_lock(${restyleLimitLock}::bigint)`,
     );
 
-    const [counts] = await transaction
-      .select({
-        siteRestylesToday: count(),
-        visitorRestylesToday:
-          sql<number>`count(*) filter (where ${restyle.visitor} = ${visitor})`.mapWith(
-            Number,
-          ),
-      })
-      .from(restyle)
-      .where(gte(restyle.createdAt, startOfUtcDay(now)));
-    const limit = decideRestyleLimit({
-      visitorRestylesToday: counts?.visitorRestylesToday ?? 0,
-      siteRestylesToday: counts?.siteRestylesToday ?? 0,
-      now,
-    });
+    const limit = await restylesToday(transaction, visitor, now);
 
     if (limit.kind === "limited") {
       return limit;
@@ -49,7 +69,11 @@ export async function reserveRestyle(
       throw new Error("the reserved restyle was not returned");
     }
 
-    return { kind: "reserved", restyleId: row.id };
+    return {
+      kind: "reserved",
+      restyleId: row.id,
+      restylesLeft: limit.restylesLeft - 1,
+    };
   });
 }
 

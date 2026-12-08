@@ -53,11 +53,19 @@ describe("the order of a restyle", () => {
         stage: "reserved",
         secrets,
         prompt: "sunset colours",
-        reservation: { kind: "limited", retryAt: "2026-12-09T00:00:00.000Z" },
+        reservation: {
+          kind: "limited",
+          limitHit: "visitor",
+          retryAt: "2026-12-09T00:00:00.000Z",
+        },
       }),
     ).toEqual({
       kind: "answer",
-      answer: { kind: "limited", retryAt: "2026-12-09T00:00:00.000Z" },
+      answer: {
+        kind: "limited",
+        limitHit: "visitor",
+        retryAt: "2026-12-09T00:00:00.000Z",
+      },
     });
   });
 
@@ -78,13 +86,18 @@ describe("the order of a restyle", () => {
         stage: "reserved",
         secrets,
         prompt: "sunset colours",
-        reservation: { kind: "reserved", restyleId: "restyle-1" },
+        reservation: {
+          kind: "reserved",
+          restyleId: "restyle-1",
+          restylesLeft: 2,
+        },
       }),
     ).toEqual({
       kind: "ask the model",
       secrets,
       prompt: "sunset colours",
       restyleId: "restyle-1",
+      restylesLeft: 2,
     });
   });
 
@@ -95,8 +108,18 @@ describe("the order of a restyle", () => {
     };
 
     expect(
-      decideRestyleStep({ stage: "answered", restyleId: "restyle-1", answer }),
-    ).toEqual({ kind: "record the outcome", restyleId: "restyle-1", answer });
+      decideRestyleStep({
+        stage: "answered",
+        restyleId: "restyle-1",
+        restylesLeft: 2,
+        answer,
+      }),
+    ).toEqual({
+      kind: "record the outcome",
+      restyleId: "restyle-1",
+      restylesLeft: 2,
+      answer,
+    });
   });
 
   it("gives the visitor the model's answer even when its restyle outcome could not be recorded, since the reservation already counted it", () => {
@@ -104,8 +127,26 @@ describe("the order of a restyle", () => {
       decideRestyleStep({
         stage: "recorded",
         stored: false,
+        restylesLeft: 0,
         answer: { kind: "model error" },
       }),
-    ).toEqual({ kind: "answer", answer: { kind: "model error" } });
+    ).toEqual({
+      kind: "answer",
+      answer: { kind: "model error", restylesLeft: 0 },
+    });
+  });
+
+  it("tells the visitor how many restyles they have left today with the model's answer", () => {
+    expect(
+      decideRestyleStep({
+        stage: "recorded",
+        stored: true,
+        restylesLeft: 2,
+        answer: { kind: "refused", refusals: [] },
+      }),
+    ).toEqual({
+      kind: "answer",
+      answer: { kind: "refused", refusals: [], restylesLeft: 2 },
+    });
   });
 });

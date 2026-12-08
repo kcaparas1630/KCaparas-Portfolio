@@ -23,6 +23,10 @@
   white-space: nowrap;
 }
 
+.message {
+  text-wrap: pretty;
+}
+
 .message p {
   margin: 0;
 }

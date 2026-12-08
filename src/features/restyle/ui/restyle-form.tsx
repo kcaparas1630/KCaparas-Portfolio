@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useId,
   useState,
@@ -10,12 +11,19 @@ import {
 import {
   restyleLimit,
   type AppliedRestyleAnswer,
+  type RestyleAllowance,
   type RestyleAnswer,
 } from "@/entities/restyle";
-import { restyle } from "@/server/restyle/actions";
+import { restyle, restyleAllowance } from "@/server/restyle/actions";
 import { Button, Field, Textarea } from "@/shared/ui";
 import { RestyleAnswerNote } from "./restyle-answer-note";
 import styles from "./restyle-form.module.css";
+
+const examplePrompts = [
+  "a seaside ice-cream stand",
+  "a night train timetable, dark and calm",
+  "a botanist's field notebook",
+];
 
 function charactersLeft(length: number, limit: number) {
   const left = limit - length;
@@ -23,6 +31,38 @@ function charactersLeft(length: number, limit: number) {
   return left < 0
     ? `${String(-left)} over the limit of ${String(limit)}`
     : `${String(left)} of ${String(limit)} characters left`;
+}
+
+type ClosedAnswer = Extract<RestyleAnswer, { kind: "limited" | "unavailable" }>;
+
+function closedBy(
+  answer: RestyleAnswer | undefined,
+  allowance: RestyleAllowance | undefined,
+): ClosedAnswer | undefined {
+  if (answer?.kind === "limited" || answer?.kind === "unavailable") {
+    return answer;
+  }
+
+  if (answer === undefined && allowance?.kind !== "open") return allowance;
+
+  return undefined;
+}
+
+function restylesLeftAfter(
+  answer: RestyleAnswer | undefined,
+  allowance: RestyleAllowance | undefined,
+): number | undefined {
+  if (answer !== undefined && "restylesLeft" in answer) {
+    return answer.restylesLeft;
+  }
+
+  return allowance?.kind === "open" ? allowance.restylesLeft : undefined;
+}
+
+function restylesLeftLine(left: number): string {
+  if (left === 0) return "No restyles left today. Your last theme stays.";
+
+  return `${String(left)} of ${String(restyleLimit.perVisitorPerDay)} restyles left today`;
 }
 
 interface Properties {
@@ -36,10 +76,22 @@ export function RestyleForm({
 }: Properties) {
   const [prompt, setPrompt] = useState("");
   const [answer, setAnswer] = useState<RestyleAnswer | undefined>();
+  const [allowance, setAllowance] = useState<RestyleAllowance | undefined>();
   const [working, startWorking] = useTransition();
-  const noteId = useId();
-  const limited = answer?.kind === "limited";
-  const retryAt = answer?.kind === "limited" ? answer.retryAt : undefined;
+  const examplesId = useId();
+  const closed = closedBy(answer, allowance);
+  const restylesLeft = restylesLeftAfter(answer, allowance);
+  const shut = closed !== undefined || restylesLeft === 0;
+  const tooLong = prompt.length > restyleLimit.promptLength;
+  const retryAt = closed?.kind === "limited" ? closed.retryAt : undefined;
+
+  const readAllowance = useCallback(() => {
+    void restyleAllowance().then(setAllowance, () => {
+      setAllowance({ kind: "unavailable" });
+    });
+  }, []);
+
+  useEffect(readAllowance, [readAllowance]);
 
   useEffect(() => {
     if (retryAt === undefined) return;
@@ -47,6 +99,7 @@ export function RestyleForm({
     const timer = setTimeout(
       () => {
         setAnswer(undefined);
+        readAllowance();
       },
       Math.max(0, Date.parse(retryAt) - Date.now()),
     );
@@ -54,10 +107,12 @@ export function RestyleForm({
     return () => {
       clearTimeout(timer);
     };
-  }, [retryAt]);
+  }, [retryAt, readAllowance]);
 
   function sendPrompt(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (tooLong || shut) return;
+
     startWorking(async () => {
       const received = await restyle(prompt);
 
@@ -70,10 +125,7 @@ export function RestyleForm({
 
   return (
     <form className={styles.form} onSubmit={sendPrompt}>
-      <Field
-        label={label}
-        help="A mood, a place, a thing. Claude answers with theme values only."
-      >
+      <Field label={label}>
         <Textarea
           name="prompt"
           rows={2}
@@ -85,22 +137,48 @@ export function RestyleForm({
           onChange={(event) => {
             setPrompt(event.currentTarget.value);
           }}
-          placeholder="a night train timetable, dark and calm"
-          disabled={limited}
-          aria-describedby={noteId}
+          placeholder="A mood, a place or a thing"
+          disabled={shut}
         />
       </Field>
-      <Button
-        className={styles.send}
-        type="submit"
-        variant="primary"
-        loading={working}
-        disabled={limited}
-        forward
-      >
-        Restyle
-      </Button>
-      <RestyleAnswerNote id={noteId} answer={answer} working={working} />
+      {!shut && (
+        <div
+          className={styles.examples}
+          role="group"
+          aria-labelledby={examplesId}
+        >
+          <span className={styles.examplesLabel} id={examplesId}>
+            Or start from
+          </span>
+          {examplePrompts.map((example) => (
+            <Button
+              key={example}
+              className={styles.example}
+              variant="quiet"
+              onClick={() => {
+                setPrompt(example);
+              }}
+            >
+              {example}
+            </Button>
+          ))}
+        </div>
+      )}
+      <div className={styles.send}>
+        <Button
+          type="submit"
+          variant="primary"
+          loading={working}
+          disabled={shut || tooLong}
+          forward
+        >
+          Restyle
+        </Button>
+        {restylesLeft !== undefined && (
+          <span className={styles.left}>{restylesLeftLine(restylesLeft)}</span>
+        )}
+      </div>
+      <RestyleAnswerNote answer={answer ?? closed} working={working} />
     </form>
   );
 }

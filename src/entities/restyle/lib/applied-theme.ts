@@ -1,5 +1,5 @@
 import type { Theme, ThemeFix } from "bottega-ui/tokens";
-import type { AppliedRestyleAnswer } from "../model/restyle";
+import type { AppliedThemeAnswer } from "../model/restyle";
 
 const fixableFields: Record<string, (theme: Theme, colour: string) => Theme> = {
   "text.colour": (theme, colour) => ({
@@ -32,7 +32,7 @@ function applyFix(theme: Theme, { field, to }: ThemeFix): Theme {
   return setColour === undefined ? theme : setColour(theme, to);
 }
 
-export function appliedTheme(answer: AppliedRestyleAnswer): Theme {
+export function appliedTheme(answer: AppliedThemeAnswer): Theme {
   return answer.kind === "fixed"
     ? answer.fixes.reduce(applyFix, answer.theme)
     : answer.theme;

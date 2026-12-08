@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import { themeHref } from "../lib/theme-in-url";
 
-export function useReplaceTheme(): (theme: Theme | undefined) => void {
+export function useChangeTheme(): (theme: Theme | undefined) => void {
   const router = useRouter();
 
   return useCallback(
     (theme: Theme | undefined) => {
-      router.replace(themeHref(globalThis.location.href, theme), {
+      router.push(themeHref(globalThis.location.href, theme), {
         scroll: false,
       });
     },

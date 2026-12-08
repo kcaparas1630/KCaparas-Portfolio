@@ -1,17 +1,41 @@
 "use client";
 
-import { useReplaceTheme } from "@/entities/restyle";
+import { themeParameter, useChangeTheme } from "@/entities/restyle";
 import { Button } from "@/shared/ui";
 
-export function ResetThemeButton({ className }: { className?: string }) {
-  const replaceTheme = useReplaceTheme();
+const framesToWait = 120;
+
+function afterThemeLeavesAddress(then: () => void, framesLeft = framesToWait) {
+  requestAnimationFrame(() => {
+    const stillThemed = new URLSearchParams(globalThis.location.search).has(
+      themeParameter,
+    );
+
+    if (stillThemed && framesLeft > 0) {
+      afterThemeLeavesAddress(then, framesLeft - 1);
+
+      return;
+    }
+
+    requestAnimationFrame(then);
+  });
+}
+
+interface Properties {
+  className?: string | undefined;
+  onReset?: (() => void) | undefined;
+}
+
+export function ResetThemeButton({ className, onReset }: Properties) {
+  const changeTheme = useChangeTheme();
 
   return (
     <Button
       className={className}
       variant="quiet"
       onClick={() => {
-        replaceTheme(undefined);
+        changeTheme(undefined);
+        if (onReset !== undefined) afterThemeLeavesAddress(onReset);
       }}
     >
       Back to Kent&apos;s design

@@ -1,4 +1,7 @@
-import type { RestyleAnswer } from "@/entities/restyle/model/restyle";
+import type {
+  LimitedAnswer,
+  RestyleAnswer,
+} from "@/entities/restyle/model/restyle";
 import { checkPrompt } from "./prompt";
 import type { ModelAnswer } from "./theme-model";
 
@@ -8,8 +11,8 @@ export interface RestyleSecrets {
 }
 
 export type RestyleReservation =
-  | Extract<RestyleAnswer, { kind: "limited" }>
-  | { kind: "reserved"; restyleId: string }
+  | LimitedAnswer
+  | { kind: "reserved"; restyleId: string; restylesLeft: number }
   | { kind: "not stored" };
 
 export type RestyleProgress =
@@ -24,8 +27,18 @@ export type RestyleProgress =
       prompt: string;
       reservation: RestyleReservation;
     }
-  | { stage: "answered"; restyleId: string; answer: ModelAnswer }
-  | { stage: "recorded"; stored: boolean; answer: ModelAnswer };
+  | {
+      stage: "answered";
+      restyleId: string;
+      restylesLeft: number;
+      answer: ModelAnswer;
+    }
+  | {
+      stage: "recorded";
+      stored: boolean;
+      restylesLeft: number;
+      answer: ModelAnswer;
+    };
 
 export type RestyleStep =
   | { kind: "answer"; answer: RestyleAnswer }
@@ -35,18 +48,28 @@ export type RestyleStep =
       secrets: RestyleSecrets;
       prompt: string;
       restyleId: string;
+      restylesLeft: number;
     }
-  | { kind: "record the outcome"; restyleId: string; answer: ModelAnswer };
+  | {
+      kind: "record the outcome";
+      restyleId: string;
+      restylesLeft: number;
+      answer: ModelAnswer;
+    };
 
 export function decideRestyleStep(progress: RestyleProgress): RestyleStep {
   if (progress.stage === "recorded") {
-    return { kind: "answer", answer: progress.answer };
+    return {
+      kind: "answer",
+      answer: { ...progress.answer, restylesLeft: progress.restylesLeft },
+    };
   }
 
   if (progress.stage === "answered") {
     return {
       kind: "record the outcome",
       restyleId: progress.restyleId,
+      restylesLeft: progress.restylesLeft,
       answer: progress.answer,
     };
   }
@@ -61,6 +84,7 @@ export function decideRestyleStep(progress: RestyleProgress): RestyleStep {
           secrets: progress.secrets,
           prompt: progress.prompt,
           restyleId: reservation.restyleId,
+          restylesLeft: reservation.restylesLeft,
         };
       }
 

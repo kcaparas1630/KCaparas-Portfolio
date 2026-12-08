@@ -1,13 +1,18 @@
 import { themeVariables, type Theme } from "bottega-ui/tokens";
 import { themeFontFamilies } from "../model/restyle";
+import { siteContrastRefusals } from "./site-contrast";
 
 export const themeParameter = "theme";
 
 const longestThemeInUrl = 1024;
 const base64url = /^[\w-]+$/;
 
-function isTheme(value: unknown): value is Theme {
-  return themeVariables(value, { fontFamilies: themeFontFamilies }).accepted;
+function isSiteTheme(value: unknown): value is Theme {
+  const checked = themeVariables(value, { fontFamilies: themeFontFamilies });
+
+  return (
+    checked.accepted && siteContrastRefusals(checked.variables).length === 0
+  );
 }
 
 export function encodeTheme(theme: Theme): string {
@@ -54,5 +59,5 @@ export function decodeTheme(value: string): Theme | undefined {
 
   const read = readJson(value);
 
-  return isTheme(read) ? read : undefined;
+  return isSiteTheme(read) ? read : undefined;
 }

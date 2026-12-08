@@ -1,18 +1,15 @@
 import { Table, TableBody, TableRow } from "@/shared/ui";
 import {
   restyleLimit,
+  restyleOutcomeNames,
   restyleOutcomes,
   type RestyleEvaluation,
-  type RestyleOutcome,
 } from "../model/restyle";
 import styles from "./evaluation-panel.module.css";
 
-const outcomeNames: Record<RestyleOutcome, string> = {
-  passed: "Passed bottega-ui's theme schema and contrast check",
-  fixed: "Fixed for contrast",
-  refused: "Refused",
-  "model error": "The model gave no usable answer",
-};
+function plural(count: number, one: string, many: string): string {
+  return `${String(count)} ${count === 1 ? one : many}`;
+}
 
 const outcomeColumns = [
   { id: "outcome", label: "Restyle outcome" },
@@ -30,38 +27,55 @@ function EvaluationTables({ evaluation }: { evaluation: RestyleEvaluation }) {
     0,
   );
 
+  if (total === 0) {
+    return (
+      <p className={styles.lead}>
+        No restyle has reached Claude yet. The first one will be counted here.
+      </p>
+    );
+  }
+
+  const { passed, fixed, refused } = evaluation.counts;
+
   return (
-    <div className={styles.tables}>
-      <Table
-        caption="Restyles that reached the model"
-        description={`${String(total)} in all. No prompt is stored or shown.`}
-        columns={outcomeColumns}
-      >
-        <TableBody>
-          {restyleOutcomes.map((outcome) => (
-            <TableRow
-              key={outcome}
-              cells={{
-                outcome: outcomeNames[outcome],
-                count: evaluation.counts[outcome],
-              }}
-            />
-          ))}
-        </TableBody>
-      </Table>
-      <Table
-        caption="Refusals, grouped"
-        description="Each reason the server gave, and how often."
-        empty="No restyle has been refused yet."
-        columns={refusalColumns}
-      >
-        <TableBody>
-          {evaluation.refusals.map(({ field, reason, count }) => (
-            <TableRow key={`${field} ${reason}`} cells={{ reason, count }} />
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+    <>
+      <p className={styles.lead}>
+        {plural(total, "restyle has", "restyles have")} reached Claude.{" "}
+        {String(passed + fixed)} changed the page, {String(fixed)} of them after
+        a contrast fix, and {String(refused)} the server refused.
+      </p>
+      <div className={styles.tables}>
+        <Table
+          caption="Restyles that reached Claude"
+          description="No prompt is stored or shown."
+          columns={outcomeColumns}
+        >
+          <TableBody>
+            {restyleOutcomes.map((outcome) => (
+              <TableRow
+                key={outcome}
+                cells={{
+                  outcome: restyleOutcomeNames[outcome],
+                  count: evaluation.counts[outcome],
+                }}
+              />
+            ))}
+          </TableBody>
+        </Table>
+        <Table
+          caption="Refusals, grouped"
+          description="Each reason the server gave, and how often."
+          empty="No restyle has been refused yet."
+          columns={refusalColumns}
+        >
+          <TableBody>
+            {evaluation.refusals.map(({ field, reason, count }) => (
+              <TableRow key={`${field} ${reason}`} cells={{ reason, count }} />
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </>
   );
 }
 
@@ -71,7 +85,11 @@ export function EvaluationPanel({
   evaluation: RestyleEvaluation | undefined;
 }) {
   return (
-    <section className={styles.panel} aria-labelledby="evaluation-title">
+    <section
+      className={styles.panel}
+      id="evaluation"
+      aria-labelledby="evaluation-title"
+    >
       <h3 className={styles.title} id="evaluation-title">
         Every restyle, counted
       </h3>

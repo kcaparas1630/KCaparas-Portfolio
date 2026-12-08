@@ -46,6 +46,11 @@ export function ProjectWriteUp({ project, children, restyleDemo }: Properties) {
               source →
             </TextLink>
           )}
+          {restyleDemo !== undefined && (
+            <TextLink href="#restyle-demo" native>
+              restyle the components ↓
+            </TextLink>
+          )}
         </div>
       </div>
 

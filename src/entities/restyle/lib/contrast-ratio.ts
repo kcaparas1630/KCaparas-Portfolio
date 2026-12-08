@@ -1,6 +1,6 @@
 const sixDigitHex = /^#[\da-f]{6}$/i;
 
-function luminanceOf(colour: string): number {
+export function luminanceOf(colour: string): number {
   const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((start) => {
     const share = Number.parseInt(colour.slice(start, start + 2), 16) / 255;
 

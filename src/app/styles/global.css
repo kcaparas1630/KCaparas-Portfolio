@@ -21,6 +21,7 @@
 }
 
 :root {
+  --color-gutter: #1c2b25;
   /* transitions.dev motion tokens, the timing source for every animation */
   --duration-stagger: 40ms;
   --duration-fast: 250ms;
@@ -49,7 +50,7 @@ html {
 
 body {
   margin: 0;
-  background: #1c2b25;
+  background: var(--color-gutter);
   color: var(--color-sign-ink);
   font-family: var(--font-house);
   font-size: 15px;

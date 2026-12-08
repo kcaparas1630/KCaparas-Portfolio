@@ -2,9 +2,17 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { headers } from "next/headers";
-import type { RestyleAnswer } from "@/entities/restyle/model/restyle";
+import type {
+  RestyleAllowance,
+  RestyleAnswer,
+} from "@/entities/restyle/model/restyle";
 import { environment } from "@/server/environment";
-import { recordRestyleOutcome, reserveRestyle } from "./restyle-record";
+import {
+  readRestyleLimit,
+  recordRestyleOutcome,
+  reserveRestyle,
+} from "./restyle-record";
+import { allowanceFrom } from "./restyle-limit";
 import {
   decideRestyleStep,
   type RestyleProgress,
@@ -17,19 +25,43 @@ function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+async function visitorHash(salt: string, now: Date): Promise<string> {
+  return hashVisitor({
+    salt,
+    now,
+    address: readVisitorAddress(await headers()),
+  });
+}
+
+export async function restyleAllowance(): Promise<RestyleAllowance> {
+  const salt = environment.RESTYLE_SALT;
+
+  if (environment.ANTHROPIC_API_KEY === undefined || salt === undefined) {
+    return { kind: "unavailable" };
+  }
+
+  const now = new Date();
+
+  try {
+    return allowanceFrom(
+      await readRestyleLimit(await visitorHash(salt, now), now),
+    );
+  } catch (error) {
+    console.error(
+      `restyle: could not read the restyle limit: ${describeError(error)}`,
+    );
+
+    return { kind: "unavailable" };
+  }
+}
+
 async function reserveRestyleForVisitor(
   salt: string,
 ): Promise<RestyleReservation> {
   const now = new Date();
 
   try {
-    const visitor = hashVisitor({
-      salt,
-      now,
-      address: readVisitorAddress(await headers()),
-    });
-
-    return await reserveRestyle(visitor, now);
+    return await reserveRestyle(await visitorHash(salt, now), now);
   } catch (error) {
     console.error(
       `restyle: could not reserve a restyle: ${describeError(error)}`,
@@ -86,6 +118,7 @@ export async function restyle(prompt: unknown): Promise<RestyleAnswer> {
         progress = {
           stage: "answered",
           restyleId: step.restyleId,
+          restylesLeft: step.restylesLeft,
           answer: await askForTheme(
             new Anthropic({
               apiKey: step.secrets.apiKey,
@@ -102,6 +135,7 @@ export async function restyle(prompt: unknown): Promise<RestyleAnswer> {
         progress = {
           stage: "recorded",
           stored: await recordOutcome(step.restyleId, step.answer),
+          restylesLeft: step.restylesLeft,
           answer: step.answer,
         };
         break;

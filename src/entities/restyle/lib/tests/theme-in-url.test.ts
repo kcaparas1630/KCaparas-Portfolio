@@ -52,6 +52,12 @@ describe("a theme in the URL", () => {
     expect(decodeTheme(tampered)).toBeUndefined();
   });
 
+  it("gives no theme for a link whose colours break a pair this site uses, so a hand-made link cannot dim the navigation", () => {
+    expect(
+      decodeTheme(encodeTheme({ colours: { primary: "#2a3a33" } })),
+    ).toBeUndefined();
+  });
+
   it("gives no theme for a value longer than any theme needs", () => {
     const padded = btoa(
       `{"text":{"colour":"#1a1a2e"}${" ".repeat(3000)}}`,

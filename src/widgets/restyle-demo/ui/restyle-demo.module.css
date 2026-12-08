@@ -81,3 +81,8 @@
     padding: 14px;
   }
 }
+
+.section .tokens h3 {
+  font-family: var(--font-house);
+  line-height: normal;
+}

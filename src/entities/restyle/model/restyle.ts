@@ -17,6 +17,13 @@ export const themeFontFamilies = {
   "Martian Mono": '"Martian Mono", ui-monospace, monospace',
 } as const;
 
+export const kentColours = {
+  "--color-sign-ink": "#13261f",
+  "--color-stone-ground": "#e6ece8",
+  "--color-panel-white": "#fdfdfb",
+  "--color-line-yellow": "#f5c400",
+} as const;
+
 export const restyleOutcomes = [
   "passed",
   "fixed",
@@ -26,12 +33,19 @@ export const restyleOutcomes = [
 
 export type RestyleOutcome = (typeof restyleOutcomes)[number];
 
+export const restyleOutcomeNames: Record<RestyleOutcome, string> = {
+  passed: "Passed",
+  fixed: "Fixed for contrast",
+  refused: "Refused",
+  "model error": "Model error",
+};
+
 export type ThemeVariableValues = Extract<
   ThemeVariables,
   { accepted: true }
 >["variables"];
 
-export type RestyleAnswer =
+export type ThemeAnswer =
   | { kind: "passed"; theme: Theme; variables: ThemeVariableValues }
   | {
       kind: "fixed";
@@ -40,11 +54,32 @@ export type RestyleAnswer =
       fixes: ThemeFix[];
     }
   | { kind: "refused"; refusals: ThemeRefusal[] }
-  | { kind: "model error" }
+  | { kind: "model error" };
+
+export type RestyleLimitHit = "visitor" | "site";
+
+export interface LimitedAnswer {
+  kind: "limited";
+  limitHit: RestyleLimitHit;
+  retryAt: string;
+}
+
+export type RestyleAnswer =
+  | (ThemeAnswer & { restylesLeft: number })
   | { kind: "prompt empty" }
   | { kind: "prompt too long"; promptLength: number }
-  | { kind: "limited"; retryAt: string }
+  | LimitedAnswer
   | { kind: "unavailable" };
+
+export type RestyleAllowance =
+  | { kind: "open"; restylesLeft: number }
+  | LimitedAnswer
+  | { kind: "unavailable" };
+
+export type AppliedThemeAnswer = Extract<
+  ThemeAnswer,
+  { kind: "passed" | "fixed" }
+>;
 
 export type AppliedRestyleAnswer = Extract<
   RestyleAnswer,

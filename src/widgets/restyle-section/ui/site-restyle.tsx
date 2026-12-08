@@ -1,53 +1,65 @@
 "use client";
 
+import { useRef } from "react";
 import {
   appliedTheme,
-  TextContrast,
   LiveTokensTable,
+  LowestContrastCard,
+  useChangeTheme,
   useLiveTokens,
-  useReplaceTheme,
   useThemeInUrl,
 } from "@/entities/restyle";
 import { ResetThemeButton } from "@/features/reset-theme";
 import { RestyleForm } from "@/features/restyle";
 import { ShareThemeButton } from "@/features/share-theme";
+import { Accordion, AccordionItem } from "@/shared/ui";
 import styles from "./restyle-section.module.css";
 
 const wholeSite = () => document.documentElement;
 
 export function SiteRestyle() {
-  const replaceTheme = useReplaceTheme();
+  const changeTheme = useChangeTheme();
   const theme = useThemeInUrl();
   const tokens = useLiveTokens(wholeSite);
+  const formArea = useRef<HTMLDivElement>(null);
 
   return (
     <div className={styles.workspace}>
-      <RestyleForm
-        label="Describe a look for this site"
-        onApplied={(answer) => {
-          replaceTheme(appliedTheme(answer));
-        }}
-      />
+      <div ref={formArea}>
+        <RestyleForm
+          label="Describe a look for this site"
+          onApplied={(answer) => {
+            changeTheme(appliedTheme(answer));
+          }}
+        />
+      </div>
       <div className={styles.side}>
-        <TextContrast tokens={tokens} />
+        <LowestContrastCard tokens={tokens} />
         {theme !== undefined && (
           <div className={styles.actions}>
             <p className={styles.applied}>
-              This restyle is in the address, and links on the site keep it.
+              The restyle lives in the address. Links on the site keep it, and
+              Back undoes it.
             </p>
             <ShareThemeButton />
-            <ResetThemeButton />
+            <ResetThemeButton
+              onReset={() => {
+                formArea.current?.querySelector("textarea")?.focus();
+              }}
+            />
           </div>
         )}
       </div>
-      <div className={styles.tokens}>
-        <LiveTokensTable
-          tokens={tokens}
-          theme={theme}
-          caption="Live tokens"
-          defaultThemeName="Kent's design"
-        />
-      </div>
+      <Accordion className={styles.tokens} headingLevel={3}>
+        <AccordionItem value="tokens" title="Show the live tokens">
+          <LiveTokensTable
+            tokens={tokens}
+            theme={theme}
+            caption="Live tokens"
+            defaultThemeName="Kent's design"
+          />
+        </AccordionItem>
+      </Accordion>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import {
   restyleLimit,
-  type RestyleAnswer,
+  type LimitedAnswer,
+  type RestyleAllowance,
 } from "@/entities/restyle/model/restyle";
 
 export interface RestylesToday {
@@ -10,7 +11,7 @@ export interface RestylesToday {
 }
 
 export type RestyleLimitDecision =
-  { kind: "allowed" } | Extract<RestyleAnswer, { kind: "limited" }>;
+  { kind: "allowed"; restylesLeft: number } | LimitedAnswer;
 
 export function startOfUtcDay(now: Date, daysAhead = 0): Date {
   return new Date(
@@ -27,12 +28,24 @@ export function decideRestyleLimit({
   siteRestylesToday,
   now,
 }: RestylesToday): RestyleLimitDecision {
-  if (
-    visitorRestylesToday < restyleLimit.perVisitorPerDay &&
-    siteRestylesToday < restyleLimit.siteWidePerDay
-  ) {
-    return { kind: "allowed" };
+  const visitorLeft = restyleLimit.perVisitorPerDay - visitorRestylesToday;
+  const siteLeft = restyleLimit.siteWidePerDay - siteRestylesToday;
+
+  if (visitorLeft > 0 && siteLeft > 0) {
+    return { kind: "allowed", restylesLeft: Math.min(visitorLeft, siteLeft) };
   }
 
-  return { kind: "limited", retryAt: startOfUtcDay(now, 1).toISOString() };
+  return {
+    kind: "limited",
+    limitHit: visitorLeft > 0 ? "site" : "visitor",
+    retryAt: startOfUtcDay(now, 1).toISOString(),
+  };
+}
+
+export function allowanceFrom(
+  decision: RestyleLimitDecision,
+): RestyleAllowance {
+  return decision.kind === "allowed"
+    ? { kind: "open", restylesLeft: decision.restylesLeft }
+    : decision;
 }

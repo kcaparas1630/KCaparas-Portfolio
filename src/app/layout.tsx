@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { ThemeFromUrl } from "@/entities/restyle";
 import { SITE_URL } from "@/server/environment";
+import { RestyleNotice } from "@/widgets/restyle-notice";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 import "@fontsource/barlow/400.css";
 import "@fontsource/barlow/600.css";
@@ -49,6 +50,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <ThemeFromUrl />
         </Suspense>
         {children}
+        <Suspense fallback={null}>
+          <RestyleNotice />
+        </Suspense>
       </body>
     </html>
   );

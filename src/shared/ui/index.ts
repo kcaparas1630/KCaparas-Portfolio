@@ -1,4 +1,6 @@
 export {
+  Accordion,
+  AccordionItem,
   Button,
   Checkbox,
   Field,

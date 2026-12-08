@@ -1,7 +1,15 @@
 .intro {
   max-width: 58ch;
-  margin: 18px 0 32px;
+  margin: 18px 0 10px;
   font-size: 19px;
+  text-wrap: pretty;
+}
+
+.source {
+  max-width: 64ch;
+  margin: 0 0 32px;
+  color: var(--color-timetable-grey);
+  font-size: 15px;
 }
 
 .workspace {
