@@ -1,4 +1,7 @@
-import { restyleLimit, type RestyleAnswer } from "@/entities/restyle";
+import {
+  restyleLimit,
+  type RestyleAnswer,
+} from "@/entities/restyle/model/restyle";
 
 export type PromptCheck =
   | { kind: "accepted"; prompt: string }

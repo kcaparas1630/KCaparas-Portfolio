@@ -8,7 +8,10 @@ import {
   type Theme,
   type ThemeVariables,
 } from "bottega-ui/tokens";
-import { themeFontFamilies, type RestyleAnswer } from "@/entities/restyle";
+import {
+  themeFontFamilies,
+  type RestyleAnswer,
+} from "@/entities/restyle/model/restyle";
 
 export interface ThemeModel {
   messages: {

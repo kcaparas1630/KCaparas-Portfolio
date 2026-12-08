@@ -2,7 +2,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { headers } from "next/headers";
-import type { RestyleAnswer } from "@/entities/restyle";
+import type { RestyleAnswer } from "@/entities/restyle/model/restyle";
 import { environment } from "@/server/environment";
 import { checkPrompt } from "./prompt";
 import { decideRestyleLimit, startOfUtcDay } from "./restyle-limit";

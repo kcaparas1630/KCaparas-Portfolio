@@ -1,4 +1,7 @@
-import type { RestyleEvaluation, RestyleOutcome } from "@/entities/restyle";
+import type {
+  RestyleEvaluation,
+  RestyleOutcome,
+} from "@/entities/restyle/model/restyle";
 
 export interface OutcomeCount {
   outcome: RestyleOutcome;

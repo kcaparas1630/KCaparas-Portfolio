@@ -1,5 +1,5 @@
 import "server-only";
-import type { RestyleEvaluation } from "@/entities/restyle";
+import type { RestyleEvaluation } from "@/entities/restyle/model/restyle";
 import { buildRestyleEvaluation } from "./restyle-evaluation";
 import { countRefusalReasons, countRestyleOutcomes } from "./restyle-record";
 
