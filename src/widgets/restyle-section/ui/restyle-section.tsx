@@ -6,7 +6,7 @@ import { SiteRestyle } from "./site-restyle";
 export function RestyleSection({
   evaluation,
 }: {
-  evaluation: RestyleEvaluation;
+  evaluation: RestyleEvaluation | undefined;
 }) {
   return (
     <WorkbookPage
