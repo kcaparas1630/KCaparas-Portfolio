@@ -81,7 +81,7 @@ What the server says back to one restyle: passed, fixed, refused, model error, p
 _Avoid_: Restyle reply, restyle response
 
 **Fix**:
-One colour bottega-ui moved in a theme because its words read a little under WCAG AA contrast: the field, the colour the model sent and the colour it became. A fixed theme is applied, and shared, with its fixes.
+One colour moved in a theme so its words read at WCAG AA contrast: the field, the colour the model sent or left as the default, and the colour it became. bottega-ui makes the fixes for its components; the server makes them for this site's navigation and for colours the model left out. A fixed theme is applied, and shared, with its fixes.
 _Avoid_: Correction, adjustment
 
 **Refusal**:

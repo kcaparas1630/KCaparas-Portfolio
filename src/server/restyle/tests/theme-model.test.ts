@@ -87,7 +87,7 @@ describe("asking the model for a theme", () => {
     });
   });
 
-  it("refuses a theme whose words cannot be read, naming each pair and its contrast", async () => {
+  it("refuses a theme whose words still cannot be read after the second try, naming each pair and its contrast", async () => {
     const claude = fakeClaude(() =>
       Promise.resolve(
         answerWith([themeToolCall({ text: { mutedColour: "#aaaaaa" } })]),
@@ -129,23 +129,58 @@ describe("asking the model for a theme", () => {
     });
   });
 
-  it("refuses a theme bottega-ui passes when it breaks a colour pair this site uses", async () => {
+  it("fixes a primary colour this site's navigation could not read, instead of refusing the theme", async () => {
     const claude = fakeClaude(() =>
       Promise.resolve(
-        answerWith([themeToolCall({ colours: { primary: "#2a3a33" } })]),
+        answerWith([
+          themeToolCall({
+            text: { colour: "#9dff3a" },
+            background: { page: "#0b0f0a", panel: "#111a10" },
+            colours: { primary: "#9dff3a" },
+          }),
+        ]),
       ),
     );
 
-    expect(await askForTheme(claude, "deep forest buttons")).toEqual({
-      kind: "refused",
-      refusals: [
-        {
-          field: "colours.primary",
-          reason:
-            "colours.primary #2a3a33 reads at 1.32:1 against text.colour #13261f, and this site's navigation, page tabs and ink buttons need 4.5:1",
-        },
-      ],
+    const answer = await askForTheme(claude, "a retro terminal");
+    const fixes = answer.kind === "fixed" ? answer.fixes : [];
+    const primary =
+      answer.kind === "fixed" ? answer.theme.colours?.primary : "";
+
+    expect(answer.kind).toBe("fixed");
+    expect(primary).not.toBe("#9dff3a");
+    expect(fixes).toContainEqual({
+      field: "colours.primary",
+      from: "#9dff3a",
+      to: primary,
     });
+  });
+
+  it("gives the model the refusals and one more try, and applies a theme that then passes", async () => {
+    const answers = [
+      { text: { mutedColour: "#aaaaaa" } },
+      { text: { mutedColour: "#555555" } },
+    ];
+    const claude = fakeClaude(() =>
+      Promise.resolve(answerWith([themeToolCall(answers.shift())])),
+    );
+
+    expect(await askForTheme(claude, "faint pencil notes")).toEqual({
+      kind: "passed",
+      theme: { text: { mutedColour: "#555555" } },
+      variables: { "--color-timetable-grey": "#555555" },
+    });
+    expect(claude.requests).toHaveLength(2);
+    expect(JSON.stringify(claude.requests[1]?.messages.at(-1))).toContain(
+      "text.mutedColour #aaaaaa reads at 1.95:1",
+    );
+    expect(claude.requests[1]?.messages.at(-1)?.content).toEqual([
+      expect.objectContaining({
+        type: "tool_result",
+        tool_use_id: "toolu_test",
+        is_error: true,
+      }),
+    ]);
   });
 
   it("counts an answer without the theme tool as a model error", async () => {

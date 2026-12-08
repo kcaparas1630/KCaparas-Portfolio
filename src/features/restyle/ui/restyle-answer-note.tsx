@@ -54,9 +54,9 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
       return (
         <>
           <p>
-            Claude&apos;s theme was close. bottega-ui nudged{" "}
-            {counted(answer.fixes.length, "colour", "colours")} until words read
-            at 4.5:1:
+            Claude&apos;s theme was close. The site moved{" "}
+            {counted(answer.fixes.length, "colour", "colours")} so every word
+            reads at 4.5:1:
           </p>
           <ul className={styles.fixes}>
             {answer.fixes.map(({ field, from, to }) => (
@@ -192,10 +192,18 @@ export function RestyleAnswerNote({ answer, working }: Properties) {
       <span className={styles.state}>{stateNames[state]}</span>
       <div className={styles.message}>
         {state === "idle" && (
-          <p>
-            Each try uses one of today&apos;s restyles, whatever comes back.
-            Only the look changes: never a word, a link or a line of code.
-          </p>
+          <>
+            <p>
+              Describe a mood, a place or the colours you want. Claude picks the
+              page, panel, text, highlight and red accent colours, how round the
+              corners are, and one of three typefaces: Barlow, Barlow Condensed
+              or Martian Mono. Colours too faint to read are adjusted for you.
+            </p>
+            <p>
+              Each try uses one of today&apos;s restyles. Only the look changes:
+              never a word, a link or a line of code.
+            </p>
+          </>
         )}
         {state === "working" && <p>Asking Claude for a theme…</p>}
         {!working && answer !== undefined && <NoteMessage answer={answer} />}
