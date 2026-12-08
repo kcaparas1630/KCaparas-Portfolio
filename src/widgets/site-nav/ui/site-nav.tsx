@@ -9,6 +9,7 @@ import styles from "./site-nav.module.css";
 const PAGES = [
   { href: "/", label: "Kent Caparas" },
   { href: "/projects", label: "Work" },
+  { href: "/restyle", label: "Restyle" },
   { href: RESUME_HREF, label: "Résumé" },
 ];
 
