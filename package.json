@@ -84,7 +84,7 @@
       "<rootDir>/scripts"
     ],
     "transform": {
-      "^.+\\.(t|j)sx?$": [
+      "^.+\\.m?(t|j)sx?$": [
         "@swc/jest",
         {
           "jsc": {
@@ -101,8 +101,12 @@
       ]
     },
     "moduleNameMapper": {
-      "^@/(.*)$": "<rootDir>/src/$1"
-    }
+      "^@/(.*)$": "<rootDir>/src/$1",
+      "^bottega-ui/tokens$": "<rootDir>/node_modules/bottega-ui/dist/tokens/index.mjs"
+    },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!bottega-ui/)"
+    ]
   },
   "lint-staged": {
     "*": "prettier --write --ignore-unknown",

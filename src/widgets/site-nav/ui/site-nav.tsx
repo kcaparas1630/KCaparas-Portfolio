@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { RESUME_HREF } from "@/entities/resume";
 import { EMAIL_HREF } from "@/shared/lib/contact";
+import { SiteLink } from "@/shared/ui";
 import styles from "./site-nav.module.css";
 
 const PAGES = [
@@ -22,7 +22,7 @@ export function SiteNav() {
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main">
         {PAGES.map(({ href, label }) => (
-          <Link
+          <SiteLink
             key={href}
             className={
               href === "/" ? [styles.link, styles.brand].join(" ") : styles.link
@@ -32,7 +32,7 @@ export function SiteNav() {
           >
             {label}
             {href === "/" && <span className={styles.dot}>.</span>}
-          </Link>
+          </SiteLink>
         ))}
         <a className={[styles.link, styles.email].join(" ")} href={EMAIL_HREF}>
           Email →
