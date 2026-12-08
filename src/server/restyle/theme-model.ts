@@ -2,12 +2,7 @@ import type {
   Message,
   MessageCreateParamsNonStreaming,
 } from "@anthropic-ai/sdk/resources/messages";
-import {
-  themeSchema,
-  themeVariables,
-  type Theme,
-  type ThemeVariables,
-} from "bottega-ui/tokens";
+import { themeSchema, themeVariables, type Theme } from "bottega-ui/tokens";
 import {
   themeFontFamilies,
   type RestyleAnswer,
@@ -40,11 +35,8 @@ function escapePrompt(prompt: string): string {
     .replaceAll(">", "&gt;");
 }
 
-function isAcceptedTheme(
-  input: unknown,
-  checked: ThemeVariables,
-): input is Theme {
-  return checked.accepted;
+function isTheme(input: unknown): input is Theme {
+  return themeVariables(input, { fontFamilies: themeFontFamilies }).accepted;
 }
 
 export async function askForTheme(
@@ -93,7 +85,7 @@ export async function askForTheme(
     return { kind: "refused", refusals: checked.refusals };
   }
 
-  if (!isAcceptedTheme(call.input, checked)) {
+  if (!isTheme(call.input)) {
     return { kind: "model error" };
   }
 
