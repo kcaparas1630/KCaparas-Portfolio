@@ -2,7 +2,7 @@
 
 import {
   TextContrast,
-  ThemeTokens,
+  LiveTokensTable,
   useLiveTokens,
   useReplaceTheme,
   useThemeInUrl,
@@ -40,7 +40,7 @@ export function SiteRestyle() {
         )}
       </div>
       <div className={styles.tokens}>
-        <ThemeTokens
+        <LiveTokensTable
           tokens={tokens}
           theme={theme}
           caption="Live tokens"

@@ -5,7 +5,7 @@ import {
   applyThemeVariables,
   removeMotionVariables,
   TextContrast,
-  ThemeTokens,
+  LiveTokensTable,
   useLiveTokens,
   type PassedRestyleAnswer,
 } from "@/entities/restyle";
@@ -94,7 +94,7 @@ export function RestyleDemo() {
           <ListRow title="Canada Line" detail="Platform 2" value="09:20" />
         </List>
       </div>
-      <ThemeTokens
+      <LiveTokensTable
         tokens={tokens}
         theme={passed?.theme}
         caption="Live tokens in the demo"

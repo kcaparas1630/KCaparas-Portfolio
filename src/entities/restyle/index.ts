@@ -21,4 +21,4 @@ export { useThemeInUrl } from "./model/use-theme-in-url";
 export { EvaluationPanel } from "./ui/evaluation-panel";
 export { TextContrast } from "./ui/text-contrast";
 export { ThemeFromUrl } from "./ui/theme-from-url";
-export { ThemeTokens } from "./ui/theme-tokens";
+export { LiveTokensTable } from "./ui/live-tokens-table";

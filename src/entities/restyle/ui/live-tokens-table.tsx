@@ -1,7 +1,7 @@
 import type { Theme } from "bottega-ui/tokens";
 import { Table, TableBody, TableRow } from "@/shared/ui";
 import { themeTokens, type LiveTokens } from "../model/use-live-tokens";
-import styles from "./theme-tokens.module.css";
+import styles from "./live-tokens-table.module.css";
 
 const columns = [
   { id: "field", label: "Theme field" },
@@ -20,7 +20,7 @@ interface Properties {
   defaultThemeName: string;
 }
 
-export function ThemeTokens({
+export function LiveTokensTable({
   tokens,
   theme,
   caption,

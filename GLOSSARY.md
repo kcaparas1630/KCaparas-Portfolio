@@ -76,6 +76,10 @@ _Avoid_: Palette, skin
 What happened to one restyle that reached the model: passed, fixed, refused or model error.
 _Avoid_: Result status, verdict
 
+**Restyle answer**:
+What the server says back to one restyle: passed, refused, model error, prompt empty, prompt too long, limited or unavailable. Only passed carries a theme.
+_Avoid_: Restyle reply, restyle response
+
 **Refusal**:
 One reason a theme was refused: the field and why it failed.
 _Avoid_: Rejection, validation error
@@ -87,6 +91,10 @@ _Avoid_: Quota, throttle
 **Visitor**:
 One person using the site, known to the restyle limit only by a hash of their IP address with a salt that changes daily.
 _Avoid_: User, client
+
+**Live tokens**:
+The theme values in force on the page, read back from it and shown beside the restyle control: Kent's design, or the restyle in the address.
+_Avoid_: Token readout, current tokens
 
 **Evaluation panel**:
 The public panel that counts restyles by restyle outcome and groups the refusals. It never shows a prompt.
