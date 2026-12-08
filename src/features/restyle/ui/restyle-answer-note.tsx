@@ -81,8 +81,8 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     case "limited": {
       return (
         <p>
-          You have used today&apos;s restyles, or the site has. Try again at{" "}
-          {retryTime(answer.retryAt)}.
+          You have used today&apos;s restyles, or the site has. The prompt opens
+          again at {retryTime(answer.retryAt)}.
         </p>
       );
     }
