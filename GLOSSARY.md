@@ -85,7 +85,7 @@ One colour moved in a theme so its words read at WCAG AA contrast: the field, th
 _Avoid_: Correction, adjustment
 
 **Refusal**:
-One reason a theme was refused: the field and why it failed, such as a value outside bottega-ui's theme schema, or a pair of words and background named with the contrast it reaches.
+One reason a theme was refused: the field and why it failed, such as a value outside bottega-ui's theme schema, or a pair of words and background named with the contrast it reaches. A prompt that describes no look is refused too, with the field `prompt`.
 _Avoid_: Rejection, validation error
 
 **Restyle limit**:

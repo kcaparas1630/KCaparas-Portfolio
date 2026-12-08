@@ -24,6 +24,11 @@ export const kentColours = {
   "--color-line-yellow": "#f5c400",
 } as const;
 
+export const noLookRefusal = {
+  field: "prompt",
+  reason: "the prompt described no look",
+} as const satisfies ThemeRefusal;
+
 export const restyleOutcomes = [
   "passed",
   "fixed",

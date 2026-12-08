@@ -1,3 +1,4 @@
+import { noLookRefusal } from "../../model/restyle";
 import { refusalInPlainWords, suggestionsFor } from "../refusal-in-plain-words";
 
 describe("a refusal in plain words", () => {
@@ -88,5 +89,14 @@ describe("a refusal in plain words", () => {
         { field: "background.panel", reason },
       ]),
     ).toEqual(["Try again. This was Claude's mistake, not your prompt."]);
+  });
+
+  it("tells the visitor their prompt described no look, and how to describe one", () => {
+    expect(refusalInPlainWords(noLookRefusal)).toEqual({
+      problem: "Your prompt didn't describe a look.",
+      suggestion:
+        'Describe a mood, a place or some colours, such as "a seaside ice-cream stand".',
+      detail: "prompt the prompt described no look",
+    });
   });
 });

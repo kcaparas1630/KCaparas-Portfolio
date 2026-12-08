@@ -1,4 +1,5 @@
 import type { ThemeRefusal } from "bottega-ui/tokens";
+import { noLookRefusal } from "../model/restyle";
 
 export interface RefusalInPlainWords {
   problem: string;
@@ -56,12 +57,22 @@ const unloadedFont: PlainWords = {
     "Name Barlow, Barlow Condensed or Martian Mono, or leave the typeface out.",
 };
 
+const noLook: PlainWords = {
+  problem: "Your prompt didn't describe a look.",
+  suggestion:
+    'Describe a mood, a place or some colours, such as "a seaside ice-cream stand".',
+};
+
 const claudesMistake: PlainWords = {
   problem: "Claude sent a value this site can't use.",
   suggestion: "Try again. This was Claude's mistake, not your prompt.",
 };
 
 function plainWordsFor({ field, reason }: ThemeRefusal): PlainWords {
+  if (field === noLookRefusal.field && reason === noLookRefusal.reason) {
+    return noLook;
+  }
+
   if (reason.includes("this site's navigation")) {
     return navigationPair[field] ?? faintAnywhere;
   }

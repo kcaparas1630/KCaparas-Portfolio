@@ -1,4 +1,5 @@
 import {
+  noLookRefusal,
   refusalInPlainWords,
   restyleLimit,
   restyleOutcomeNames,
@@ -108,6 +109,25 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
 
     case "refused": {
       const suggestions = suggestionsFor(answer.refusals);
+      const [only] = answer.refusals;
+
+      if (
+        answer.refusals.length === 1 &&
+        only?.field === noLookRefusal.field &&
+        only.reason === noLookRefusal.reason
+      ) {
+        const { problem, suggestion } = refusalInPlainWords(only);
+
+        return (
+          <>
+            <p>
+              {problem} Nothing changed, and this try didn&apos;t use one of
+              today&apos;s restyles.
+            </p>
+            <p>{suggestion}</p>
+          </>
+        );
+      }
 
       return (
         <>
