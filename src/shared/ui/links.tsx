@@ -1,4 +1,4 @@
-import NextLink from "next/link";
+import { SiteLink } from "./site-link";
 import type { ReactNode } from "react";
 import { Button } from "./bottega";
 import styles from "./links.module.css";
@@ -16,7 +16,7 @@ function target({ href, native = false, external = false }: Properties) {
   if (external) return <a href={href} rel="noopener" target="_blank" />;
   if (native || !href.startsWith("/")) return <a href={href} />;
 
-  return <NextLink href={href} />;
+  return <SiteLink href={href} />;
 }
 
 const join = (...names: (string | undefined)[]) =>

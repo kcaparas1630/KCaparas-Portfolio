@@ -58,8 +58,8 @@
   font-size: 24px;
   font-weight: 900;
   transition:
-    background-color var(--duration-fast) var(--ease-smooth-out),
-    color var(--duration-fast) var(--ease-smooth-out);
+    background-color var(--duration-fast) var(--ease-settle),
+    color var(--duration-fast) var(--ease-settle);
 }
 
 .marker[data-waiting] {

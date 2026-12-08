@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { durationInSeconds } from "../lib/duration-in-seconds";
 
 const STAGGER_CAP_SECONDS = 0.3;
 
@@ -10,7 +11,7 @@ function token(name: string): string {
     .trim();
 }
 
-const seconds = (name: string) => Number.parseFloat(token(name)) / 1000;
+const seconds = (name: string) => durationInSeconds(token(name));
 const pixels = (name: string) => Number.parseFloat(token(name));
 const bezier = (name: string) =>
   token(name).replace(/^cubic-bezier\(|\)$/g, "");
@@ -38,11 +39,8 @@ export function WorkbookMotion() {
       if (effect.cancelled) return;
 
       gsap.registerPlugin(SplitText, CustomEase, ScrollTrigger);
-      CustomEase.create("bounce", `M0,0 C${bezier("--ease-bounce")} 1,1`);
-      CustomEase.create(
-        "smoothOut",
-        `M0,0 C${bezier("--ease-smooth-out")} 1,1`,
-      );
+      CustomEase.create("bounce", `M0,0 C${bezier("--ease-arrive")} 1,1`);
+      CustomEase.create("smoothOut", `M0,0 C${bezier("--ease-settle")} 1,1`);
 
       const settle = seconds("--duration-very-slow");
       const fast = seconds("--duration-fast");

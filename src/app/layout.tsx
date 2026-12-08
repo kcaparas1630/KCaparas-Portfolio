@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { ThemeFromUrl } from "@/entities/restyle";
 import { SITE_URL } from "@/server/environment";
+import { RestyleNotice } from "@/widgets/restyle-notice";
+import { announcerId } from "@/shared/lib/announce";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 import "@fontsource/barlow/400.css";
 import "@fontsource/barlow/600.css";
@@ -43,7 +46,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <Suspense fallback={null}>
+          <ThemeFromUrl />
+        </Suspense>
+        {children}
+        <Suspense fallback={null}>
+          <RestyleNotice />
+        </Suspense>
+        <p id={announcerId} className="sr-only" role="status" />
+      </body>
     </html>
   );
 }

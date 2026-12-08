@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/",
     "/blog",
     "/projects",
+    "/restyle",
     ...posts.map(postHref),
     ...projects.map(projectHref),
   ];

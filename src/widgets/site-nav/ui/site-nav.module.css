@@ -10,11 +10,6 @@
   view-transition-name: site-header;
 }
 
-.brand {
-  color: var(--color-panel-white);
-  font-weight: 900;
-}
-
 .dot {
   color: var(--color-signal-red);
 }
@@ -42,8 +37,13 @@
   white-space: nowrap;
 }
 
-.email {
+.email,
+.brand {
   color: var(--color-panel-white);
+}
+
+.brand {
+  font-weight: 900;
 }
 
 .link[aria-current] {
@@ -58,6 +58,21 @@
   text-underline-offset: 4px;
 }
 
+:global(html[data-restyle-text="light"]) .nav {
+  border-color: var(--color-panel-white);
+  background: var(--color-panel-white);
+}
+
+:global(html[data-restyle-text="light"]) .link,
+:global(html[data-restyle-text="light"]) .link:not([aria-current]):hover {
+  color: var(--color-sign-ink);
+}
+
+:global(html[data-restyle-text="light"]) .link[aria-current] {
+  background: var(--color-line-yellow);
+  color: var(--color-on-yellow);
+}
+
 @media (max-width: 700px) {
   .header {
     margin: -10px -10px 0;
@@ -67,5 +82,27 @@
   .link {
     padding: 6px 10px;
     font-size: 15px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    padding: 3px;
+  }
+
+  .link {
+    padding: 8px 6px;
+    font-size: clamp(13px, 3.6vw, 15px);
+  }
+}
+
+@media (pointer: coarse) {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

@@ -10,9 +10,10 @@ import styles from "./project-write-up.module.css";
 interface Properties {
   project: Project;
   children: ReactNode;
+  restyleDemo?: ReactNode;
 }
 
-export function ProjectWriteUp({ project, children }: Properties) {
+export function ProjectWriteUp({ project, children, restyleDemo }: Properties) {
   const { name, status, description, repo, demo } = project.data;
 
   return (
@@ -45,10 +46,17 @@ export function ProjectWriteUp({ project, children }: Properties) {
               source →
             </TextLink>
           )}
+          {restyleDemo !== undefined && (
+            <TextLink href="#restyle-demo" native>
+              restyle the components ↓
+            </TextLink>
+          )}
         </div>
       </div>
 
       <div className={styles.prose}>{children}</div>
+
+      {restyleDemo}
 
       <p className={styles.back}>
         <TextLink href="/projects">← All work</TextLink>

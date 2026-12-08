@@ -4,7 +4,7 @@ import { getCurrentResume } from "@/server/resume";
 import { Workbook } from "@/shared/ui";
 import { BackCover } from "@/widgets/back-cover";
 import { ProjectTimeline } from "@/widgets/project-timeline";
-import { RestyleTeaser } from "@/widgets/restyle-teaser";
+import { RestyleSection } from "@/widgets/restyle-section";
 import { SiteNav } from "@/widgets/site-nav";
 import { WorkbookHero } from "@/widgets/workbook-hero";
 import { Why } from "@/widgets/why";
@@ -27,7 +27,7 @@ export async function HomeView() {
           hasResume={resume !== undefined}
         />
         <Why />
-        <RestyleTeaser />
+        <RestyleSection />
         <BackCover />
       </Workbook>
     </main>

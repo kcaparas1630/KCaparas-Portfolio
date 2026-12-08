@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SiteLink } from "@/shared/ui";
 import { postHref, postTransitionName } from "../lib/format";
 import type { Post } from "../model/schema";
 import { PostMeta } from "./post-meta";
@@ -8,7 +8,7 @@ export function PostRow({ post }: { post: Post }) {
   const { title, excerpt } = post.data;
 
   return (
-    <Link href={postHref(post)} className={styles.row} data-reveal>
+    <SiteLink href={postHref(post)} className={styles.row} data-reveal>
       <PostMeta post={post} />
       <div className={styles.titleLine}>
         <h3
@@ -22,6 +22,6 @@ export function PostRow({ post }: { post: Post }) {
         </span>
       </div>
       <p className={styles.excerpt}>{excerpt}</p>
-    </Link>
+    </SiteLink>
   );
 }

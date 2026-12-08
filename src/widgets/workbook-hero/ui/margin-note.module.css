@@ -28,7 +28,7 @@
 
   .arrow path {
     stroke-dasharray: 1;
-    animation: draw var(--duration-fast) var(--ease-smooth-out) 1950ms both;
+    animation: draw var(--duration-fast) var(--ease-settle) 1950ms both;
   }
 
   .arrow path + path {

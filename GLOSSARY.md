@@ -61,3 +61,61 @@ _Avoid_: Handle, permalink
 **Draft**:
 A post or project that exists but is not shown on the site.
 _Avoid_: Hidden, unpublished
+
+### Restyle
+
+**Restyle**:
+A visitor describes a look in a short prompt, and the model answers with a theme for the site. Only bottega-ui's token values change; content and code never do.
+_Avoid_: Reskin, AI theming
+
+**Theme**:
+The values one restyle sets, in bottega-ui's shape: text and muted colour, font, page and panel backgrounds, border colour and radius, primary and error colours, and motion. Kent's design is the default theme.
+_Avoid_: Palette, skin
+
+**Restyle outcome**:
+What happened to one restyle that reached the model: passed, fixed, refused or model error.
+_Avoid_: Result status, verdict
+
+**Restyle answer**:
+What the server says back to one restyle: passed, fixed, refused, model error, prompt empty, prompt too long, limited or unavailable. Only passed and fixed carry a theme; fixed also carries its fixes.
+_Avoid_: Restyle reply, restyle response
+
+**Fix**:
+One colour moved in a theme so its words read at WCAG AA contrast on this site: the field, the colour the model picked or left as the default, and the colour it became. bottega-ui makes the fixes for its components; the server makes them for this site's navigation and for colours the model left out. When the model's second theme still cannot be read, the server moves every colour that fails, by as much as it takes, and may set the border to the text colour. A fixed theme is applied, and shared, with its fixes.
+_Avoid_: Correction, adjustment, nudge
+
+**Asked colour**:
+One colour the visitor named, as the model reads it: a colour field and a `#rrggbb` colour. The model lists them beside its first theme, and again beside its second if the first listed none. A colour named for the whole site is an asked colour for every colour field.
+_Avoid_: Requested colour, input colour
+
+**Change from the ask**:
+One asked colour the page does not wear because it cannot be read, with the colour the page wears instead. The server compares each asked colour with the theme it applies, on every path, and lists a field only when the two differ and the asked colour would not read. A colour the model chose itself is never a change from the ask.
+_Avoid_: Override, substitution
+
+**Saved restyle**:
+One of three themes kept in the site's code, offered beside the prompt. Opening one puts it in the address like any restyle; it never calls the model and never uses a restyle.
+_Avoid_: Preset, template
+
+**Text tone**:
+Whether a theme's text colour is light or dark, by whether it reads better on black or on white. In a theme with light text, the navigation and the restyle notice sit on the panel colour instead of the text colour.
+_Avoid_: Dark mode
+
+**Refusal**:
+One reason a theme was refused: the field and why it failed, such as a value outside bottega-ui's theme schema, or a pair of words and background named with the contrast it reaches. A prompt that describes no look is refused too, with the field `prompt`.
+_Avoid_: Rejection, validation error
+
+**Restyle limit**:
+How many restyles are allowed: three per visitor a day, a site-wide cap a day, and a prompt of at most 200 characters. A refused restyle does not count toward the visitor's three once its refusal is recorded; if it cannot be recorded, it still counts. Every restyle counts toward the site-wide cap, since it called the model, and a model error counts toward both.
+_Avoid_: Quota, throttle
+
+**Visitor**:
+One person using the site, known to the restyle limit only by a hash of their IP address with a salt that changes daily.
+_Avoid_: User, client
+
+**Live tokens**:
+The theme values in force on the page, read back from it and shown beside the restyle control: Kent's design, or the restyle in the address.
+_Avoid_: Token readout, current tokens
+
+**Evaluation panel**:
+The public panel that counts restyles by restyle outcome and groups the refusals. It never shows a prompt.
+_Avoid_: Stats, dashboard
