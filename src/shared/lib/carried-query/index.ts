@@ -1,1 +1,2 @@
-export { carryQuery, useCarriedQuery, withCarriedQuery } from "./carried-query";
+export { carryQuery, useCarriedQuery } from "./carried-query";
+export { isSitePath, withCarriedQuery } from "./site-path";
