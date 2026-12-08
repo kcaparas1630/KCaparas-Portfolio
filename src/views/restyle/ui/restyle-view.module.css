@@ -1,7 +1,18 @@
+.bounds {
+  margin-bottom: 40px;
+}
+
 .source {
   max-width: 64ch;
-  margin: -32px 0 32px;
-  color: var(--color-timetable-grey);
-  font-size: 15px;
+  margin: 0;
+  font-size: 16px;
   text-wrap: pretty;
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 40px;
 }

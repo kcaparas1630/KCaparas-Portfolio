@@ -100,9 +100,9 @@ export function EvaluationPanel({
       id="evaluation"
       aria-labelledby="evaluation-title"
     >
-      <h3 className={styles.title} id="evaluation-title">
+      <h2 className={styles.title} id="evaluation-title">
         Every restyle, counted
-      </h3>
+      </h2>
       {evaluation === undefined ? (
         <p className={styles.unread}>
           The counts can&apos;t be read right now. Try this page again later.

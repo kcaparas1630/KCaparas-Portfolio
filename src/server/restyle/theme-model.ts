@@ -9,6 +9,7 @@ import {
   themeVariables,
   type Theme,
   type ThemeRefusal,
+  type ThemeVariables,
 } from "bottega-ui/tokens";
 import {
   noLookRefusal,
@@ -17,14 +18,17 @@ import {
 } from "@/entities/restyle/model/restyle";
 import { appliedTheme } from "@/entities/restyle/lib/applied-theme";
 import {
-  changesFrom,
   colourFields,
-  everyWordReads,
-  fixColoursForSite,
   isColourField,
   shownColour,
-  withColourField,
+  withColour,
   type ColourField,
+} from "@/entities/restyle/lib/colour-fields";
+import {
+  everyWordReads,
+  fixColoursForSite,
+  plainReadableTheme,
+  type ColoursTheFixMoves,
 } from "@/entities/restyle/lib/site-contrast";
 
 export interface ThemeModel {
@@ -101,30 +105,33 @@ function knownRefusals(refusals: ThemeRefusal[]): ThemeRefusal[] {
   );
 }
 
-function isThemeShaped(input: unknown): input is Theme {
-  const checked = themeVariables(input, { fontFamilies: themeFontFamilies });
-
+function isThemeRefusedOnlyForContrast(
+  input: unknown,
+  checked: ThemeVariables,
+): input is Theme {
   return (
     checked.accepted ||
     checked.refusals.every(({ reason }) => reason.includes(" reads at "))
   );
 }
 
-function judgeTheme(
-  input: unknown,
-  { everyColour }: { everyColour: boolean },
-): ModelAnswer {
-  if (!isThemeShaped(input)) {
-    const checked = themeVariables(input, {
-      fontFamilies: themeFontFamilies,
-    });
+function asTheme(input: unknown): Theme | undefined {
+  const checked = themeVariables(input, { fontFamilies: themeFontFamilies });
 
-    return checked.accepted
-      ? { kind: "model error" }
-      : { kind: "refused", refusals: knownRefusals(checked.refusals) };
+  return isThemeRefusedOnlyForContrast(input, checked) ? input : undefined;
+}
+
+function checkTheme(input: unknown, moves: ColoursTheFixMoves): ModelAnswer {
+  const checked = themeVariables(input, { fontFamilies: themeFontFamilies });
+
+  if (!isThemeRefusedOnlyForContrast(input, checked)) {
+    return {
+      kind: "refused",
+      refusals: knownRefusals(checked.accepted ? [] : checked.refusals),
+    };
   }
 
-  const site = fixColoursForSite(input, { everyColour });
+  const site = fixColoursForSite(input, moves);
   const fixed = themeVariables(site.theme, {
     fontFamilies: themeFontFamilies,
   });
@@ -135,16 +142,9 @@ function judgeTheme(
 
   const fixes = [...fixed.fixes, ...site.fixes];
 
-  if (fixes.length > 0) {
-    return {
-      kind: "fixed",
-      theme: site.theme,
-      variables: fixed.variables,
-      fixes,
-    };
-  }
-
-  return { kind: "passed", theme: site.theme, variables: fixed.variables };
+  return fixes.length > 0
+    ? { kind: "fixed", theme: site.theme, variables: fixed.variables, fixes }
+    : { kind: "passed", theme: site.theme, variables: fixed.variables };
 }
 
 const noLook: ModelAnswer = { kind: "refused", refusals: [noLookRefusal] };
@@ -153,33 +153,26 @@ function changesNothing(answer: ModelAnswer): boolean {
   return answer.kind === "passed" && Object.keys(answer.variables).length === 0;
 }
 
-function closeToTheAsk(asked: unknown, answer: ModelAnswer): ModelAnswer {
-  if (answer.kind !== "passed" && answer.kind !== "fixed") return answer;
-
-  const applied = appliedTheme(answer);
-  const changesFromTheAsk = changesFrom(
-    isThemeShaped(asked) ? asked : {},
-    applied,
-  );
-
-  if (changesFromTheAsk.length === 0) {
-    return { kind: "passed", theme: applied, variables: answer.variables };
-  }
-
-  return {
-    kind: "fixed",
-    theme: applied,
-    variables: answer.variables,
-    fixes: [],
-    changesFromTheAsk,
-  };
+function isApplied(answer: ModelAnswer): boolean {
+  return answer.kind === "passed" || answer.kind === "fixed";
 }
 
-function lastResort(...inputs: unknown[]): ModelAnswer | undefined {
-  for (const input of inputs) {
-    const answer = judgeTheme(input, { everyColour: true });
+function readableFallback(themes: unknown[]): ModelAnswer | undefined {
+  const tries = [
+    ...themes.map((theme) => () => checkTheme(theme, "every colour")),
+    ...themes.flatMap((theme) => {
+      const parsed = asTheme(theme);
 
-    if (answer.kind === "passed" || answer.kind === "fixed") return answer;
+      return parsed === undefined
+        ? []
+        : [() => checkTheme(plainReadableTheme(parsed), "every colour")];
+    }),
+  ];
+
+  for (const attempt of tries) {
+    const answer = attempt();
+
+    if (isApplied(answer)) return answer;
   }
 
   return undefined;
@@ -249,35 +242,36 @@ function withChangesFromTheAsk(
 ): ModelAnswer {
   if (answer.kind !== "passed" && answer.kind !== "fixed") return answer;
 
-  const shown = appliedTheme(answer);
-  const reported = asked.flatMap(({ field, colour }) => {
-    const applied = shownColour(shown, field);
-    const unreadable = !everyWordReads(withColourField(shown, field, colour));
+  const theme = appliedTheme(answer);
+  const changesFromTheAsk = asked.flatMap(({ field, colour }) => {
+    const shown = shownColour(theme, field);
+    const unreadable = !everyWordReads(withColour(theme, field, colour));
 
-    return applied !== colour && unreadable
-      ? [{ field, from: colour, to: applied }]
+    return shown !== colour && unreadable
+      ? [{ field, asked: colour, shown }]
       : [];
   });
 
-  if (reported.length === 0) return answer;
+  if (changesFromTheAsk.length === 0) return answer;
 
-  const serverFixes =
+  const fixes =
     answer.kind === "fixed"
       ? answer.fixes.filter(
-          (fix) => !reported.some(({ field }) => field === fix.field),
+          ({ field }) =>
+            !changesFromTheAsk.some((change) => change.field === field),
         )
       : [];
 
   return {
     kind: "fixed",
-    theme: answer.theme,
+    theme,
     variables: answer.variables,
-    fixes: serverFixes,
-    changesFromTheAsk: reported,
+    fixes,
+    changesFromTheAsk,
   };
 }
 
-async function themeCall(
+async function callClaude(
   model: ThemeModel,
   messages: MessageParam[],
 ): Promise<ToolUseBlock | undefined> {
@@ -326,14 +320,14 @@ export async function askForTheme(
     role: "user",
     content: `<visitor_prompt>${escapePrompt(prompt)}</visitor_prompt>`,
   };
-  const first = await themeCall(model, [question]);
+  const first = await callClaude(model, [question]);
 
   if (first === undefined) return { kind: "model error" };
 
   if (first.name === noLookTool) return noLook;
 
   const firstInput = splitToolInput(first.input);
-  const firstAnswer = judgeTheme(firstInput.theme, { everyColour: false });
+  const firstAnswer = checkTheme(firstInput.theme, "colours left out");
 
   if (changesNothing(firstAnswer)) return noLook;
 
@@ -341,7 +335,7 @@ export async function askForTheme(
     return withChangesFromTheAsk(firstAnswer, firstInput.asked);
   }
 
-  const second = await themeCall(model, [
+  const second = await callClaude(model, [
     question,
     {
       role: "assistant",
@@ -378,15 +372,21 @@ export async function askForTheme(
   const secondAnswer =
     second === undefined
       ? firstAnswer
-      : judgeTheme(secondInput.theme, { everyColour: false });
+      : checkTheme(secondInput.theme, "colours left out");
+  const asked =
+    firstInput.asked.length > 0 ? firstInput.asked : secondInput.asked;
 
-  if (secondAnswer.kind !== "refused") {
-    return closeToTheAsk(firstInput.theme, secondAnswer);
+  if (isApplied(secondAnswer)) {
+    return withChangesFromTheAsk(secondAnswer, asked);
   }
 
-  const forced = lastResort(secondInput.theme, firstInput.theme);
+  const fallback = readableFallback(
+    second === undefined
+      ? [firstInput.theme]
+      : [secondInput.theme, firstInput.theme],
+  );
 
-  return forced === undefined
+  return fallback === undefined
     ? secondAnswer
-    : closeToTheAsk(firstInput.theme, forced);
+    : withChangesFromTheAsk(fallback, asked);
 }

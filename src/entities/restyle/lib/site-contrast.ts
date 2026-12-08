@@ -1,6 +1,12 @@
 import type { Theme, ThemeFix, ThemeRefusal } from "bottega-ui/tokens";
 import { contrastRatio } from "./contrast-ratio";
 import { kentColours, type ThemeVariableValues } from "../model/restyle";
+import {
+  colourOf,
+  shownColour,
+  withColour,
+  type ColourField,
+} from "./colour-fields";
 
 const contrastWordsNeed = 4.5;
 
@@ -110,49 +116,31 @@ function mixed(colour: string, other: string, share: number): string {
   );
 }
 
-const unsetDefaults = {
-  muted: "#4f5d57",
-  error: "#b5341f",
-} as const;
-
 const bottegaBackgrounds = ["#ecece6", "#ffffff"] as const;
 
-type WordField = "text.colour" | "text.mutedColour" | "colours.error";
-
-function wordColour(theme: Theme, field: WordField): string | undefined {
-  if (field === "text.colour") return theme.text?.colour;
-  if (field === "text.mutedColour") return theme.text?.mutedColour;
-
-  return theme.colours?.error;
-}
-
-function withWordColour(theme: Theme, field: WordField, colour: string): Theme {
-  if (field === "text.colour") {
-    return { ...theme, text: { ...theme.text, colour } };
-  }
-
-  if (field === "text.mutedColour") {
-    return { ...theme, text: { ...theme.text, mutedColour: colour } };
-  }
-
-  return { ...theme, colours: { ...theme.colours, error: colour } };
-}
+const wordFields = [
+  "text.colour",
+  "text.mutedColour",
+  "colours.error",
+] as const satisfies ColourField[];
 
 function backgroundsOf(theme: Theme): string[] {
   const page = theme.background?.page;
   const panel = theme.background?.panel;
 
   return [
-    page ?? kentColours["--color-stone-ground"],
-    panel ?? kentColours["--color-panel-white"],
+    shownColour(theme, "background.page"),
+    shownColour(theme, "background.panel"),
     ...(page === undefined ? [bottegaBackgrounds[0]] : []),
     ...(panel === undefined ? [bottegaBackgrounds[1]] : []),
   ];
 }
 
+export type ColoursTheFixMoves = "colours left out" | "every colour";
+
 export function fixColoursForSite(
   theme: Theme,
-  { everyColour }: { everyColour: boolean } = { everyColour: false },
+  moves: ColoursTheFixMoves,
 ): {
   theme: Theme;
   fixes: ThemeFix[];
@@ -166,63 +154,48 @@ export function fixColoursForSite(
       (behind) => (contrastRatio(colour, behind) ?? 0) < contrastWordsNeed,
     );
 
-  const words: { field: WordField; fallback: () => string }[] = [
-    { field: "text.colour", fallback: () => kentColours["--color-sign-ink"] },
-    {
-      field: "text.mutedColour",
-      fallback: () =>
-        mixed(
-          fixed.text?.colour ?? kentColours["--color-sign-ink"],
-          theme.background?.panel ?? kentColours["--color-panel-white"],
-          0.7,
-        ),
-    },
-    { field: "colours.error", fallback: () => unsetDefaults.error },
-  ];
-
-  for (const { field, fallback } of words) {
-    const set = wordColour(theme, field);
-    const shown =
-      set ??
-      (field === "text.mutedColour"
-        ? unsetDefaults.muted
-        : field === "colours.error"
-          ? unsetDefaults.error
-          : kentColours["--color-sign-ink"]);
-    const mayMove = set === undefined || everyColour;
+  for (const field of wordFields) {
+    const set = colourOf(theme, field);
+    const shown = shownColour(fixed, field);
+    const mayMove = set === undefined || moves === "every colour";
 
     if (mayMove && unreadable(shown)) {
-      const readable = readableAgainst(set ?? fallback(), backgrounds);
+      const start =
+        set ??
+        (field === "text.mutedColour"
+          ? mixed(
+              shownColour(fixed, "text.colour"),
+              shownColour(theme, "background.panel"),
+              0.7,
+            )
+          : shown);
+      const readable = readableAgainst(start, backgrounds);
 
-      fixed = withWordColour(fixed, field, readable);
+      fixed = withColour(fixed, field, readable);
       fixes.push({ field, from: shown, to: readable });
     }
   }
 
-  const text = fixed.text?.colour ?? kentColours[siteColour.text.variable];
-  const primary =
-    fixed.colours?.primary ?? kentColours[siteColour.primary.variable];
+  const text = shownColour(fixed, "text.colour");
+  const primary = shownColour(fixed, "colours.primary");
   const ratio = contrastRatio(primary, text);
 
   if (ratio !== undefined && ratio < contrastWordsNeed) {
     const readable = readableAgainst(primary, [text]);
 
-    fixed = { ...fixed, colours: { ...fixed.colours, primary: readable } };
-    fixes.push({
-      field: siteColour.primary.field,
-      from: primary,
-      to: readable,
-    });
+    fixed = withColour(fixed, "colours.primary", readable);
+    fixes.push({ field: "colours.primary", from: primary, to: readable });
   }
 
-  if (everyColour && fixed.border?.colour !== undefined) {
-    const border = fixed.border.colour;
+  const border = colourOf(fixed, "border.colour");
+
+  if (moves === "every colour" && border !== undefined) {
     const lowest = Math.min(
       ...backgrounds.map((behind) => contrastRatio(border, behind) ?? 0),
     );
 
     if (lowest < 3) {
-      fixed = { ...fixed, border: { ...fixed.border, colour: text } };
+      fixed = withColour(fixed, "border.colour", text);
       fixes.push({ field: "border.colour", from: border, to: text });
     }
   }
@@ -230,107 +203,44 @@ export function fixColoursForSite(
   return { theme: fixed, fixes };
 }
 
-export const colourFields = [
-  "text.colour",
-  "text.mutedColour",
-  "background.page",
-  "background.panel",
-  "border.colour",
-  "colours.primary",
-  "colours.error",
-] as const;
-
-export type ColourField = (typeof colourFields)[number];
-
-export function isColourField(field: string): field is ColourField {
-  return colourFields.some((name) => name === field);
-}
-
-export function colourField(
-  theme: Theme,
-  field: ColourField,
-): string | undefined {
-  switch (field) {
-    case "background.page": {
-      return theme.background?.page;
-    }
-
-    case "background.panel": {
-      return theme.background?.panel;
-    }
-
-    case "border.colour": {
-      return theme.border?.colour;
-    }
-
-    case "colours.primary": {
-      return theme.colours?.primary;
-    }
-
-    default: {
-      return wordColour(theme, field);
-    }
-  }
-}
-
-export function changesFrom(asked: Theme, applied: Theme): ThemeFix[] {
-  return colourFields.flatMap((field) => {
-    const to = colourField(applied, field);
-    const from = colourField(asked, field);
-
-    if (to === undefined || to === from) return [];
-
-    return [{ field, from: from ?? "the default", to }];
-  });
-}
-
-export function withColourField(
-  theme: Theme,
-  field: ColourField,
-  colour: string,
-): Theme {
-  switch (field) {
-    case "background.page": {
-      return { ...theme, background: { ...theme.background, page: colour } };
-    }
-
-    case "background.panel": {
-      return { ...theme, background: { ...theme.background, panel: colour } };
-    }
-
-    case "border.colour": {
-      return { ...theme, border: { ...theme.border, colour } };
-    }
-
-    case "colours.primary": {
-      return { ...theme, colours: { ...theme.colours, primary: colour } };
-    }
-
-    default: {
-      return withWordColour(theme, field, colour);
-    }
-  }
-}
-
 export function everyWordReads(theme: Theme): boolean {
-  return fixColoursForSite(theme, { everyColour: true }).fixes.length === 0;
+  return fixColoursForSite(theme, "every colour").fixes.length === 0;
 }
 
-export function shownColour(theme: Theme, field: ColourField): string {
-  const set = colourField(theme, field);
+const poles = ["#000000", "#ffffff"] as const;
 
-  if (set !== undefined) return set;
+function poleReadableOn(behind: string[]): string | undefined {
+  return poles.find((pole) =>
+    behind.every(
+      (colour) => (contrastRatio(pole, colour) ?? 0) >= contrastWordsNeed,
+    ),
+  );
+}
 
-  const text = theme.text?.colour ?? kentColours["--color-sign-ink"];
-  const defaults: Record<ColourField, string> = {
-    "text.colour": text,
-    "text.mutedColour": unsetDefaults.muted,
-    "background.page": kentColours["--color-stone-ground"],
-    "background.panel": kentColours["--color-panel-white"],
-    "border.colour": text,
-    "colours.primary": kentColours["--color-line-yellow"],
-    "colours.error": unsetDefaults.error,
+export function plainReadableTheme(theme: Theme): Theme {
+  const page = shownColour(theme, "background.page");
+  const askedPanel = shownColour(theme, "background.panel");
+  const keepsPanel = poleReadableOn([page, askedPanel]) !== undefined;
+  const panel = keepsPanel ? askedPanel : page;
+  const text = readableAgainst(shownColour(theme, "text.colour"), [
+    page,
+    panel,
+  ]);
+
+  return {
+    ...(theme.border?.radius === undefined
+      ? {}
+      : { border: { radius: theme.border.radius } }),
+    ...(theme.motion === undefined ? {} : { motion: theme.motion }),
+    text: {
+      ...(theme.text?.fontFamily === undefined
+        ? {}
+        : { fontFamily: theme.text.fontFamily }),
+      colour: text,
+    },
+    background: { page, panel },
+    colours: {
+      primary: readableAgainst(shownColour(theme, "colours.primary"), [text]),
+    },
   };
-
-  return defaults[field];
 }

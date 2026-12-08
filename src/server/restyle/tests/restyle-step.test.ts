@@ -160,7 +160,12 @@ describe("the order of a restyle", () => {
       }),
     ).toEqual({
       kind: "answer",
-      answer: { kind: "refused", refusals: [], restylesLeft: 2 },
+      answer: {
+        kind: "refused",
+        refusals: [],
+        restylesLeft: 2,
+        restyleGivenBack: true,
+      },
     });
   });
 
@@ -174,7 +179,12 @@ describe("the order of a restyle", () => {
       }),
     ).toEqual({
       kind: "answer",
-      answer: { kind: "refused", refusals: [], restylesLeft: 1 },
+      answer: {
+        kind: "refused",
+        refusals: [],
+        restylesLeft: 1,
+        restyleGivenBack: false,
+      },
     });
   });
 });

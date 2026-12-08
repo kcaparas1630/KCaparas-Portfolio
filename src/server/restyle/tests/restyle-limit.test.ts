@@ -1,9 +1,22 @@
-import { allowanceFrom, decideRestyleLimit } from "../restyle-limit";
+import { restyleOutcomes } from "@/entities/restyle/model/restyle";
+import {
+  allowanceFrom,
+  countsTowardVisitor,
+  decideRestyleLimit,
+} from "../restyle-limit";
 
 const now = new Date("2026-12-08T17:45:12Z");
 const nextUtcMidnight = "2026-12-09T00:00:00.000Z";
 
 describe("the restyle limit", () => {
+  it("counts a passed, fixed or model-error restyle toward the visitor's three, but never a refused one", () => {
+    expect(restyleOutcomes.filter(countsTowardVisitor)).toEqual([
+      "passed",
+      "fixed",
+      "model error",
+    ]);
+  });
+
   it("refuses a visitor's fourth restyle of the day until the next UTC midnight, naming the visitor's limit", () => {
     expect(
       decideRestyleLimit({

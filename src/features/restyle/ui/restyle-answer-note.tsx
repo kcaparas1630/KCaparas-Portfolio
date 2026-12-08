@@ -1,12 +1,12 @@
 import {
   noLookRefusal,
+  plainFieldName,
   refusalInPlainWords,
   restyleLimit,
   restyleOutcomeNames,
   suggestionsFor,
   type RestyleAnswer,
 } from "@/entities/restyle";
-import type { ThemeFix } from "bottega-ui/tokens";
 import styles from "./restyle-answer-note.module.css";
 
 type NoteState = RestyleAnswer["kind"] | "idle" | "working";
@@ -21,55 +21,66 @@ const stateNames: Record<NoteState, string> = {
   unavailable: "Switched off",
 };
 
-const colourNames: Record<string, string> = {
-  "text.colour": "Text",
-  "text.mutedColour": "Muted text",
-  "background.page": "Page",
-  "background.panel": "Panel",
-  "border.colour": "Borders",
-  "colours.primary": "Highlight",
-  "colours.error": "Red accent",
-};
-
-const countWords = ["no", "one", "two", "three", "four", "five", "six"];
+const countWords = [
+  "no",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+];
 
 function counted(count: number, one: string, many: string): string {
   return `${countWords[count] ?? String(count)} ${count === 1 ? one : many}`;
 }
 
-function ColourChanges({ changes }: { changes: ThemeFix[] }) {
+function sentenceStart(words: string): string {
+  return `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
+}
+
+function ColourChip({ colour }: { colour: string }) {
   return (
-    <ul className={styles.fixes}>
-      {changes.map(({ field, from, to }) => (
+    <span className={styles.colour}>
+      <span
+        className={styles.swatch}
+        style={{ background: colour }}
+        aria-hidden="true"
+      />
+      {colour}
+    </span>
+  );
+}
+
+interface ColourMove {
+  field: string;
+  before: string;
+  after: string;
+}
+
+function ColourMoves({
+  moves,
+  beforeLabel,
+}: {
+  moves: ColourMove[];
+  beforeLabel: string;
+}) {
+  return (
+    <ul className={styles.moves}>
+      {moves.map(({ field, before, after }) => (
         <li key={field}>
-          <span className={styles.field}>{colourNames[field] ?? field}</span>{" "}
-          <span className={styles.colour}>
-            {from.startsWith("#") && (
-              <span
-                className={styles.swatch}
-                style={{ background: from }}
-                aria-hidden="true"
-              />
-            )}
-            {from}
-          </span>{" "}
-          to{" "}
-          <span className={styles.colour}>
-            <span
-              className={styles.swatch}
-              style={{ background: to }}
-              aria-hidden="true"
-            />
-            {to}
+          <span className={styles.field}>{plainFieldName(field)}</span>
+          <span className={styles.pair}>
+            <span className={styles.label}>{beforeLabel}</span>
+            <ColourChip colour={before} />
+            <span className={styles.label}>now</span>
+            <ColourChip colour={after} />
           </span>
         </li>
       ))}
     </ul>
   );
-}
-
-function sentenceStart(words: string): string {
-  return `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
 }
 
 function retryTime(retryAt: string): string {
@@ -99,34 +110,43 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
 
     case "fixed": {
       const fromTheAsk = answer.changesFromTheAsk ?? [];
-      const nudges = answer.fixes;
 
       return (
         <>
           {fromTheAsk.length > 0 && (
             <>
               <p>
-                Some colours you asked for can&apos;t be read together, so this
-                is the closest look that can.{" "}
-                {sentenceStart(counted(fromTheAsk.length, "colour", "colours"))}{" "}
-                changed from your ask:
+                {fromTheAsk.length === 1
+                  ? "One colour you asked for can't be read on this site, so the page wears the closest one that can:"
+                  : `${sentenceStart(counted(fromTheAsk.length, "colour", "colours"))} you asked for can't be read on this site, so the page wears the closest ones that can:`}
               </p>
-              <ColourChanges changes={fromTheAsk} />
+              <ColourMoves
+                beforeLabel="asked"
+                moves={fromTheAsk.map(({ field, asked, shown }) => ({
+                  field,
+                  before: asked,
+                  after: shown,
+                }))}
+              />
             </>
           )}
-          {nudges.length > 0 && (
+          {answer.fixes.length > 0 && (
             <>
               <p>
-                {fromTheAsk.length > 0
-                  ? "The site also nudged "
-                  : "Claude picked colours a little short of contrast, so the site nudged "}
-                {counted(nudges.length, "colour", "colours")} until every word
-                reads at 4.5:1:
+                The site moved{" "}
+                {counted(answer.fixes.length, "colour", "colours")} Claude
+                picked, so every word reads at 4.5:1:
               </p>
-              <ColourChanges changes={nudges} />
+              <ColourMoves
+                beforeLabel="Claude"
+                moves={answer.fixes.map(({ field, from, to }) => ({
+                  field,
+                  before: from,
+                  after: to,
+                }))}
+              />
             </>
           )}
-          <p>Everything else is as Claude sent it.</p>
         </>
       );
     }
@@ -134,6 +154,9 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     case "refused": {
       const suggestions = suggestionsFor(answer.refusals);
       const [only] = answer.refusals;
+      const cost = answer.restyleGivenBack
+        ? "This try didn't use one of today's restyles."
+        : "This try still used one of today's restyles, because the site couldn't record the refusal.";
 
       if (
         answer.refusals.length === 1 &&
@@ -145,8 +168,7 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
         return (
           <>
             <p>
-              {problem} Nothing changed, and this try didn&apos;t use one of
-              today&apos;s restyles.
+              {problem} Nothing changed. {cost}
             </p>
             <p>{suggestion}</p>
           </>
@@ -156,8 +178,7 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
       return (
         <>
           <p>
-            The server would not apply this theme, so nothing changed. This try
-            didn&apos;t use one of today&apos;s restyles.
+            The server would not apply this theme, so nothing changed. {cost}
           </p>
           <ul className={styles.refusals}>
             {answer.refusals.map((refusal) => {
@@ -190,9 +211,9 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     case "model error": {
       return (
         <p>
-          Claude did not send a usable theme, so nothing changed. It still used
-          one of today&apos;s restyles. Try again, or describe the look another
-          way.
+          Claude didn&apos;t send a usable theme, so nothing changed. This try
+          still used one of today&apos;s restyles, since it reached Claude. Try
+          again, or describe the look another way.
         </p>
       );
     }
@@ -225,7 +246,12 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     }
 
     case "unavailable": {
-      return <p>Restyle is switched off for now. Kent&apos;s design stays.</p>;
+      return (
+        <p>
+          Restyle can&apos;t reach Claude right now, so Kent&apos;s design
+          stays. The saved restyles above still work.
+        </p>
+      );
     }
   }
 }
@@ -239,7 +265,7 @@ const announcements: Partial<Record<NoteState, string>> = {
   working: "Asking Claude for a theme.",
   passed: "Theme applied.",
   fixed: "Theme applied, with some colours moved so every word reads.",
-  refused: "Theme refused. Nothing changed, and no restyle was used.",
+  refused: "Theme refused. Nothing changed.",
   "model error": "Claude sent no usable theme. Nothing changed.",
   "prompt empty": "Describe a look first.",
   "prompt too long": "The prompt is too long.",
@@ -258,19 +284,10 @@ export function RestyleAnswerNote({ answer, working }: Properties) {
       <span className={styles.state}>{stateNames[state]}</span>
       <div className={styles.message}>
         {state === "idle" && (
-          <>
-            <p>
-              Describe a mood, a place or the colours you want. Claude picks the
-              page, panel, text, highlight and red accent colours, how round the
-              corners are, and one of three typefaces: Barlow, Barlow Condensed
-              or Martian Mono. Colours too faint to read are adjusted for you.
-            </p>
-            <p>
-              Each try uses one of today&apos;s restyles, unless the theme is
-              refused. Only the look changes: never a word, a link or a line of
-              code.
-            </p>
-          </>
+          <p>
+            Describe a mood, a place or some colours. Only the look changes,
+            never a word, and a refused try is free.
+          </p>
         )}
         {state === "working" && <p>Asking Claude for a theme…</p>}
         {!working && answer !== undefined && <NoteMessage answer={answer} />}

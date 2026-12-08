@@ -41,29 +41,57 @@
   margin-top: 8px;
 }
 
-.refusals,
-.fixes {
+.refusals {
   margin: 0;
   padding-left: 1.2em;
 }
 
+.moves {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moves li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.field {
+  min-width: 7.5em;
+  font-family: var(--font-house);
+  font-weight: 800;
+}
+
+.pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+}
+
+.label {
+  color: var(--color-timetable-grey);
+  font-size: 13px;
+}
+
 .colour {
   display: inline-flex;
-  gap: 5px;
+  gap: 6px;
   align-items: center;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .swatch {
   display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
+  width: 22px;
+  height: 22px;
   border: 2px solid var(--color-sign-ink);
-}
-
-.field {
-  font-family: var(--font-house);
-  font-weight: 800;
 }
 
 .note[data-state="idle"] {

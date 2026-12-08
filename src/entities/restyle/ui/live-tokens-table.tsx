@@ -1,5 +1,6 @@
 import type { Theme } from "bottega-ui/tokens";
 import { Table, TableBody, TableRow } from "@/shared/ui";
+import { plainFieldName } from "../lib/field-names";
 import { themeTokens, type LiveTokens } from "../model/use-live-tokens";
 import styles from "./live-tokens-table.module.css";
 
@@ -44,7 +45,12 @@ export function LiveTokensTable({
             <TableRow
               key={field}
               cells={{
-                field: <span className={styles.field}>{field}</span>,
+                field: (
+                  <span className={styles.field}>
+                    {plainFieldName(field)}
+                    <span className={styles.code}>{field}</span>
+                  </span>
+                ),
                 variable: <span className={styles.variable}>{variable}</span>,
                 value: (
                   <span className={styles.value}>

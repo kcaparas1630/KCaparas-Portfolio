@@ -1,5 +1,6 @@
-:global(body):has(.notice) {
+:global(body):has(.notice:not([data-hidden])) {
   padding-bottom: 72px;
+  background: var(--color-line-yellow);
 }
 
 .notice {
@@ -37,8 +38,14 @@
   }
 }
 
+:global(html[data-restyle-text="light"]) .notice {
+  background: var(--color-panel-white);
+  color: var(--color-sign-ink);
+}
+
 .text {
   margin: 0;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: 17px;
   font-weight: 800;
@@ -52,10 +59,6 @@
 }
 
 @media (max-width: 700px) {
-  :global(body):has(.notice) {
-    padding-bottom: 72px;
-  }
-
   .notice {
     flex-wrap: nowrap;
     bottom: 10px;
@@ -67,7 +70,7 @@
   }
 
   .text {
-    font-size: 15px;
+    font-size: clamp(13px, 3.8vw, 15px);
   }
 }
 

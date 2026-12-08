@@ -5,6 +5,7 @@ import {
   appliedTheme,
   LiveTokensTable,
   LowestContrastCard,
+  savedRestyles,
   useChangeTheme,
   useLiveTokens,
   useThemeInUrl,
@@ -12,7 +13,7 @@ import {
 import { ResetThemeButton } from "@/features/reset-theme";
 import { RestyleForm } from "@/features/restyle";
 import { ShareThemeButton } from "@/features/share-theme";
-import { Accordion, AccordionItem } from "@/shared/ui";
+import { Accordion, AccordionItem, Button } from "@/shared/ui";
 import styles from "./site-restyle.module.css";
 
 const wholeSite = () => document.documentElement;
@@ -32,6 +33,27 @@ export function SiteRestyle() {
             changeTheme(appliedTheme(answer));
           }}
         />
+        <div
+          className={styles.saved}
+          role="group"
+          aria-labelledby="saved-restyles-label"
+        >
+          <span className={styles.savedLabel} id="saved-restyles-label">
+            Or try a saved restyle, free:
+          </span>
+          {savedRestyles.map(({ name, theme: saved }) => (
+            <Button
+              key={name}
+              variant="quiet"
+              className={styles.savedButton}
+              onClick={() => {
+                changeTheme(saved);
+              }}
+            >
+              {name}
+            </Button>
+          ))}
+        </div>
       </div>
       <div className={styles.side}>
         <LowestContrastCard tokens={tokens} />
@@ -39,7 +61,7 @@ export function SiteRestyle() {
           <div className={styles.actions}>
             <p className={styles.applied}>
               The restyle lives in the address. Links on the site keep it, and
-              Back undoes it.
+              your browser&apos;s back button undoes it.
             </p>
             <ShareThemeButton />
             <ResetThemeButton
@@ -50,7 +72,7 @@ export function SiteRestyle() {
           </div>
         )}
       </div>
-      <Accordion className={styles.tokens} headingLevel={3}>
+      <Accordion className={styles.tokens} headingLevel={2}>
         <AccordionItem
           value="tokens"
           title="Show the live tokens"

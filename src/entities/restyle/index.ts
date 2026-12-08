@@ -7,6 +7,7 @@ export {
 } from "./model/restyle";
 export type {
   AppliedRestyleAnswer,
+  ChangeFromTheAsk,
   RestyleAllowance,
   RefusalCount,
   RestyleAnswer,
@@ -14,8 +15,11 @@ export type {
   RestyleOutcome,
   ThemeVariableValues,
 } from "./model/restyle";
+export { savedRestyles } from "./model/saved-restyles";
+export type { SavedRestyle } from "./model/saved-restyles";
 export { contrastRatio } from "./lib/contrast-ratio";
 export { appliedTheme } from "./lib/applied-theme";
+export { plainFieldName } from "./lib/field-names";
 export { decodeTheme, encodeTheme, themeParameter } from "./lib/theme-in-url";
 export { applyThemeVariables } from "./lib/apply-theme-variables";
 export { removeMotionVariables } from "./lib/motion-variables";

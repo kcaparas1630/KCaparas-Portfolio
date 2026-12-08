@@ -16,6 +16,7 @@
   max-width: 520px;
   font-size: 17px;
   color: var(--color-sign-ink);
+  text-wrap: pretty;
 }
 
 @media (prefers-reduced-motion: no-preference) {

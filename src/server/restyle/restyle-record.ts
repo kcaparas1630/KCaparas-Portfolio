@@ -1,8 +1,10 @@
 import "server-only";
-import { count, desc, eq, gte, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import { database } from "@/server/database";
 import { restyle, restyleRefusal } from "@/server/database/schema";
+import { restyleOutcomes } from "@/entities/restyle/model/restyle";
 import {
+  countsTowardVisitor,
   decideRestyleLimit,
   startOfUtcDay,
   type RestyleLimitDecision,
@@ -23,10 +25,10 @@ async function restylesToday(
   const [counts] = await reader
     .select({
       siteRestylesToday: count(),
-      visitorRestylesToday:
-        sql<number>`count(*) filter (where ${restyle.visitor} = ${visitor} and ${restyle.outcome} <> 'refused')`.mapWith(
-          Number,
-        ),
+      visitorRestylesToday: sql<number>`count(*) filter (where ${and(
+        eq(restyle.visitor, visitor),
+        inArray(restyle.outcome, restyleOutcomes.filter(countsTowardVisitor)),
+      )})`.mapWith(Number),
     })
     .from(restyle)
     .where(gte(restyle.createdAt, startOfUtcDay(now)));

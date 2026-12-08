@@ -59,14 +59,18 @@ export type RestyleStep =
 
 export function decideRestyleStep(progress: RestyleProgress): RestyleStep {
   if (progress.stage === "recorded") {
-    const givenBack = progress.stored && progress.answer.kind === "refused";
+    const { answer, restylesLeft, stored } = progress;
 
     return {
       kind: "answer",
-      answer: {
-        ...progress.answer,
-        restylesLeft: progress.restylesLeft + (givenBack ? 1 : 0),
-      },
+      answer:
+        answer.kind === "refused"
+          ? {
+              ...answer,
+              restylesLeft: restylesLeft + (stored ? 1 : 0),
+              restyleGivenBack: stored,
+            }
+          : { ...answer, restylesLeft },
     };
   }
 

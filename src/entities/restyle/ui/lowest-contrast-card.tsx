@@ -23,7 +23,9 @@ export function LowestContrastCard({ tokens, within = "site" }: Properties) {
   return (
     <div className={styles.card}>
       <p className={styles.label}>
-        Lowest contrast {within === "site" ? "on this site" : "in the demo"}
+        {within === "site"
+          ? "Lowest contrast of the pairs the server checks"
+          : "Lowest contrast in the demo"}
       </p>
       <p className={styles.reading}>
         <span className={styles.ratio}>
@@ -35,11 +37,12 @@ export function LowestContrastCard({ tokens, within = "site" }: Properties) {
       </p>
       {lowest !== undefined && (
         <p className={styles.passMark} data-passes={passes ? "" : undefined}>
+          <span aria-hidden="true">{passes ? "✓" : "✕"}</span>{" "}
           {passes ? "Readable: words need 4.5:1" : "Below the 4.5:1 words need"}
         </p>
       )}
       <p className={styles.note}>
-        The server refuses or fixes a theme with any pair below 4.5:1.
+        The server moves any colour below 4.5:1 before the page changes.
       </p>
     </div>
   );

@@ -43,7 +43,10 @@ describe("the site's own contrast check", () => {
 
 describe("fixing a theme's colours for this site", () => {
   it("leaves Kent's design as it is", () => {
-    expect(fixColoursForSite({})).toEqual({ theme: {}, fixes: [] });
+    expect(fixColoursForSite({}, "colours left out")).toEqual({
+      theme: {},
+      fixes: [],
+    });
   });
 
   it("leaves a theme alone when its primary colour already reads against its text colour", () => {
@@ -52,15 +55,21 @@ describe("fixing a theme's colours for this site", () => {
       colours: { primary: "#3b2f8f" },
     };
 
-    expect(fixColoursForSite(theme)).toEqual({ theme, fixes: [] });
+    expect(fixColoursForSite(theme, "colours left out")).toEqual({
+      theme,
+      fixes: [],
+    });
   });
 
   it("darkens a primary colour that matches a light text colour until the navigation reads at 4.5:1", () => {
-    const { theme, fixes } = fixColoursForSite({
-      text: { colour: "#9dff3a" },
-      background: { page: "#0b0f0a" },
-      colours: { primary: "#9dff3a" },
-    });
+    const { theme, fixes } = fixColoursForSite(
+      {
+        text: { colour: "#9dff3a" },
+        background: { page: "#0b0f0a" },
+        colours: { primary: "#9dff3a" },
+      },
+      "colours left out",
+    );
     const primary = theme.colours?.primary ?? "";
 
     expect(contrastRatio(primary, "#9dff3a")).toBeGreaterThanOrEqual(4.5);
@@ -74,7 +83,10 @@ describe("fixing a theme's colours for this site", () => {
   });
 
   it("moves Kent's yellow when a light text colour leaves it unreadable in the navigation", () => {
-    const { theme, fixes } = fixColoursForSite({ text: { colour: "#f2efe6" } });
+    const { theme, fixes } = fixColoursForSite(
+      { text: { colour: "#f2efe6" } },
+      "colours left out",
+    );
     const primary = theme.colours?.primary ?? "";
 
     expect(contrastRatio(primary, "#f2efe6")).toBeGreaterThanOrEqual(4.5);
@@ -84,18 +96,24 @@ describe("fixing a theme's colours for this site", () => {
   });
 
   it("lightens a primary colour that sits too close to a dark text colour", () => {
-    const { theme } = fixColoursForSite({ colours: { primary: "#2a3a33" } });
+    const { theme } = fixColoursForSite(
+      { colours: { primary: "#2a3a33" } },
+      "colours left out",
+    );
     const primary = theme.colours?.primary ?? "";
 
     expect(contrastRatio(primary, "#13261f")).toBeGreaterThanOrEqual(4.5);
   });
 
   it("fills in muted words and the red accent a dark theme left out, so they read on both backgrounds", () => {
-    const { theme, fixes } = fixColoursForSite({
-      text: { colour: "#f2efe6" },
-      background: { page: "#0b0f0a", panel: "#141a16" },
-      colours: { primary: "#3b2f8f" },
-    });
+    const { theme, fixes } = fixColoursForSite(
+      {
+        text: { colour: "#f2efe6" },
+        background: { page: "#0b0f0a", panel: "#141a16" },
+        colours: { primary: "#3b2f8f" },
+      },
+      "colours left out",
+    );
     const muted = theme.text?.mutedColour ?? "";
     const error = theme.colours?.error ?? "";
 
@@ -117,6 +135,9 @@ describe("fixing a theme's colours for this site", () => {
       colours: { primary: "#3b2f8f", error: "#ff8a7a" },
     };
 
-    expect(fixColoursForSite(theme)).toEqual({ theme, fixes: [] });
+    expect(fixColoursForSite(theme, "colours left out")).toEqual({
+      theme,
+      fixes: [],
+    });
   });
 });

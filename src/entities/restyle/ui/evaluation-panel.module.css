@@ -31,6 +31,7 @@
 .unread {
   max-width: 64ch;
   margin: 0;
+  text-wrap: pretty;
   padding: 16px 18px;
   border: 3px dashed var(--color-timetable-grey);
   background: var(--color-panel-white);
@@ -44,13 +45,6 @@
 }
 
 @media (max-width: 900px) {
-  .lead {
-    max-width: 64ch;
-    margin: 0;
-    font-size: 19px;
-    text-wrap: pretty;
-  }
-
   .tables {
     grid-template-columns: 1fr;
   }

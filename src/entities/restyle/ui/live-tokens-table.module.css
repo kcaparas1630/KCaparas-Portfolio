@@ -1,14 +1,19 @@
 .field {
+  display: flex;
+  flex-direction: column;
   font-weight: 700;
 }
 
+.code,
 .variable {
   color: var(--color-timetable-grey);
   font-size: 14px;
+  font-weight: 400;
   font-variant-ligatures: none;
   font-feature-settings:
     "liga" 0,
     "calt" 0;
+  white-space: nowrap;
 }
 
 .value {

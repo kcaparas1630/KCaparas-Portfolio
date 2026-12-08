@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/shared/ui";
 import styles from "./share-theme-button.module.css";
 
@@ -14,6 +14,18 @@ const statusLines: Record<Copying, string> = {
 
 export function ShareThemeButton({ className }: { className?: string }) {
   const [copying, setCopying] = useState<Copying>("ready");
+
+  useEffect(() => {
+    if (copying === "ready") return;
+
+    const timer = setTimeout(() => {
+      setCopying("ready");
+    }, 5000);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [copying]);
 
   async function copyLink() {
     try {
@@ -31,7 +43,7 @@ export function ShareThemeButton({ className }: { className?: string }) {
         variant="quiet"
         onClick={() => void copyLink()}
       >
-        {copying === "copied" ? "Link copied" : "Copy share link"}
+        Copy share link
       </Button>
       <span className={styles.status} role="status">
         {statusLines[copying]}

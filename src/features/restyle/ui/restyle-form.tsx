@@ -29,7 +29,7 @@ const examplePrompts = [
 function charactersLeft(length: number, limit: number) {
   const left = limit - length;
 
-  if (length === 0) return "";
+  if (length === 0) return `Up to ${String(limit)} characters`;
 
   return left < 0
     ? `${String(-left)} over the limit of ${String(limit)}`
@@ -160,11 +160,17 @@ export function RestyleForm({
               event.currentTarget.value,
             );
           }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+              event.preventDefault();
+              form.current?.requestSubmit();
+            }
+          }}
           placeholder="A mood, a place or a thing"
           disabled={shut}
         />
       </Field>
-      {!shut && prompt === "" && (
+      {!shut && (
         <div
           className={styles.examples}
           role="group"
@@ -199,7 +205,14 @@ export function RestyleForm({
           Restyle
         </Button>
         {closed === undefined && (
-          <span className={styles.left}>{restylesLeftLine(restylesLeft)}</span>
+          <span className={styles.left}>
+            {restylesLeftLine(restylesLeft)}
+            {!shut && (
+              <span className={styles.shortcut}>
+                <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Enter</kbd> sends
+              </span>
+            )}
+          </span>
         )}
       </div>
       <RestyleAnswerNote answer={answer ?? closed} working={working} />

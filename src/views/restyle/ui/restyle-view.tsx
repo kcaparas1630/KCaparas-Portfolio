@@ -1,6 +1,13 @@
 import { EvaluationPanel } from "@/entities/restyle";
+import { EmailKentButton } from "@/features/contact-kent";
 import { getRestyleEvaluation } from "@/server/restyle";
-import { PageIntro, TextLink } from "@/shared/ui";
+import {
+  Accordion,
+  AccordionItem,
+  ButtonLink,
+  PageIntro,
+  TextLink,
+} from "@/shared/ui";
 import { SiteRestyle } from "@/widgets/site-restyle";
 import styles from "./restyle-view.module.css";
 
@@ -16,17 +23,29 @@ export async function RestyleView() {
   return (
     <>
       <PageIntro title="Restyle this site" lede={RESTYLE_LEDE} />
-      <p className={styles.source}>
-        Claude Haiku 5.5 can only answer through two tools: a theme built from
-        bottega-ui&apos;s theme schema, or a note that the prompt described no
-        look.{" "}
-        <TextLink href={restyleCode} external>
-          Read the server code
-        </TextLink>
-        .
-      </p>
       <SiteRestyle />
+      <Accordion className={styles.bounds} headingLevel={2}>
+        <AccordionItem value="bounds" title="How Claude is kept in bounds">
+          <p className={styles.source}>
+            Claude Haiku 5.5 can only answer through two tools: a theme built
+            from bottega-ui&apos;s theme schema, or a note that the prompt
+            described no look. The server checks the theme, moves any colour
+            that can&apos;t be read, and never lets the prompt change a word, a
+            link or a line of code.{" "}
+            <TextLink href={restyleCode} external>
+              Read the server code
+            </TextLink>
+            .
+          </p>
+        </AccordionItem>
+      </Accordion>
       <EvaluationPanel evaluation={evaluation} />
+      <div className={styles.next}>
+        <ButtonLink href="/projects/bottega-ui" quiet>
+          How bottega-ui was built
+        </ButtonLink>
+        <EmailKentButton>Email Kent</EmailKentButton>
+      </div>
     </>
   );
 }

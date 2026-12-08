@@ -102,7 +102,12 @@ describe("asking the model for a theme", () => {
   it("moves the colours itself when Claude's second theme still cannot be read, and lists what changed from the ask", async () => {
     const claude = fakeClaude(() =>
       Promise.resolve(
-        answerWith([themeToolCall({ text: { mutedColour: "#aaaaaa" } })]),
+        answerWith([
+          themeToolCall({
+            text: { mutedColour: "#aaaaaa" },
+            askedColours: [{ field: "text.mutedColour", colour: "#aaaaaa" }],
+          }),
+        ]),
       ),
     );
 
@@ -116,8 +121,63 @@ describe("asking the model for a theme", () => {
     }
 
     expect(answer.kind === "fixed" && answer.changesFromTheAsk).toEqual([
-      { field: "text.mutedColour", from: "#aaaaaa", to: muted },
+      { field: "text.mutedColour", asked: "#aaaaaa", shown: muted },
     ]);
+  });
+
+  it("never lists a colour Claude chose itself as a change from the ask, even when its first theme was refused", async () => {
+    const answers = [
+      { text: { mutedColour: "#aaaaaa" } },
+      { text: { mutedColour: "#555555" } },
+    ];
+    const claude = fakeClaude(() =>
+      Promise.resolve(answerWith([themeToolCall(answers.shift())])),
+    );
+
+    expect(await askForTheme(claude, "faint pencil notes")).toEqual({
+      kind: "passed",
+      theme: { text: { mutedColour: "#555555" } },
+      variables: { "--color-timetable-grey": "#555555" },
+    });
+  });
+
+  it("applies a readable theme whatever colours Claude sends twice, so no restyle is refused for contrast", async () => {
+    let seed = 7;
+    const nextColour = () =>
+      `#${[0, 1, 2]
+        .map(() => {
+          seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648;
+
+          return Math.floor((seed / 2_147_483_648) * 256)
+            .toString(16)
+            .padStart(2, "0");
+        })
+        .join("")}`;
+    const themes = [
+      {
+        text: { colour: "#56bee6" },
+        background: { page: "#2e3e57", panel: "#22a9d0" },
+        border: { colour: "#8d492f" },
+        colours: { primary: "#99a4ea" },
+      },
+      ...Array.from({ length: 300 }, () => ({
+        text: { colour: nextColour(), mutedColour: nextColour() },
+        background: { page: nextColour(), panel: nextColour() },
+        border: { colour: nextColour() },
+        colours: { primary: nextColour(), error: nextColour() },
+      })),
+    ];
+    const kinds = new Set<string>();
+
+    for (const theme of themes) {
+      const claude = fakeClaude(() =>
+        Promise.resolve(answerWith([themeToolCall(theme)])),
+      );
+
+      kinds.add((await askForTheme(claude, "clashing colours")).kind);
+    }
+
+    expect([...kinds]).not.toContain("refused");
   });
 
   it("refuses a theme bottega-ui refuses, with each field and reason", async () => {
@@ -167,7 +227,10 @@ describe("asking the model for a theme", () => {
 
   it("gives Claude the refusals and one more try, and applies its closer theme as fixed, listing what changed from the ask", async () => {
     const answers = [
-      { text: { mutedColour: "#aaaaaa" } },
+      {
+        text: { mutedColour: "#aaaaaa" },
+        askedColours: [{ field: "text.mutedColour", colour: "#aaaaaa" }],
+      },
       { text: { mutedColour: "#555555" } },
     ];
     const claude = fakeClaude(() =>
@@ -180,7 +243,7 @@ describe("asking the model for a theme", () => {
       variables: { "--color-timetable-grey": "#555555" },
       fixes: [],
       changesFromTheAsk: [
-        { field: "text.mutedColour", from: "#aaaaaa", to: "#555555" },
+        { field: "text.mutedColour", asked: "#aaaaaa", shown: "#555555" },
       ],
     });
     expect(claude.requests).toHaveLength(2);
@@ -327,7 +390,7 @@ describe("asking the model for a theme", () => {
       colours: { primary: "#a3e635", error: "#6b1208" },
     });
     expect(answer.kind === "fixed" && answer.changesFromTheAsk).toEqual([
-      { field: "text.colour", from: "#a3e635", to: "#1f3d0c" },
+      { field: "text.colour", asked: "#a3e635", shown: "#1f3d0c" },
     ]);
     expect(answer.kind === "fixed" && answer.fixes).toEqual([]);
   });
@@ -360,7 +423,7 @@ describe("asking the model for a theme", () => {
     expect(answer.kind).toBe("fixed");
     expect(
       answer.kind === "fixed" &&
-        answer.changesFromTheAsk?.map(({ field, from }) => [field, from]),
+        answer.changesFromTheAsk?.map(({ field, asked }) => [field, asked]),
     ).toEqual([
       ["text.colour", "#a3e635"],
       ["text.mutedColour", "#a3e635"],
@@ -385,7 +448,7 @@ describe("asking the model for a theme", () => {
     const answer = await askForTheme(claude, "pale grey notes");
 
     expect(answer.kind === "fixed" && answer.changesFromTheAsk).toEqual([
-      { field: "text.mutedColour", from: "#aaaaaa", to: "#696969" },
+      { field: "text.mutedColour", asked: "#aaaaaa", shown: "#696969" },
     ]);
     expect(answer.kind === "fixed" && answer.fixes).toEqual([]);
   });

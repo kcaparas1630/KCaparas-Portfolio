@@ -2,6 +2,7 @@ import {
   restyleLimit,
   type LimitedAnswer,
   type RestyleAllowance,
+  type RestyleOutcome,
 } from "@/entities/restyle/model/restyle";
 
 export interface RestylesToday {
@@ -12,6 +13,10 @@ export interface RestylesToday {
 
 export type RestyleLimitDecision =
   { kind: "allowed"; restylesLeft: number } | LimitedAnswer;
+
+export function countsTowardVisitor(outcome: RestyleOutcome): boolean {
+  return outcome !== "refused";
+}
 
 export function startOfUtcDay(now: Date, daysAhead = 0): Date {
   return new Date(

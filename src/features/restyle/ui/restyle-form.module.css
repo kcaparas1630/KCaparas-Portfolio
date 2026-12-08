@@ -35,14 +35,32 @@
 }
 
 .left {
+  display: flex;
+  flex-direction: column;
   color: var(--color-sign-ink);
   font-size: 15px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
+.shortcut {
+  color: var(--color-timetable-grey);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.shortcut kbd {
+  font-family: var(--font-house);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 @media (pointer: coarse) {
   .example {
     min-height: 44px;
+  }
+
+  .shortcut {
+    display: none;
   }
 }

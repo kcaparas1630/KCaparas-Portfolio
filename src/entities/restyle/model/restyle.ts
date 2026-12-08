@@ -50,6 +50,12 @@ export type ThemeVariableValues = Extract<
   { accepted: true }
 >["variables"];
 
+export interface ChangeFromTheAsk {
+  field: string;
+  asked: string;
+  shown: string;
+}
+
 export type ThemeAnswer =
   | { kind: "passed"; theme: Theme; variables: ThemeVariableValues }
   | {
@@ -57,7 +63,7 @@ export type ThemeAnswer =
       theme: Theme;
       variables: ThemeVariableValues;
       fixes: ThemeFix[];
-      changesFromTheAsk?: ThemeFix[];
+      changesFromTheAsk?: ChangeFromTheAsk[];
     }
   | { kind: "refused"; refusals: ThemeRefusal[] }
   | { kind: "model error" };
@@ -71,7 +77,11 @@ export interface LimitedAnswer {
 }
 
 export type RestyleAnswer =
-  | (ThemeAnswer & { restylesLeft: number })
+  | (Exclude<ThemeAnswer, { kind: "refused" }> & { restylesLeft: number })
+  | (Extract<ThemeAnswer, { kind: "refused" }> & {
+      restylesLeft: number;
+      restyleGivenBack: boolean;
+    })
   | { kind: "prompt empty" }
   | { kind: "prompt too long"; promptLength: number }
   | LimitedAnswer

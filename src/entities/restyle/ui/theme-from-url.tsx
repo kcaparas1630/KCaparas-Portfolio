@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { carryQuery } from "@/shared/lib/carried-query";
 import { usePrefersReducedMotion } from "@/shared/lib/reduced-motion";
 import { applyThemeVariables } from "../lib/apply-theme-variables";
+import { textTone } from "../lib/text-tone";
 import { decodeTheme, themeParameter } from "../lib/theme-in-url";
 import { visitorThemeVariables } from "../lib/visitor-theme-variables";
 
@@ -19,7 +20,7 @@ export function ThemeFromUrl() {
         ? undefined
         : visitorThemeVariables(theme, { prefersReducedMotion });
 
-    if (value === null || variables === undefined) {
+    if (value === null || theme === undefined || variables === undefined) {
       carryQuery("");
 
       return;
@@ -27,7 +28,15 @@ export function ThemeFromUrl() {
 
     carryQuery(new URLSearchParams({ [themeParameter]: value }).toString());
 
-    return applyThemeVariables(document.documentElement, variables);
+    const page = document.documentElement;
+    const removeVariables = applyThemeVariables(page, variables);
+
+    page.dataset.restyleText = textTone(theme);
+
+    return () => {
+      removeVariables();
+      delete page.dataset.restyleText;
+    };
   }, [value, prefersReducedMotion]);
 
   return null;

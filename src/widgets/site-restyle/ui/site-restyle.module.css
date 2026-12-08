@@ -44,7 +44,37 @@
   max-width: none;
 }
 
-.workspace .tokens h3 {
+.workspace .tokens h2 {
   font-family: var(--font-house);
   line-height: normal;
+}
+
+.saved {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.savedLabel {
+  flex-basis: 100%;
+  color: var(--color-timetable-grey);
+  font-size: 15px;
+}
+
+.savedButton {
+  min-height: 32px;
+  padding: 2px 10px;
+  border-width: 2px;
+  font-family: var(--font-house);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+@media (pointer: coarse) {
+  .savedButton {
+    min-height: 44px;
+  }
 }
