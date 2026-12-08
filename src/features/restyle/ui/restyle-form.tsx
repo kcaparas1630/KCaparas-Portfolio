@@ -149,7 +149,7 @@ export function RestyleForm({
           rows={2}
           maxRows={4}
           required
-          characterLimit={restyleLimit.promptLength}
+          characterLimit={shut ? undefined : restyleLimit.promptLength}
           countName={charactersLeft}
           value={prompt}
           onChange={(event) => {

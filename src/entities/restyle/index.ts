@@ -20,6 +20,7 @@ export type { SavedRestyle } from "./model/saved-restyles";
 export { contrastRatio } from "./lib/contrast-ratio";
 export { appliedTheme } from "./lib/applied-theme";
 export { plainFieldName } from "./lib/field-names";
+export { splitFixesBySize } from "./lib/fix-size";
 export { decodeTheme, encodeTheme, themeParameter } from "./lib/theme-in-url";
 export { applyThemeVariables } from "./lib/apply-theme-variables";
 export { removeMotionVariables } from "./lib/motion-variables";

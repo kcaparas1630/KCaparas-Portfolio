@@ -2,6 +2,7 @@ import {
   noLookRefusal,
   plainFieldName,
   refusalInPlainWords,
+  splitFixesBySize,
   restyleLimit,
   restyleOutcomeNames,
   suggestionsFor,
@@ -34,6 +35,13 @@ const countWords = [
 
 function counted(count: number, one: string, many: string): string {
   return `${countWords[count] ?? String(count)} ${count === 1 ? one : many}`;
+}
+
+function listed(names: string[]): string {
+  const withThe = names.map((name) => `the ${name}`);
+  const last = withThe.pop() ?? "";
+
+  return withThe.length === 0 ? last : `${withThe.join(", ")} and ${last}`;
 }
 
 function sentenceStart(words: string): string {
@@ -110,6 +118,7 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
 
     case "fixed": {
       const fromTheAsk = answer.changesFromTheAsk ?? [];
+      const { noticeable, slight } = splitFixesBySize(answer.fixes);
 
       return (
         <>
@@ -130,22 +139,30 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
               />
             </>
           )}
-          {answer.fixes.length > 0 && (
+          {noticeable.length > 0 && (
             <>
               <p>
-                The site moved{" "}
-                {counted(answer.fixes.length, "colour", "colours")} Claude
-                picked, so every word reads at 4.5:1:
+                The site moved {counted(noticeable.length, "colour", "colours")}{" "}
+                so every word reads at 4.5:1:
               </p>
               <ColourMoves
-                beforeLabel="Claude"
-                moves={answer.fixes.map(({ field, from, to }) => ({
+                beforeLabel="was"
+                moves={noticeable.map(({ field, from, to }) => ({
                   field,
                   before: from,
                   after: to,
                 }))}
               />
             </>
+          )}
+          {slight.length > 0 && (
+            <p>
+              The site {noticeable.length > 0 ? "also " : ""}nudged{" "}
+              {listed(
+                slight.map(({ field }) => plainFieldName(field).toLowerCase()),
+              )}{" "}
+              slightly, so every word reads at 4.5:1.
+            </p>
           )}
         </>
       );
