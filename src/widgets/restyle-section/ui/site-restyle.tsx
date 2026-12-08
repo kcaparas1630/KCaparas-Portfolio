@@ -1,11 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import {
   TextContrast,
   ThemeTokens,
-  themeHref,
   useLiveTokens,
+  useReplaceTheme,
   useThemeInUrl,
 } from "@/entities/restyle";
 import { ResetThemeButton } from "@/features/reset-theme";
@@ -16,7 +15,7 @@ import styles from "./restyle-section.module.css";
 const wholeSite = () => document.documentElement;
 
 export function SiteRestyle() {
-  const router = useRouter();
+  const replaceTheme = useReplaceTheme();
   const theme = useThemeInUrl();
   const tokens = useLiveTokens(wholeSite);
 
@@ -24,11 +23,7 @@ export function SiteRestyle() {
     <div className={styles.workspace}>
       <RestyleForm
         label="Describe a look for this site"
-        onPassed={(passed) => {
-          router.replace(themeHref(globalThis.location.href, passed), {
-            scroll: false,
-          });
-        }}
+        onPassed={replaceTheme}
       />
       <div className={styles.side}>
         <TextContrast tokens={tokens} />

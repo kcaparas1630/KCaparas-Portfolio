@@ -1,7 +1,5 @@
 import { themeVariables, type Theme } from "bottega-ui/tokens";
-import { themeFontFamilies } from "../model/restyle";
-
-export type ThemeVariableValues = Record<`--${string}`, string>;
+import { themeFontFamilies, type ThemeVariableValues } from "../model/restyle";
 
 export function visitorThemeVariables(
   theme: Theme,

@@ -8,19 +8,14 @@ export type {
   RestyleAnswer,
   RestyleEvaluation,
   RestyleOutcome,
+  ThemeVariableValues,
 } from "./model/restyle";
 export { contrastRatio } from "./lib/contrast-ratio";
-export {
-  decodeTheme,
-  encodeTheme,
-  themeHref,
-  themeParameter,
-} from "./lib/theme-in-url";
-export {
-  visitorThemeVariables,
-  type ThemeVariableValues,
-} from "./lib/visitor-theme-variables";
+export { decodeTheme, encodeTheme, themeParameter } from "./lib/theme-in-url";
+export { applyThemeVariables } from "./lib/apply-theme-variables";
+export { visitorThemeVariables } from "./lib/visitor-theme-variables";
 export { useLiveTokens } from "./model/use-live-tokens";
+export { useReplaceTheme } from "./model/use-replace-theme";
 export { useThemeInUrl } from "./model/use-theme-in-url";
 export { EvaluationPanel } from "./ui/evaluation-panel";
 export { TextContrast } from "./ui/text-contrast";

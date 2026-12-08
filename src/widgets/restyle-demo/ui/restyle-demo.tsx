@@ -3,6 +3,7 @@
 import type { Theme } from "bottega-ui/tokens";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  applyThemeVariables,
   TextContrast,
   ThemeTokens,
   useLiveTokens,
@@ -40,15 +41,7 @@ export function RestyleDemo() {
 
     if (element === null || variables === undefined) return;
 
-    const names = Object.keys(variables);
-
-    for (const [name, setting] of Object.entries(variables)) {
-      element.style.setProperty(name, setting);
-    }
-
-    return () => {
-      for (const name of names) element.style.removeProperty(name);
-    };
+    return applyThemeVariables(element, variables);
   }, [variables]);
 
   return (

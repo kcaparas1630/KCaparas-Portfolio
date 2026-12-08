@@ -1,4 +1,4 @@
-import type { Theme, ThemeRefusal } from "bottega-ui/tokens";
+import type { Theme, ThemeRefusal, ThemeVariables } from "bottega-ui/tokens";
 
 export const restyleLimit = {
   perVisitorPerDay: 3,
@@ -21,8 +21,13 @@ export const restyleOutcomes = [
 
 export type RestyleOutcome = (typeof restyleOutcomes)[number];
 
+export type ThemeVariableValues = Extract<
+  ThemeVariables,
+  { accepted: true }
+>["variables"];
+
 export type RestyleAnswer =
-  | { kind: "passed"; theme: Theme; variables: Record<`--${string}`, string> }
+  | { kind: "passed"; theme: Theme; variables: ThemeVariableValues }
   | { kind: "refused"; refusals: ThemeRefusal[] }
   | { kind: "model error" }
   | { kind: "prompt empty" }
