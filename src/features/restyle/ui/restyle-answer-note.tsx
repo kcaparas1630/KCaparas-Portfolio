@@ -126,8 +126,9 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     case "model error": {
       return (
         <p>
-          Claude did not send a usable theme. Nothing changed. Try again, or
-          describe the look another way.
+          Claude did not send a usable theme, so nothing changed. It still used
+          one of today&apos;s restyles. Try again, or describe the look another
+          way.
         </p>
       );
     }
@@ -170,11 +171,26 @@ interface Properties {
   working: boolean;
 }
 
+const announcements: Partial<Record<NoteState, string>> = {
+  working: "Asking Claude for a theme.",
+  passed: "Theme applied.",
+  fixed: "Theme applied after a contrast fix.",
+  refused: "Theme refused. Nothing changed.",
+  "model error": "Claude sent no usable theme. Nothing changed.",
+  "prompt empty": "Describe a look first.",
+  "prompt too long": "The prompt is too long.",
+  limited: "No restyles left for now.",
+  unavailable: "Restyle is switched off.",
+};
+
 export function RestyleAnswerNote({ answer, working }: Properties) {
   const state: NoteState = working ? "working" : (answer?.kind ?? "idle");
 
   return (
-    <div className={styles.note} data-state={state} role="status">
+    <div className={styles.note} data-state={state}>
+      <p className="sr-only" role="status">
+        {announcements[state] ?? ""}
+      </p>
       <span className={styles.state}>{stateNames[state]}</span>
       <div className={styles.message}>
         {state === "idle" && (

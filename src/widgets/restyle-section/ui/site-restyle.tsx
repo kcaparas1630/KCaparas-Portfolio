@@ -51,7 +51,11 @@ export function SiteRestyle() {
         )}
       </div>
       <Accordion className={styles.tokens} headingLevel={3}>
-        <AccordionItem value="tokens" title="Show the live tokens">
+        <AccordionItem
+          value="tokens"
+          title="Show the live tokens"
+          classNames={{ content: styles.tokenPanel }}
+        >
           <LiveTokensTable
             tokens={tokens}
             theme={theme}

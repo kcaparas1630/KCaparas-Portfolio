@@ -36,13 +36,23 @@ function EvaluationTables({ evaluation }: { evaluation: RestyleEvaluation }) {
   }
 
   const { passed, fixed, refused } = evaluation.counts;
+  const modelErrors = evaluation.counts["model error"];
+  const endings = [
+    passed + fixed > 0 &&
+      `${String(passed + fixed)} changed the page${fixed > 0 ? `, ${String(fixed)} of them after a contrast fix` : ""}`,
+    refused > 0 && `${String(refused)} the server refused`,
+    modelErrors > 0 &&
+      `${String(modelErrors)} ended without a usable theme from Claude`,
+  ].filter((ending) => ending !== false);
 
   return (
     <>
       <p className={styles.lead}>
-        {plural(total, "restyle has", "restyles have")} reached Claude.{" "}
-        {String(passed + fixed)} changed the page, {String(fixed)} of them after
-        a contrast fix, and {String(refused)} the server refused.
+        {plural(total, "restyle has", "restyles have")} reached Claude:{" "}
+        {endings.length > 1
+          ? `${endings.slice(0, -1).join(", ")} and ${endings.at(-1) ?? ""}`
+          : endings[0]}
+        .
       </p>
       <div className={styles.tables}>
         <Table

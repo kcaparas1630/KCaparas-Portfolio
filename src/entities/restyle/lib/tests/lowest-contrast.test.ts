@@ -1,4 +1,4 @@
-import { lowestContrast } from "../lowest-contrast";
+import { lowestContrast, pairsInTheComponents } from "../lowest-contrast";
 
 const kentsTokens = {
   "--color-sign-ink": "#13261f",
@@ -29,5 +29,14 @@ describe("the lowest contrast on the page", () => {
 
   it("has no lowest pair until the page's colours can be read", () => {
     expect(lowestContrast({})).toBeUndefined();
+  });
+
+  it("measures only the pairs the bottega-ui demo shows when asked about its components", () => {
+    const lowest = lowestContrast(
+      { ...kentsTokens, "--color-line-yellow": "#2a3a33" },
+      pairsInTheComponents,
+    );
+
+    expect(lowest?.pair).toBe("help text on the form panel");
   });
 });

@@ -18,7 +18,7 @@ export function RestyleSection({
       aria-labelledby="ai-title"
       data-motion="page"
     >
-      <Heading id="ai-title">Restyle this page</Heading>
+      <Heading id="ai-title">Restyle this site</Heading>
       <p className={styles.intro}>
         Describe a look and Claude picks this site&apos;s colours, typeface,
         corners and motion. The server checks every value for readable contrast

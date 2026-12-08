@@ -35,7 +35,7 @@ export function WorkbookHero() {
               If you&apos;re hiring, let&apos;s talk →
             </EmailKentButton>
             <ButtonLink className={styles.ghost} href="#ai" quiet>
-              Restyle this page with AI
+              Restyle this site with AI
             </ButtonLink>
           </div>
           <MarginNote className={styles.noteName} tilt={-4} writeAfter={1150}>

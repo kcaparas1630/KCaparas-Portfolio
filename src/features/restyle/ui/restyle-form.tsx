@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useRef,
   useState,
   useTransition,
   type SubmitEvent,
@@ -59,7 +60,21 @@ function restylesLeftAfter(
   return allowance?.kind === "open" ? allowance.restylesLeft : undefined;
 }
 
-function restylesLeftLine(left: number): string {
+function choosePrompt(
+  setPrompt: (prompt: string) => void,
+  setAnswer: (answer: RestyleAnswer | undefined) => void,
+  answer: RestyleAnswer | undefined,
+  prompt: string,
+) {
+  setPrompt(prompt);
+  if (answer?.kind !== "limited" && answer?.kind !== "unavailable") {
+    setAnswer(undefined);
+  }
+}
+
+function restylesLeftLine(left: number | undefined): string {
+  if (left === undefined) return "Checking today's restyles…";
+
   if (left === 0) return "No restyles left today. Your last theme stays.";
 
   return `${String(left)} of ${String(restyleLimit.perVisitorPerDay)} restyles left today`;
@@ -79,6 +94,7 @@ export function RestyleForm({
   const [allowance, setAllowance] = useState<RestyleAllowance | undefined>();
   const [working, startWorking] = useTransition();
   const examplesId = useId();
+  const form = useRef<HTMLFormElement>(null);
   const closed = closedBy(answer, allowance);
   const restylesLeft = restylesLeftAfter(answer, allowance);
   const shut = closed !== undefined || restylesLeft === 0;
@@ -124,7 +140,7 @@ export function RestyleForm({
   }
 
   return (
-    <form className={styles.form} onSubmit={sendPrompt}>
+    <form className={styles.form} onSubmit={sendPrompt} ref={form}>
       <Field label={label}>
         <Textarea
           name="prompt"
@@ -135,7 +151,12 @@ export function RestyleForm({
           countName={charactersLeft}
           value={prompt}
           onChange={(event) => {
-            setPrompt(event.currentTarget.value);
+            choosePrompt(
+              setPrompt,
+              setAnswer,
+              answer,
+              event.currentTarget.value,
+            );
           }}
           placeholder="A mood, a place or a thing"
           disabled={shut}
@@ -156,7 +177,8 @@ export function RestyleForm({
               className={styles.example}
               variant="quiet"
               onClick={() => {
-                setPrompt(example);
+                choosePrompt(setPrompt, setAnswer, answer, example);
+                form.current?.querySelector("textarea")?.focus();
               }}
             >
               {example}
@@ -169,12 +191,12 @@ export function RestyleForm({
           type="submit"
           variant="primary"
           loading={working}
-          disabled={shut || tooLong}
+          disabled={shut || tooLong || allowance === undefined}
           forward
         >
           Restyle
         </Button>
-        {restylesLeft !== undefined && (
+        {closed === undefined && (
           <span className={styles.left}>{restylesLeftLine(restylesLeft)}</span>
         )}
       </div>

@@ -18,3 +18,18 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+
+.verdict {
+  justify-self: start;
+  padding: 2px 8px;
+  border: 2px solid var(--color-signal-red);
+  color: var(--color-sign-ink);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.verdict[data-passes] {
+  border-color: var(--color-sign-ink);
+}

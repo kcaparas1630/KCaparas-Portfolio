@@ -19,6 +19,7 @@
   max-width: 58ch;
   margin: 0;
   font-size: 19px;
+  text-wrap: pretty;
 }
 
 .workspace {
@@ -85,4 +86,8 @@
 .section .tokens h3 {
   font-family: var(--font-house);
   line-height: normal;
+}
+
+.tokens .tokenPanel {
+  max-width: none;
 }

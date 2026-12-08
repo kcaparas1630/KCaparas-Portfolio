@@ -72,7 +72,7 @@ export function RestyleDemo() {
           />
         </div>
         <div className={styles.side}>
-          <LowestContrastCard tokens={tokens} />
+          <LowestContrastCard tokens={tokens} within="components" />
           {applied !== undefined && (
             <Button
               className={styles.reset}
@@ -108,7 +108,11 @@ export function RestyleDemo() {
         </List>
       </div>
       <Accordion className={styles.tokens} headingLevel={3}>
-        <AccordionItem value="tokens" title="Show the live tokens in the demo">
+        <AccordionItem
+          value="tokens"
+          title="Show the live tokens in the demo"
+          classNames={{ content: styles.tokenPanel }}
+        >
           <LiveTokensTable
             tokens={tokens}
             theme={applied === undefined ? undefined : appliedTheme(applied)}

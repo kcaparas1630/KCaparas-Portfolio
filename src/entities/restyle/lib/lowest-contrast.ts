@@ -1,11 +1,13 @@
 import type { LiveTokens, TokenVariable } from "../model/use-live-tokens";
 import { contrastRatio } from "./contrast-ratio";
 
-const pairsOnThePage: {
+export interface ContrastPair {
   words: TokenVariable;
   behind: TokenVariable;
   pair: string;
-}[] = [
+}
+
+export const pairsOnTheSite: ContrastPair[] = [
   {
     words: "--color-sign-ink",
     behind: "--color-stone-ground",
@@ -33,13 +35,34 @@ const pairsOnThePage: {
   },
 ];
 
+export const pairsInTheComponents: ContrastPair[] = [
+  {
+    words: "--color-sign-ink",
+    behind: "--color-stone-ground",
+    pair: "labels on the demo's background",
+  },
+  {
+    words: "--color-sign-ink",
+    behind: "--color-panel-white",
+    pair: "labels on the form panel",
+  },
+  {
+    words: "--color-timetable-grey",
+    behind: "--color-panel-white",
+    pair: "help text on the form panel",
+  },
+];
+
 export interface LowestContrast {
   pair: string;
   ratio: number;
 }
 
-export function lowestContrast(tokens: LiveTokens): LowestContrast | undefined {
-  const measured = pairsOnThePage.flatMap(({ words, behind, pair }) => {
+export function lowestContrast(
+  tokens: LiveTokens,
+  pairs: ContrastPair[] = pairsOnTheSite,
+): LowestContrast | undefined {
+  const measured = pairs.flatMap(({ words, behind, pair }) => {
     const ratio = contrastRatio(tokens[words] ?? "", tokens[behind] ?? "");
 
     return ratio === undefined ? [] : [{ pair, ratio }];

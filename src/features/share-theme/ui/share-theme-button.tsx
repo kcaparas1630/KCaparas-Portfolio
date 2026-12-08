@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { Button } from "@/shared/ui";
+import styles from "./share-theme-button.module.css";
 
 type Copying = "ready" | "copied" | "failed";
 
-const buttonNames: Record<Copying, string> = {
-  ready: "Copy share link",
-  copied: "Link copied",
-  failed: "Copy the address bar instead",
+const statusLines: Record<Copying, string> = {
+  ready: "",
+  copied: "The link is on your clipboard.",
+  failed: "The browser blocked copying. Copy the address bar to share.",
 };
 
 export function ShareThemeButton({ className }: { className?: string }) {
@@ -24,15 +25,17 @@ export function ShareThemeButton({ className }: { className?: string }) {
   }
 
   return (
-    <Button
-      className={className}
-      variant="quiet"
-      onClick={() => void copyLink()}
-      onBlur={() => {
-        setCopying("ready");
-      }}
-    >
-      <span aria-live="polite">{buttonNames[copying]}</span>
-    </Button>
+    <>
+      <Button
+        className={className}
+        variant="quiet"
+        onClick={() => void copyLink()}
+      >
+        {copying === "copied" ? "Link copied" : "Copy share link"}
+      </Button>
+      <span className={styles.status} role="status">
+        {statusLines[copying]}
+      </span>
+    </>
   );
 }

@@ -32,7 +32,7 @@ export function LiveTokensTable({
       description={
         theme === undefined
           ? `${defaultThemeName}, read from the page.`
-          : "The restyle, read from the page."
+          : "The restyle, read from the page. Token names come from Kent's design; the values are the restyle's."
       }
       columns={columns}
     >
