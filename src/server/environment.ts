@@ -9,6 +9,9 @@ const schema = z.object({
   AWS_ACCESS_KEY_ID: z.string(),
   AWS_SECRET_ACCESS_KEY: z.string(),
   S3_ENDPOINT: z.url().optional(),
+
+  ANTHROPIC_API_KEY: z.string().optional(),
+  RESTYLE_SALT: z.string().optional(),
 });
 
 const provided = Object.fromEntries(

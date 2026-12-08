@@ -28,6 +28,7 @@
     "folder-names": "bun scripts/check-folder-names.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@aws-sdk/client-s3": "^3.1164.0",
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
@@ -84,7 +85,7 @@
       "<rootDir>/scripts"
     ],
     "transform": {
-      "^.+\\.(t|j)sx?$": [
+      "^.+\\.(t|j)sx?$|\\.mjs$": [
         "@swc/jest",
         {
           "jsc": {
@@ -100,8 +101,12 @@
         }
       ]
     },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!bottega-ui/)"
+    ],
     "moduleNameMapper": {
-      "^@/(.*)$": "<rootDir>/src/$1"
+      "^@/(.*)$": "<rootDir>/src/$1",
+      "^bottega-ui/tokens$": "<rootDir>/node_modules/bottega-ui/dist/tokens/index.mjs"
     }
   },
   "lint-staged": {
