@@ -29,17 +29,6 @@
   background: var(--color-sign-ink);
 }
 
-.pill {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 0;
-  background: var(--color-line-yellow);
-  transition:
-    transform var(--duration-fast) var(--ease-smooth-out),
-    width var(--duration-fast) var(--ease-smooth-out);
-}
-
 .link {
   position: relative;
   z-index: 1;
@@ -51,7 +40,6 @@
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: color var(--duration-fast) var(--ease-smooth-out);
 }
 
 .email {
@@ -59,6 +47,7 @@
 }
 
 .link[aria-current] {
+  background: var(--color-line-yellow);
   color: var(--color-sign-ink);
 }
 
@@ -78,12 +67,5 @@
   .link {
     padding: 6px 10px;
     font-size: 15px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pill,
-  .link {
-    transition: none;
   }
 }
