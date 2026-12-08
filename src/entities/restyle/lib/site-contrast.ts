@@ -315,3 +315,22 @@ export function withColourField(
 export function everyWordReads(theme: Theme): boolean {
   return fixColoursForSite(theme, { everyColour: true }).fixes.length === 0;
 }
+
+export function shownColour(theme: Theme, field: ColourField): string {
+  const set = colourField(theme, field);
+
+  if (set !== undefined) return set;
+
+  const text = theme.text?.colour ?? kentColours["--color-sign-ink"];
+  const defaults: Record<ColourField, string> = {
+    "text.colour": text,
+    "text.mutedColour": unsetDefaults.muted,
+    "background.page": kentColours["--color-stone-ground"],
+    "background.panel": kentColours["--color-panel-white"],
+    "border.colour": text,
+    "colours.primary": kentColours["--color-line-yellow"],
+    "colours.error": unsetDefaults.error,
+  };
+
+  return defaults[field];
+}

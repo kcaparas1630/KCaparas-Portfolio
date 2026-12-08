@@ -18,11 +18,11 @@ import {
 import { appliedTheme } from "@/entities/restyle/lib/applied-theme";
 import {
   changesFrom,
-  colourField,
   colourFields,
   everyWordReads,
   fixColoursForSite,
   isColourField,
+  shownColour,
   withColourField,
   type ColourField,
 } from "@/entities/restyle/lib/site-contrast";
@@ -39,9 +39,9 @@ const themeTool = "set_theme";
 const noLookTool = "no_look_described";
 const sixDigitHex = /^#[\da-f]{6}$/i;
 
-interface ChangeFromTheAsk {
+interface AskedColour {
   field: ColourField;
-  asked: string;
+  colour: string;
 }
 
 const instructions = [
@@ -52,7 +52,7 @@ const instructions = [
   "Decide which of three cases the description is:",
   `1. It names no look: no colours, mood, place, era or thing to style the site after (a question, a greeting, a request about content or code). Call ${noLookTool}.`,
   `2. It gives a mood, place, era or thing but names no colours. Call ${themeTool} and choose the whole theme yourself.`,
-  `3. It names colours or a sample. Call ${themeTool} and use those colours wherever they can be read. One colour for the whole site, such as "everything lime green", names that colour for every colour field. Where a named colour cannot be read, use the closest colour that can, keeping its hue and mood, and list that field in changedFromTheAsk with the colour asked for, written as #rrggbb.`,
+  `3. It names colours or a sample. Call ${themeTool} and use those colours wherever they can be read. One colour for the whole site, such as "everything lime green", names that colour for every colour field. Where a named colour cannot be read, use the closest colour that can, keeping its hue and mood. List in askedColours every colour field the description names a colour for, with that colour written as #rrggbb, whether or not you could use it.`,
   "",
   "How this site uses the theme:",
   "- background.page is the band around each page; background.panel is the gridded sheet the words sit on. Together they carry the look.",
@@ -194,18 +194,18 @@ function themeToolSchema() {
     type: "object" as const,
     properties: {
       ...themeProperties,
-      changedFromTheAsk: {
+      askedColours: {
         type: "array",
         maxItems: colourFields.length,
         description:
-          "Only when you moved a colour the visitor named so words stay readable: each field you moved and the colour they asked for.",
+          "Only when the visitor names colours: each colour field they named a colour for, and that colour. Fill it in whether or not you used the colour.",
         items: {
           type: "object",
           additionalProperties: false,
-          required: ["field", "asked"],
+          required: ["field", "colour"],
           properties: {
             field: { type: "string", enum: colourFields },
-            asked: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
+            colour: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
           },
         },
       },
@@ -219,25 +219,25 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function splitToolInput(input: unknown): {
   theme: unknown;
-  changes: ChangeFromTheAsk[];
+  asked: AskedColour[];
 } {
-  if (!isRecord(input)) return { theme: input, changes: [] };
+  if (!isRecord(input)) return { theme: input, asked: [] };
 
-  const { changedFromTheAsk, ...theme } = input;
-  const entries = Array.isArray(changedFromTheAsk) ? changedFromTheAsk : [];
+  const { askedColours, ...theme } = input;
+  const entries = Array.isArray(askedColours) ? askedColours : [];
 
   return {
     theme,
-    changes: entries.flatMap((entry: unknown) => {
+    asked: entries.flatMap((entry: unknown) => {
       if (!isRecord(entry)) return [];
 
-      const { field, asked } = entry;
+      const { field, colour } = entry;
 
       return typeof field === "string" &&
         isColourField(field) &&
-        typeof asked === "string" &&
-        sixDigitHex.test(asked)
-        ? [{ field, asked: asked.toLowerCase() }]
+        typeof colour === "string" &&
+        sixDigitHex.test(colour)
+        ? [{ field, colour: colour.toLowerCase() }]
         : [];
     }),
   };
@@ -245,17 +245,17 @@ function splitToolInput(input: unknown): {
 
 function withChangesFromTheAsk(
   answer: ModelAnswer,
-  changes: ChangeFromTheAsk[],
+  asked: AskedColour[],
 ): ModelAnswer {
   if (answer.kind !== "passed" && answer.kind !== "fixed") return answer;
 
   const shown = appliedTheme(answer);
-  const reported = changes.flatMap(({ field, asked }) => {
-    const applied = colourField(shown, field);
-    const needed = !everyWordReads(withColourField(answer.theme, field, asked));
+  const reported = asked.flatMap(({ field, colour }) => {
+    const applied = shownColour(shown, field);
+    const unreadable = !everyWordReads(withColourField(shown, field, colour));
 
-    return applied !== undefined && applied !== asked && needed
-      ? [{ field, from: asked, to: applied }]
+    return applied !== colour && unreadable
+      ? [{ field, from: colour, to: applied }]
       : [];
   });
 
@@ -338,7 +338,7 @@ export async function askForTheme(
   if (changesNothing(firstAnswer)) return noLook;
 
   if (firstAnswer.kind !== "refused") {
-    return withChangesFromTheAsk(firstAnswer, firstInput.changes);
+    return withChangesFromTheAsk(firstAnswer, firstInput.asked);
   }
 
   const second = await themeCall(model, [

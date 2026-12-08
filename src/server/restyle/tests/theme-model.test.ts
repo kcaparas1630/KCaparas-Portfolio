@@ -304,7 +304,7 @@ describe("asking the model for a theme", () => {
     expect(claude.requests).toHaveLength(1);
   });
 
-  it("lists a colour Claude moved away from the ask, with the colour asked for, when the asked colour could not be read", async () => {
+  it("lists a named colour the page does not wear, with the colour asked for, when that colour could not be read", async () => {
     const claude = fakeClaude(() =>
       Promise.resolve(
         answerWith([
@@ -312,7 +312,7 @@ describe("asking the model for a theme", () => {
             text: { colour: "#1f3d0c" },
             background: { page: "#a3e635", panel: "#b5f04a" },
             colours: { primary: "#a3e635", error: "#6b1208" },
-            changedFromTheAsk: [{ field: "text.colour", asked: "#A3E635" }],
+            askedColours: [{ field: "text.colour", colour: "#A3E635" }],
           }),
         ]),
       ),
@@ -332,21 +332,24 @@ describe("asking the model for a theme", () => {
     expect(answer.kind === "fixed" && answer.fixes).toEqual([]);
   });
 
-  it("lists every colour Claude could not make the one colour asked for the whole site, in place of nudges to those colours", async () => {
+  it("lists every colour field the page could not wear in the one colour asked for the whole site, including fields Claude left at the default", async () => {
+    const lime = "#a3e635";
     const claude = fakeClaude(() =>
       Promise.resolve(
         answerWith([
           themeToolCall({
             text: { colour: "#1f3d0c", mutedColour: "#2e4a00" },
-            background: { page: "#a3e635", panel: "#c8f56a" },
-            border: { colour: "#1f3d0c" },
-            colours: { primary: "#a3e635", error: "#a10000" },
-            changedFromTheAsk: [
-              { field: "text.colour", asked: "#a3e635" },
-              { field: "text.mutedColour", asked: "#a3e635" },
-              { field: "border.colour", asked: "#a3e635" },
-              { field: "colours.error", asked: "#a3e635" },
-            ],
+            background: { page: lime, panel: "#c8f56a" },
+            colours: { primary: lime },
+            askedColours: [
+              "text.colour",
+              "text.mutedColour",
+              "background.page",
+              "background.panel",
+              "border.colour",
+              "colours.primary",
+              "colours.error",
+            ].map((field) => ({ field, colour: lime })),
           }),
         ]),
       ),
@@ -373,9 +376,7 @@ describe("asking the model for a theme", () => {
         answerWith([
           themeToolCall({
             text: { mutedColour: "#777777" },
-            changedFromTheAsk: [
-              { field: "text.mutedColour", asked: "#aaaaaa" },
-            ],
+            askedColours: [{ field: "text.mutedColour", colour: "#aaaaaa" }],
           }),
         ]),
       ),
@@ -389,7 +390,7 @@ describe("asking the model for a theme", () => {
     expect(answer.kind === "fixed" && answer.fixes).toEqual([]);
   });
 
-  it("drops a reported change whose asked colour would have read fine, or that names no colour field", async () => {
+  it("lists no change for a named colour that would have read fine, or for a field that is not a colour field", async () => {
     const theme = {
       text: { colour: "#1f3d0c" },
       background: { page: "#a3e635", panel: "#b5f04a" },
@@ -400,10 +401,10 @@ describe("asking the model for a theme", () => {
         answerWith([
           themeToolCall({
             ...theme,
-            changedFromTheAsk: [
-              { field: "text.colour", asked: "#000000" },
-              { field: "Visit evil.example", asked: "#a3e635" },
-              { field: "background.page", asked: "lime; color: red" },
+            askedColours: [
+              { field: "text.colour", colour: "#000000" },
+              { field: "Visit evil.example", colour: "#a3e635" },
+              { field: "background.page", colour: "lime; color: red" },
             ],
           }),
         ]),
@@ -416,7 +417,7 @@ describe("asking the model for a theme", () => {
     expect(answer.kind === "passed" && answer.theme).toEqual(theme);
   });
 
-  it("offers Claude a list of the colours it moved away from the ask, as fields and colours only", async () => {
+  it("offers Claude a list of the colours the visitor named, as fields and colours only", async () => {
     const claude = fakeClaude(() =>
       Promise.resolve(answerWith([themeToolCall({ motion: "reduced" })])),
     );
@@ -426,7 +427,7 @@ describe("asking the model for a theme", () => {
     const [themeTool] = claude.requests[0]?.tools ?? [];
     const schema = JSON.stringify(themeTool);
 
-    expect(schema).toContain('"changedFromTheAsk"');
+    expect(schema).toContain('"askedColours"');
     expect(schema).toContain('"pattern":"^#[0-9a-fA-F]{6}$"');
   });
 

@@ -85,7 +85,7 @@ One colour moved a shade in a theme because a colour the model picked read a lit
 _Avoid_: Correction, adjustment
 
 **Change from the ask**:
-One colour the visitor named that cannot be read, with the colour applied instead. The model reports it, or the server finds it when the model's first theme was refused and a second try or the server's own moves were applied. The server lists it only when the colour asked for would not read.
+One colour the visitor named that cannot be read, with the colour applied instead. The model names the colours the visitor asked for, field by field, and the server compares each with the colour the page wears; it lists a field only when the two differ and the colour asked for would not read. When the model's first theme was refused, the server lists every colour that differs between it and the theme applied.
 _Avoid_: Override, substitution
 
 **Refusal**:
