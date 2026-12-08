@@ -17,8 +17,9 @@ export async function RestyleView() {
     <>
       <PageIntro title="Restyle this site" lede={RESTYLE_LEDE} />
       <p className={styles.source}>
-        Claude Haiku 5.5 answers through one tool built from bottega-ui&apos;s
-        theme schema.{" "}
+        Claude Haiku 5.5 can only answer through two tools: a theme built from
+        bottega-ui&apos;s theme schema, or a note that the prompt described no
+        look.{" "}
         <TextLink href={restyleCode} external>
           Read the server code
         </TextLink>
