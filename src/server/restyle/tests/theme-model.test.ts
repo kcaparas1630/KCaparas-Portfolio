@@ -85,7 +85,7 @@ describe("asking the model for a theme", () => {
     });
   });
 
-  it("fixes a muted colour a little short of contrast, and says what it changed", async () => {
+  it("nudges a muted colour Claude picked a little short of contrast, without calling it a change from the ask", async () => {
     const theme = { text: { mutedColour: "#777777" } };
     const claude = fakeClaude(() =>
       Promise.resolve(answerWith([themeToolCall(theme)])),
@@ -115,7 +115,7 @@ describe("asking the model for a theme", () => {
       expect(contrastRatio(muted ?? "", behind)).toBeGreaterThanOrEqual(4.5);
     }
 
-    expect(answer.kind === "fixed" && answer.fixes).toEqual([
+    expect(answer.kind === "fixed" && answer.changesFromTheAsk).toEqual([
       { field: "text.mutedColour", from: "#aaaaaa", to: muted },
     ]);
   });
@@ -178,7 +178,10 @@ describe("asking the model for a theme", () => {
       kind: "fixed",
       theme: { text: { mutedColour: "#555555" } },
       variables: { "--color-timetable-grey": "#555555" },
-      fixes: [{ field: "text.mutedColour", from: "#aaaaaa", to: "#555555" }],
+      fixes: [],
+      changesFromTheAsk: [
+        { field: "text.mutedColour", from: "#aaaaaa", to: "#555555" },
+      ],
     });
     expect(claude.requests).toHaveLength(2);
     expect(JSON.stringify(claude.requests[1]?.messages.at(-1))).toContain(
@@ -323,9 +326,10 @@ describe("asking the model for a theme", () => {
       background: { page: "#a3e635", panel: "#b5f04a" },
       colours: { primary: "#a3e635", error: "#6b1208" },
     });
-    expect(answer.kind === "fixed" && answer.fixes).toEqual([
+    expect(answer.kind === "fixed" && answer.changesFromTheAsk).toEqual([
       { field: "text.colour", from: "#a3e635", to: "#1f3d0c" },
     ]);
+    expect(answer.kind === "fixed" && answer.fixes).toEqual([]);
   });
 
   it("drops a reported change whose asked colour would have read fine, or that names no colour field", async () => {

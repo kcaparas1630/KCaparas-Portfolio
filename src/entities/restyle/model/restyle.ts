@@ -57,6 +57,7 @@ export type ThemeAnswer =
       theme: Theme;
       variables: ThemeVariableValues;
       fixes: ThemeFix[];
+      changesFromTheAsk?: ThemeFix[];
     }
   | { kind: "refused"; refusals: ThemeRefusal[] }
   | { kind: "model error" };

@@ -15,6 +15,7 @@ import {
   themeFontFamilies,
   type ThemeAnswer,
 } from "@/entities/restyle/model/restyle";
+import { appliedTheme } from "@/entities/restyle/lib/applied-theme";
 import {
   changesFrom,
   colourField,
@@ -149,17 +150,22 @@ function changesNothing(answer: ModelAnswer): boolean {
 function closeToTheAsk(asked: unknown, answer: ModelAnswer): ModelAnswer {
   if (answer.kind !== "passed" && answer.kind !== "fixed") return answer;
 
-  const fixes = changesFrom(isThemeShaped(asked) ? asked : {}, answer.theme);
+  const applied = appliedTheme(answer);
+  const changesFromTheAsk = changesFrom(
+    isThemeShaped(asked) ? asked : {},
+    applied,
+  );
 
-  if (fixes.length === 0) {
-    return { kind: "passed", theme: answer.theme, variables: answer.variables };
+  if (changesFromTheAsk.length === 0) {
+    return { kind: "passed", theme: applied, variables: answer.variables };
   }
 
   return {
     kind: "fixed",
-    theme: answer.theme,
+    theme: applied,
     variables: answer.variables,
-    fixes,
+    fixes: [],
+    changesFromTheAsk,
   };
 }
 
@@ -259,7 +265,8 @@ function withChangesFromTheAsk(
     kind: "fixed",
     theme: answer.theme,
     variables: answer.variables,
-    fixes: [...reported, ...serverFixes],
+    fixes: serverFixes,
+    changesFromTheAsk: reported,
   };
 }
 

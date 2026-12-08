@@ -6,6 +6,7 @@ import {
   suggestionsFor,
   type RestyleAnswer,
 } from "@/entities/restyle";
+import type { ThemeFix } from "bottega-ui/tokens";
 import styles from "./restyle-answer-note.module.css";
 
 type NoteState = RestyleAnswer["kind"] | "idle" | "working";
@@ -34,6 +35,37 @@ const countWords = ["no", "one", "two", "three", "four", "five", "six"];
 
 function counted(count: number, one: string, many: string): string {
   return `${countWords[count] ?? String(count)} ${count === 1 ? one : many}`;
+}
+
+function ColourChanges({ changes }: { changes: ThemeFix[] }) {
+  return (
+    <ul className={styles.fixes}>
+      {changes.map(({ field, from, to }) => (
+        <li key={field}>
+          <span className={styles.field}>{colourNames[field] ?? field}</span>{" "}
+          <span className={styles.colour}>
+            {from.startsWith("#") && (
+              <span
+                className={styles.swatch}
+                style={{ background: from }}
+                aria-hidden="true"
+              />
+            )}
+            {from}
+          </span>{" "}
+          to{" "}
+          <span className={styles.colour}>
+            <span
+              className={styles.swatch}
+              style={{ background: to }}
+              aria-hidden="true"
+            />
+            {to}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function sentenceStart(words: string): string {
@@ -66,42 +98,34 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     }
 
     case "fixed": {
+      const fromTheAsk = answer.changesFromTheAsk ?? [];
+      const nudges = answer.fixes;
+
       return (
         <>
-          <p>
-            Your look as asked didn&apos;t pass the contrast check, so this is
-            the closest one that does.{" "}
-            {sentenceStart(counted(answer.fixes.length, "colour", "colours"))}{" "}
-            changed:
-          </p>
-          <ul className={styles.fixes}>
-            {answer.fixes.map(({ field, from, to }) => (
-              <li key={field}>
-                <span className={styles.field}>
-                  {colourNames[field] ?? field}
-                </span>{" "}
-                <span className={styles.colour}>
-                  {from.startsWith("#") && (
-                    <span
-                      className={styles.swatch}
-                      style={{ background: from }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  {from}
-                </span>{" "}
-                to{" "}
-                <span className={styles.colour}>
-                  <span
-                    className={styles.swatch}
-                    style={{ background: to }}
-                    aria-hidden="true"
-                  />
-                  {to}
-                </span>
-              </li>
-            ))}
-          </ul>
+          {fromTheAsk.length > 0 && (
+            <>
+              <p>
+                Some colours you asked for can&apos;t be read together, so this
+                is the closest look that can.{" "}
+                {sentenceStart(counted(fromTheAsk.length, "colour", "colours"))}{" "}
+                changed from your ask:
+              </p>
+              <ColourChanges changes={fromTheAsk} />
+            </>
+          )}
+          {nudges.length > 0 && (
+            <>
+              <p>
+                {fromTheAsk.length > 0
+                  ? "The site also nudged "
+                  : "Claude picked colours a little short of contrast, so the site nudged "}
+                {counted(nudges.length, "colour", "colours")} until every word
+                reads at 4.5:1:
+              </p>
+              <ColourChanges changes={nudges} />
+            </>
+          )}
           <p>Everything else is as Claude sent it.</p>
         </>
       );
@@ -214,7 +238,7 @@ interface Properties {
 const announcements: Partial<Record<NoteState, string>> = {
   working: "Asking Claude for a theme.",
   passed: "Theme applied.",
-  fixed: "Applied the closest theme that passes the contrast check.",
+  fixed: "Theme applied, with some colours moved so every word reads.",
   refused: "Theme refused. Nothing changed, and no restyle was used.",
   "model error": "Claude sent no usable theme. Nothing changed.",
   "prompt empty": "Describe a look first.",
