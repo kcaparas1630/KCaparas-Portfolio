@@ -89,7 +89,7 @@ One reason a theme was refused: the field and why it failed, such as a value out
 _Avoid_: Rejection, validation error
 
 **Restyle limit**:
-How many restyles are allowed: three per visitor a day, a site-wide cap a day, and a prompt of at most 200 characters.
+How many restyles are allowed: three per visitor a day, a site-wide cap a day, and a prompt of at most 200 characters. A refused restyle does not count toward the visitor's three; it still counts toward the site-wide cap, since it still called the model.
 _Avoid_: Quota, throttle
 
 **Visitor**:

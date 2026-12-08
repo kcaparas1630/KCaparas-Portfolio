@@ -24,7 +24,7 @@ async function restylesToday(
     .select({
       siteRestylesToday: count(),
       visitorRestylesToday:
-        sql<number>`count(*) filter (where ${restyle.visitor} = ${visitor})`.mapWith(
+        sql<number>`count(*) filter (where ${restyle.visitor} = ${visitor} and ${restyle.outcome} <> 'refused')`.mapWith(
           Number,
         ),
     })

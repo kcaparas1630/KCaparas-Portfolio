@@ -4,7 +4,12 @@ import type {
   MessageParam,
   ToolUseBlock,
 } from "@anthropic-ai/sdk/resources/messages";
-import { themeSchema, themeVariables, type Theme } from "bottega-ui/tokens";
+import {
+  themeSchema,
+  themeVariables,
+  type Theme,
+  type ThemeRefusal,
+} from "bottega-ui/tokens";
 import {
   themeFontFamilies,
   type ThemeAnswer,
@@ -43,6 +48,35 @@ function escapePrompt(prompt: string): string {
     .replaceAll(">", "&gt;");
 }
 
+const themeFields = new Set([
+  "text.colour",
+  "text.mutedColour",
+  "text.fontFamily",
+  "background.page",
+  "background.panel",
+  "border.colour",
+  "border.radius",
+  "colours.primary",
+  "colours.error",
+  "motion",
+]);
+
+function knownRefusals(refusals: ThemeRefusal[]): ThemeRefusal[] {
+  const named = refusals.map(({ field, reason }) =>
+    themeFields.has(field)
+      ? { field, reason }
+      : { field: "an unknown field", reason },
+  );
+
+  return named.filter(
+    (refusal, index) =>
+      named.findIndex(
+        ({ field, reason }) =>
+          field === refusal.field && reason === refusal.reason,
+      ) === index,
+  );
+}
+
 function isThemeShaped(input: unknown): input is Theme {
   const checked = themeVariables(input, { fontFamilies: themeFontFamilies });
 
@@ -63,7 +97,7 @@ function judgeTheme(
 
     return checked.accepted
       ? { kind: "model error" }
-      : { kind: "refused", refusals: checked.refusals };
+      : { kind: "refused", refusals: knownRefusals(checked.refusals) };
   }
 
   const site = fixColoursForSite(input, { everyColour });
@@ -72,7 +106,7 @@ function judgeTheme(
   });
 
   if (!fixed.accepted) {
-    return { kind: "refused", refusals: fixed.refusals };
+    return { kind: "refused", refusals: knownRefusals(fixed.refusals) };
   }
 
   const fixes = [...fixed.fixes, ...site.fixes];

@@ -142,11 +142,39 @@ describe("the order of a restyle", () => {
         stage: "recorded",
         stored: true,
         restylesLeft: 2,
+        answer: { kind: "passed", theme: {}, variables: {} },
+      }),
+    ).toEqual({
+      kind: "answer",
+      answer: { kind: "passed", theme: {}, variables: {}, restylesLeft: 2 },
+    });
+  });
+
+  it("gives a refused restyle back to the visitor once its refusal is recorded", () => {
+    expect(
+      decideRestyleStep({
+        stage: "recorded",
+        stored: true,
+        restylesLeft: 1,
         answer: { kind: "refused", refusals: [] },
       }),
     ).toEqual({
       kind: "answer",
       answer: { kind: "refused", refusals: [], restylesLeft: 2 },
+    });
+  });
+
+  it("keeps a refused restyle counted when its refusal could not be recorded, since the reservation still counts it", () => {
+    expect(
+      decideRestyleStep({
+        stage: "recorded",
+        stored: false,
+        restylesLeft: 1,
+        answer: { kind: "refused", refusals: [] },
+      }),
+    ).toEqual({
+      kind: "answer",
+      answer: { kind: "refused", refusals: [], restylesLeft: 1 },
     });
   });
 });

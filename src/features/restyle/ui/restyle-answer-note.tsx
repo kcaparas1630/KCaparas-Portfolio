@@ -111,7 +111,10 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
 
       return (
         <>
-          <p>The server would not apply this theme, so nothing changed.</p>
+          <p>
+            The server would not apply this theme, so nothing changed. This try
+            didn&apos;t use one of today&apos;s restyles.
+          </p>
           <ul className={styles.refusals}>
             {answer.refusals.map((refusal) => {
               const { problem, detail } = refusalInPlainWords(refusal);
@@ -192,7 +195,7 @@ const announcements: Partial<Record<NoteState, string>> = {
   working: "Asking Claude for a theme.",
   passed: "Theme applied.",
   fixed: "Applied the closest theme that passes the contrast check.",
-  refused: "Theme refused. Nothing changed.",
+  refused: "Theme refused. Nothing changed, and no restyle was used.",
   "model error": "Claude sent no usable theme. Nothing changed.",
   "prompt empty": "Describe a look first.",
   "prompt too long": "The prompt is too long.",
@@ -219,8 +222,9 @@ export function RestyleAnswerNote({ answer, working }: Properties) {
               or Martian Mono. Colours too faint to read are adjusted for you.
             </p>
             <p>
-              Each try uses one of today&apos;s restyles. Only the look changes:
-              never a word, a link or a line of code.
+              Each try uses one of today&apos;s restyles, unless the theme is
+              refused. Only the look changes: never a word, a link or a line of
+              code.
             </p>
           </>
         )}
