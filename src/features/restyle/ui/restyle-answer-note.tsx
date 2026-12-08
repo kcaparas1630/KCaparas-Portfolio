@@ -19,10 +19,24 @@ const stateNames: Record<NoteState, string> = {
   unavailable: "Switched off",
 };
 
+const colourNames: Record<string, string> = {
+  "text.colour": "Text",
+  "text.mutedColour": "Muted text",
+  "background.page": "Page",
+  "background.panel": "Panel",
+  "border.colour": "Borders",
+  "colours.primary": "Highlight",
+  "colours.error": "Red accent",
+};
+
 const countWords = ["no", "one", "two", "three", "four", "five", "six"];
 
 function counted(count: number, one: string, many: string): string {
   return `${countWords[count] ?? String(count)} ${count === 1 ? one : many}`;
+}
+
+function sentenceStart(words: string): string {
+  return `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
 }
 
 function retryTime(retryAt: string): string {
@@ -54,20 +68,25 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
       return (
         <>
           <p>
-            Claude&apos;s theme was close. The site moved{" "}
-            {counted(answer.fixes.length, "colour", "colours")} so every word
-            reads at 4.5:1:
+            Your look as asked didn&apos;t pass the contrast check, so this is
+            the closest one that does.{" "}
+            {sentenceStart(counted(answer.fixes.length, "colour", "colours"))}{" "}
+            changed:
           </p>
           <ul className={styles.fixes}>
             {answer.fixes.map(({ field, from, to }) => (
               <li key={field}>
-                <code className={styles.field}>{field}</code>{" "}
+                <span className={styles.field}>
+                  {colourNames[field] ?? field}
+                </span>{" "}
                 <span className={styles.colour}>
-                  <span
-                    className={styles.swatch}
-                    style={{ background: from }}
-                    aria-hidden="true"
-                  />
+                  {from.startsWith("#") && (
+                    <span
+                      className={styles.swatch}
+                      style={{ background: from }}
+                      aria-hidden="true"
+                    />
+                  )}
                   {from}
                 </span>{" "}
                 to{" "}
@@ -172,7 +191,7 @@ interface Properties {
 const announcements: Partial<Record<NoteState, string>> = {
   working: "Asking Claude for a theme.",
   passed: "Theme applied.",
-  fixed: "Theme applied after a contrast fix.",
+  fixed: "Applied the closest theme that passes the contrast check.",
   refused: "Theme refused. Nothing changed.",
   "model error": "Claude sent no usable theme. Nothing changed.",
   "prompt empty": "Describe a look first.",

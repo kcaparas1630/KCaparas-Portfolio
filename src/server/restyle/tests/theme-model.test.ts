@@ -3,6 +3,7 @@ import type {
   Message,
   MessageCreateParamsNonStreaming,
 } from "@anthropic-ai/sdk/resources/messages";
+import { contrastRatio } from "@/entities/restyle/lib/contrast-ratio";
 import { askForTheme } from "../theme-model";
 
 function answerWith(content: ContentBlock[]): Message {
@@ -87,28 +88,25 @@ describe("asking the model for a theme", () => {
     });
   });
 
-  it("refuses a theme whose words still cannot be read after the second try, naming each pair and its contrast", async () => {
+  it("moves the colours itself when Claude's second theme still cannot be read, and lists what changed from the ask", async () => {
     const claude = fakeClaude(() =>
       Promise.resolve(
         answerWith([themeToolCall({ text: { mutedColour: "#aaaaaa" } })]),
       ),
     );
 
-    expect(await askForTheme(claude, "faint pencil notes")).toEqual({
-      kind: "refused",
-      refusals: [
-        {
-          field: "text.mutedColour",
-          reason:
-            "text.mutedColour #aaaaaa reads at 1.95:1 on background.page #ecece6, and words need 4.5:1",
-        },
-        {
-          field: "text.mutedColour",
-          reason:
-            "text.mutedColour #aaaaaa reads at 2.32:1 on background.panel #ffffff, and words need 4.5:1",
-        },
-      ],
-    });
+    const answer = await askForTheme(claude, "faint pencil notes");
+    const muted = answer.kind === "fixed" ? answer.theme.text?.mutedColour : "";
+
+    expect(answer.kind).toBe("fixed");
+    expect(claude.requests).toHaveLength(2);
+    for (const behind of ["#ecece6", "#ffffff", "#e6ece8", "#fdfdfb"]) {
+      expect(contrastRatio(muted ?? "", behind)).toBeGreaterThanOrEqual(4.5);
+    }
+
+    expect(answer.kind === "fixed" && answer.fixes).toEqual([
+      { field: "text.mutedColour", from: "#aaaaaa", to: muted },
+    ]);
   });
 
   it("refuses a theme bottega-ui refuses, with each field and reason", async () => {
@@ -156,7 +154,7 @@ describe("asking the model for a theme", () => {
     });
   });
 
-  it("gives the model the refusals and one more try, and applies a theme that then passes", async () => {
+  it("gives Claude the refusals and one more try, and applies its closer theme as fixed, listing what changed from the ask", async () => {
     const answers = [
       { text: { mutedColour: "#aaaaaa" } },
       { text: { mutedColour: "#555555" } },
@@ -166,9 +164,10 @@ describe("asking the model for a theme", () => {
     );
 
     expect(await askForTheme(claude, "faint pencil notes")).toEqual({
-      kind: "passed",
+      kind: "fixed",
       theme: { text: { mutedColour: "#555555" } },
       variables: { "--color-timetable-grey": "#555555" },
+      fixes: [{ field: "text.mutedColour", from: "#aaaaaa", to: "#555555" }],
     });
     expect(claude.requests).toHaveLength(2);
     expect(JSON.stringify(claude.requests[1]?.messages.at(-1))).toContain(
