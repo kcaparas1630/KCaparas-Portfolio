@@ -1,19 +1,25 @@
 import { hashVisitor, readVisitorAddress } from "../visitor";
 
 describe("the visitor", () => {
-  it("is known by the first address the proxy forwarded", () => {
+  it("is known by the real address Vercel sets, since a client cannot forge it", () => {
     const headers = new Headers({
-      "x-forwarded-for": "203.0.113.7, 10.0.0.2",
-      "x-real-ip": "10.0.0.2",
+      "x-forwarded-for": "203.0.113.7, 198.51.100.4",
+      "x-real-ip": "198.51.100.4",
     });
 
-    expect(readVisitorAddress(headers)).toBe("203.0.113.7");
+    expect(readVisitorAddress(headers)).toBe("198.51.100.4");
   });
 
-  it("is known by the real address when no proxy forwarded one", () => {
-    const headers = new Headers({ "x-real-ip": "198.51.100.4" });
+  it("is known by the last forwarded address without a real address, since the nearest proxy appended it and a client can forge the first", () => {
+    const headers = new Headers({
+      "x-forwarded-for": "203.0.113.7, 198.51.100.4",
+    });
 
     expect(readVisitorAddress(headers)).toBe("198.51.100.4");
+  });
+
+  it("is known by an empty address when no proxy named one, so every unknown visitor shares one allowance", () => {
+    expect(readVisitorAddress(new Headers())).toBe("");
   });
 
   it("is stored as a hash of the salt, the UTC date and the address", () => {

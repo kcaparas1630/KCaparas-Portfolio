@@ -7,13 +7,13 @@ export interface VisitorSource {
 }
 
 export function readVisitorAddress(headers: Headers): string {
-  const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const realAddress = headers.get("x-real-ip")?.trim();
 
-  if (forwarded) {
-    return forwarded;
+  if (realAddress) {
+    return realAddress;
   }
 
-  return headers.get("x-real-ip")?.trim() ?? "";
+  return headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? "";
 }
 
 export function hashVisitor({ salt, now, address }: VisitorSource): string {
