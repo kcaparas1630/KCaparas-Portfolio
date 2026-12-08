@@ -23,7 +23,9 @@ export function SiteRestyle() {
     <div className={styles.workspace}>
       <RestyleForm
         label="Describe a look for this site"
-        onPassed={replaceTheme}
+        onPassed={({ theme: passed }) => {
+          replaceTheme(passed);
+        }}
       />
       <div className={styles.side}>
         <TextContrast tokens={tokens} />

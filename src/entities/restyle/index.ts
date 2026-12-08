@@ -4,6 +4,7 @@ export {
   themeFontFamilies,
 } from "./model/restyle";
 export type {
+  PassedRestyleAnswer,
   RefusalCount,
   RestyleAnswer,
   RestyleEvaluation,
@@ -13,7 +14,7 @@ export type {
 export { contrastRatio } from "./lib/contrast-ratio";
 export { decodeTheme, encodeTheme, themeParameter } from "./lib/theme-in-url";
 export { applyThemeVariables } from "./lib/apply-theme-variables";
-export { visitorThemeVariables } from "./lib/visitor-theme-variables";
+export { removeMotionVariables } from "./lib/motion-variables";
 export { useLiveTokens } from "./model/use-live-tokens";
 export { useReplaceTheme } from "./model/use-replace-theme";
 export { useThemeInUrl } from "./model/use-theme-in-url";

@@ -35,6 +35,8 @@ export type RestyleAnswer =
   | { kind: "limited"; retryAt: string }
   | { kind: "unavailable" };
 
+export type PassedRestyleAnswer = Extract<RestyleAnswer, { kind: "passed" }>;
+
 export interface RefusalCount {
   field: string;
   reason: string;

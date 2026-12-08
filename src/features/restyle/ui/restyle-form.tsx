@@ -1,6 +1,5 @@
 "use client";
 
-import type { Theme } from "bottega-ui/tokens";
 import {
   useEffect,
   useId,
@@ -8,7 +7,11 @@ import {
   useTransition,
   type SubmitEvent,
 } from "react";
-import { restyleLimit, type RestyleAnswer } from "@/entities/restyle";
+import {
+  restyleLimit,
+  type PassedRestyleAnswer,
+  type RestyleAnswer,
+} from "@/entities/restyle";
 import { restyle } from "@/server/restyle/actions";
 import { Button, Field, Textarea } from "@/shared/ui";
 import { RestyleAnswerNote } from "./restyle-answer-note";
@@ -23,7 +26,7 @@ function charactersLeft(length: number, limit: number) {
 }
 
 interface Properties {
-  onPassed: (theme: Theme) => void;
+  onPassed: (answer: PassedRestyleAnswer) => void;
   label?: string;
 }
 
@@ -59,7 +62,7 @@ export function RestyleForm({
       const received = await restyle(prompt);
 
       setAnswer(received);
-      if (received.kind === "passed") onPassed(received.theme);
+      if (received.kind === "passed") onPassed(received);
     });
   }
 
