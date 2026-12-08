@@ -61,3 +61,33 @@ _Avoid_: Handle, permalink
 **Draft**:
 A post or project that exists but is not shown on the site.
 _Avoid_: Hidden, unpublished
+
+### Restyle
+
+**Restyle**:
+A visitor describes a look in a short prompt, and the model answers with a theme for the site. Only bottega-ui's token values change; content and code never do.
+_Avoid_: Reskin, AI theming
+
+**Theme**:
+The values one restyle sets, in bottega-ui's shape: text and muted colour, font, page and panel backgrounds, border colour and radius, primary and error colours, and motion. Kent's design is the default theme.
+_Avoid_: Palette, skin
+
+**Restyle outcome**:
+What happened to one restyle that reached the model: passed, fixed, refused or model error.
+_Avoid_: Result status, verdict
+
+**Refusal**:
+One reason a theme was refused: the field and why it failed.
+_Avoid_: Rejection, validation error
+
+**Restyle limit**:
+How many restyles are allowed: three per visitor a day, a site-wide cap a day, and a prompt of at most 200 characters.
+_Avoid_: Quota, throttle
+
+**Visitor**:
+One person using the site, known to the restyle limit only by a hash of their IP address with a salt that changes daily.
+_Avoid_: User, client
+
+**Evaluation panel**:
+The public panel that counts restyles by restyle outcome and groups the refusals. It never shows a prompt.
+_Avoid_: Stats, dashboard

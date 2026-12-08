@@ -10,7 +10,7 @@
         "@fontsource/barlow-condensed": "^5.3.1",
         "@fontsource/caveat": "^5.3.1",
         "@fontsource/martian-mono": "^5.3.1",
-        "bottega-ui": "0.2.0",
+        "bottega-ui": "0.3.0",
         "drizzle-orm": "^0.45.4",
         "gsap": "^3.15.1",
         "next": "^16.4.5",
@@ -698,7 +698,7 @@
 
     "baseline-browser-mapping": ["baseline-browser-mapping@2.10.31", "", { "bin": "dist/cli.cjs" }, "sha512-MujYO3eP72uvmSE0i4wltsodRfIpZATP3jvzRNRGGxgzId7aVocVJJV3nf01qnzzKFGxQVC9bpWxl5cjxTr/7Q=="],
 
-    "bottega-ui": ["bottega-ui@0.2.0", "", { "dependencies": { "@base-ui/react": "1.9.0", "tailwind-merge": "3.7.1" }, "peerDependencies": { "react": ">=19", "react-dom": ">=19", "shiki": ">=4" }, "optionalPeers": ["shiki"] }, "sha512-2qRqY2yRO7Meog4m98uLu03TrHfLguQYUP9rTWLSVkEhlHLLNrdoO+YOMkz/dtzNtSAGW/YmM8DoAAFuLBsvow=="],
+    "bottega-ui": ["bottega-ui@0.3.0", "", { "dependencies": { "@base-ui/react": "1.9.0", "tailwind-merge": "3.7.1" }, "peerDependencies": { "react": ">=19", "react-dom": ">=19", "shiki": ">=4" }, "optionalPeers": ["shiki"] }, "sha512-jKadlPHuuwcnPk/yOlO2NJZOQErbbn218eV0rBT/Vw0dWFzhodxE/b7XSKHCvk+8Uu4IXK5ejF7Q55/jTyZWrQ=="],
 
     "bowser": ["bowser@2.15.0", "", {}, "sha512-xic6KSZglg/I4ymp45fdM4GWfYpBK79Fxd/TOvJktlaPgQqqDxvmGwOPZl2V0dyeS3Lj5c180bLhXF43iyAjZQ=="],
 
