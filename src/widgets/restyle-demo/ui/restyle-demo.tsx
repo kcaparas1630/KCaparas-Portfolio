@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   applyThemeVariables,
+  appliedTheme,
   removeMotionVariables,
   TextContrast,
   LiveTokensTable,
   useLiveTokens,
-  type PassedRestyleAnswer,
+  type AppliedRestyleAnswer,
 } from "@/entities/restyle";
 import { RestyleForm } from "@/features/restyle";
 import { usePrefersReducedMotion } from "@/shared/lib/reduced-motion";
@@ -23,18 +24,18 @@ import {
 import styles from "./restyle-demo.module.css";
 
 export function RestyleDemo() {
-  const [passed, setPassed] = useState<PassedRestyleAnswer | undefined>();
+  const [applied, setApplied] = useState<AppliedRestyleAnswer | undefined>();
   const prefersReducedMotion = usePrefersReducedMotion();
   const demo = useRef<HTMLDivElement>(null);
   const demoScope = useCallback(() => demo.current, []);
   const tokens = useLiveTokens(demoScope);
   const variables = useMemo(() => {
-    if (passed === undefined) return undefined;
+    if (applied === undefined) return undefined;
 
     return prefersReducedMotion
-      ? removeMotionVariables(passed.variables)
-      : passed.variables;
-  }, [passed, prefersReducedMotion]);
+      ? removeMotionVariables(applied.variables)
+      : applied.variables;
+  }, [applied, prefersReducedMotion]);
 
   useEffect(() => {
     const element = demo.current;
@@ -57,16 +58,16 @@ export function RestyleDemo() {
       <div className={styles.workspace}>
         <RestyleForm
           label="Describe a look for these components"
-          onPassed={setPassed}
+          onApplied={setApplied}
         />
         <div className={styles.side}>
           <TextContrast tokens={tokens} />
-          {passed !== undefined && (
+          {applied !== undefined && (
             <Button
               className={styles.reset}
               variant="quiet"
               onClick={() => {
-                setPassed(undefined);
+                setApplied(undefined);
               }}
             >
               Reset the demo
@@ -96,7 +97,7 @@ export function RestyleDemo() {
       </div>
       <LiveTokensTable
         tokens={tokens}
-        theme={passed?.theme}
+        theme={applied === undefined ? undefined : appliedTheme(applied)}
         caption="Live tokens in the demo"
         defaultThemeName="The page's theme"
       />

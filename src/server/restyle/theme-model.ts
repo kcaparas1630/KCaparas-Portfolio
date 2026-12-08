@@ -16,7 +16,7 @@ export interface ThemeModel {
 
 export type ModelAnswer = Extract<
   RestyleAnswer,
-  { kind: "passed" | "refused" | "model error" }
+  { kind: "passed" | "fixed" | "refused" | "model error" }
 >;
 
 const themeTool = "set_theme";
@@ -88,6 +88,15 @@ export async function askForTheme(
 
   if (!isTheme(call.input)) {
     return { kind: "model error" };
+  }
+
+  if (checked.outcome === "fixed") {
+    return {
+      kind: "fixed",
+      theme: call.input,
+      variables: checked.variables,
+      fixes: checked.fixes,
+    };
   }
 
   return { kind: "passed", theme: call.input, variables: checked.variables };

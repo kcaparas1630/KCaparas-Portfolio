@@ -7,6 +7,7 @@ const stateNames: Record<NoteState, string> = {
   idle: "Ready",
   working: "Working",
   passed: "Passed",
+  fixed: "Fixed for contrast",
   refused: "Refused",
   "model error": "Model error",
   "prompt empty": "Empty",
@@ -34,8 +35,52 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
     case "passed": {
       return (
         <p>
-          The theme passed bottega-ui&apos;s theme schema, and it is applied.
+          The theme passed bottega-ui&apos;s theme schema and its contrast
+          check, and it is applied.
         </p>
+      );
+    }
+
+    case "fixed": {
+      return (
+        <>
+          <p>
+            The theme passed bottega-ui&apos;s theme schema, but{" "}
+            {answer.fixes.length === 1
+              ? "one colour read"
+              : `${String(answer.fixes.length)} colours read`}{" "}
+            a little under the 4.5:1 contrast words need. bottega-ui moved{" "}
+            {answer.fixes.length === 1 ? "it" : "them"} just far enough:
+          </p>
+          <ul className={styles.fixes}>
+            {answer.fixes.map(({ field, from, to }) => (
+              <li key={field}>
+                <code className={styles.field}>{field}</code>{" "}
+                <span className={styles.colour}>
+                  <span
+                    className={styles.swatch}
+                    style={{ background: from }}
+                    aria-hidden="true"
+                  />
+                  {from}
+                </span>{" "}
+                to{" "}
+                <span className={styles.colour}>
+                  <span
+                    className={styles.swatch}
+                    style={{ background: to }}
+                    aria-hidden="true"
+                  />
+                  {to}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p>
+            The rest is as Claude sent it, and the theme is applied with{" "}
+            {answer.fixes.length === 1 ? "this change" : "these changes"}.
+          </p>
+        </>
       );
     }
 
@@ -46,7 +91,13 @@ function NoteMessage({ answer }: { answer: RestyleAnswer }) {
           <ul className={styles.refusals}>
             {answer.refusals.map(({ field, reason }) => (
               <li key={`${field} ${reason}`}>
-                <code className={styles.field}>{field || "theme"}</code>{" "}
+                {!reason.startsWith(`${field} `) && (
+                  <>
+                    <code className={styles.field}>
+                      {field || "theme"}
+                    </code>{" "}
+                  </>
+                )}
                 {reason}
               </li>
             ))}

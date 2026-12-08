@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  appliedTheme,
   TextContrast,
   LiveTokensTable,
   useLiveTokens,
@@ -23,8 +24,8 @@ export function SiteRestyle() {
     <div className={styles.workspace}>
       <RestyleForm
         label="Describe a look for this site"
-        onPassed={({ theme: passed }) => {
-          replaceTheme(passed);
+        onApplied={(answer) => {
+          replaceTheme(appliedTheme(answer));
         }}
       />
       <div className={styles.side}>

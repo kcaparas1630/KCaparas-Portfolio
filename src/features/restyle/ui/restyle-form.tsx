@@ -9,7 +9,7 @@ import {
 } from "react";
 import {
   restyleLimit,
-  type PassedRestyleAnswer,
+  type AppliedRestyleAnswer,
   type RestyleAnswer,
 } from "@/entities/restyle";
 import { restyle } from "@/server/restyle/actions";
@@ -26,12 +26,12 @@ function charactersLeft(length: number, limit: number) {
 }
 
 interface Properties {
-  onPassed: (answer: PassedRestyleAnswer) => void;
+  onApplied: (answer: AppliedRestyleAnswer) => void;
   label?: string;
 }
 
 export function RestyleForm({
-  onPassed,
+  onApplied,
   label = "Describe a look",
 }: Properties) {
   const [prompt, setPrompt] = useState("");
@@ -62,7 +62,9 @@ export function RestyleForm({
       const received = await restyle(prompt);
 
       setAnswer(received);
-      if (received.kind === "passed") onPassed(received);
+      if (received.kind === "passed" || received.kind === "fixed") {
+        onApplied(received);
+      }
     });
   }
 

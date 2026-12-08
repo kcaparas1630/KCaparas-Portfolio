@@ -14,8 +14,9 @@ export function TextContrast({ tokens }: { tokens: LiveTokens }) {
         {ratio === undefined ? "–" : `${ratio.toFixed(2)} : 1`}
       </span>
       <span>
-        Contrast of text.colour on background.page, shown for reference only.
-        WCAG asks for at least 4.5:1. The server does not check it.
+        Contrast of text.colour on background.page. WCAG AA asks for at least
+        4.5:1. bottega-ui checks this pair and every other pair of words and
+        background in a restyle, and fixes or refuses one that falls short.
       </span>
     </p>
   );

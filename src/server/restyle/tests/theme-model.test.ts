@@ -73,6 +73,44 @@ describe("asking the model for a theme", () => {
     });
   });
 
+  it("fixes a muted colour a little short of contrast, and says what it changed", async () => {
+    const theme = { text: { mutedColour: "#777777" } };
+    const claude = fakeClaude(() =>
+      Promise.resolve(answerWith([themeToolCall(theme)])),
+    );
+
+    expect(await askForTheme(claude, "soft grey notes")).toEqual({
+      kind: "fixed",
+      theme,
+      variables: { "--color-timetable-grey": "#696969" },
+      fixes: [{ field: "text.mutedColour", from: "#777777", to: "#696969" }],
+    });
+  });
+
+  it("refuses a theme whose words cannot be read, naming each pair and its contrast", async () => {
+    const claude = fakeClaude(() =>
+      Promise.resolve(
+        answerWith([themeToolCall({ text: { mutedColour: "#aaaaaa" } })]),
+      ),
+    );
+
+    expect(await askForTheme(claude, "faint pencil notes")).toEqual({
+      kind: "refused",
+      refusals: [
+        {
+          field: "text.mutedColour",
+          reason:
+            "text.mutedColour #aaaaaa reads at 1.95:1 on background.page #ecece6, and words need 4.5:1",
+        },
+        {
+          field: "text.mutedColour",
+          reason:
+            "text.mutedColour #aaaaaa reads at 2.32:1 on background.panel #ffffff, and words need 4.5:1",
+        },
+      ],
+    });
+  });
+
   it("refuses a theme bottega-ui refuses, with each field and reason", async () => {
     const claude = fakeClaude(() =>
       Promise.resolve(

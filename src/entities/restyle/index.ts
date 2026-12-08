@@ -4,7 +4,7 @@ export {
   themeFontFamilies,
 } from "./model/restyle";
 export type {
-  PassedRestyleAnswer,
+  AppliedRestyleAnswer,
   RefusalCount,
   RestyleAnswer,
   RestyleEvaluation,
@@ -12,6 +12,7 @@ export type {
   ThemeVariableValues,
 } from "./model/restyle";
 export { contrastRatio } from "./lib/contrast-ratio";
+export { appliedTheme } from "./lib/applied-theme";
 export { decodeTheme, encodeTheme, themeParameter } from "./lib/theme-in-url";
 export { applyThemeVariables } from "./lib/apply-theme-variables";
 export { removeMotionVariables } from "./lib/motion-variables";

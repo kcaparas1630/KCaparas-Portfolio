@@ -77,11 +77,15 @@ What happened to one restyle that reached the model: passed, fixed, refused or m
 _Avoid_: Result status, verdict
 
 **Restyle answer**:
-What the server says back to one restyle: passed, refused, model error, prompt empty, prompt too long, limited or unavailable. Only passed carries a theme.
+What the server says back to one restyle: passed, fixed, refused, model error, prompt empty, prompt too long, limited or unavailable. Only passed and fixed carry a theme; fixed also carries its fixes.
 _Avoid_: Restyle reply, restyle response
 
+**Fix**:
+One colour bottega-ui moved in a theme because its words read a little under WCAG AA contrast: the field, the colour the model sent and the colour it became. A fixed theme is applied, and shared, with its fixes.
+_Avoid_: Correction, adjustment
+
 **Refusal**:
-One reason a theme was refused: the field and why it failed.
+One reason a theme was refused: the field and why it failed, such as a value outside bottega-ui's theme schema, or a pair of words and background named with the contrast it reaches.
 _Avoid_: Rejection, validation error
 
 **Restyle limit**:
