@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { HEADLINE } from "./headline";
 
 const DEFAULT_TITLE = "kent caparas";
-const DEFAULT_DESCRIPTION =
-  "i build things. use cases excite me. ai forward deployed developer at trelent, wiring private ai into the workflows quietly draining a team's hours.";
+const DEFAULT_DESCRIPTION = `${HEADLINE} If you're hiring, let's talk.`;
 
 interface PageMeta {
   path: string;

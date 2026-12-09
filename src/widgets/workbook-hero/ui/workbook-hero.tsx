@@ -1,11 +1,9 @@
 import { EmailKentButton } from "@/features/contact-kent";
+import { HEADLINE } from "@/shared/lib/headline";
 import { ButtonLink, Kicker, List, ListRow, WorkbookPage } from "@/shared/ui";
 import { MarginArrow, MarginNote } from "./margin-note";
 import { SplitName } from "./split-name";
 import styles from "./workbook-hero.module.css";
-
-const HEADLINE =
-  "Frontend-leaning full-stack engineer looking for my next role as an AI engineer or full-stack engineer.";
 
 const SPEC = [
   { label: "Name", value: "Kent Caparas" },
