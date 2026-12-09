@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { ThemeFromUrl } from "@/entities/restyle";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <RestyleNotice />
         </Suspense>
         <p id={announcerId} className="sr-only" role="status" />
+        <Analytics />
       </body>
     </html>
   );
