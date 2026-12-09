@@ -1,16 +1,9 @@
 import { EmailKentButton } from "@/features/contact-kent";
-import { HEADLINE } from "@/shared/lib/headline";
+import { HEADLINE, SPEC_SHEET } from "@/shared/lib/profile";
 import { ButtonLink, Kicker, List, ListRow, WorkbookPage } from "@/shared/ui";
 import { MarginArrow, MarginNote } from "./margin-note";
 import { SplitName } from "./split-name";
 import styles from "./workbook-hero.module.css";
-
-const SPEC = [
-  { label: "Name", value: "Kent Caparas" },
-  { label: "Seeking", value: "AI eng · full-stack" },
-  { label: "Leans", value: "Frontend" },
-  { label: "Loves", value: "Breaking and building things" },
-];
 
 export function WorkbookHero() {
   return (
@@ -50,7 +43,7 @@ export function WorkbookHero() {
         <div className={styles.spec}>
           <Kicker>Spec sheet</Kicker>
           <List label="Spec sheet" empty="" className={styles.specList}>
-            {SPEC.map(({ label, value }) => (
+            {SPEC_SHEET.map(({ label, value }) => (
               <ListRow
                 key={label}
                 className={styles.specRow}
